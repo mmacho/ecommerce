@@ -62,5 +62,5 @@
 
 ## 6 · Cierre
 
-- [ ] Revisión del estudiante.
-- [ ] `openspec archive 001-mvp-ecommerce`.
+- [x] Revisión del estudiante.
+- [x] `openspec archive 001-mvp-ecommerce`.
