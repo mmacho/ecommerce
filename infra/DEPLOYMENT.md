@@ -52,7 +52,7 @@ con `--DB_URL=jdbc:postgresql://localhost:<puerto>/shopstack`.
 
 `vercel.json` incluye el fallback SPA (`/.* → /index.html`).
 
-## 3 · PostgreSQL gestionado (Neon/Supabase/…)
+## 3 · PostgreSQL gestionado (recomendado: Neon)
 
 1. Crea una base PostgreSQL gratuita.
 2. Copia el **connection string** (con `sslmode=require` si el proveedor lo exige).
@@ -91,6 +91,15 @@ Notas:
 - El tier gratuito suele dormir: el primer request puede tardar 10-30 s (cold start). El frontend
   muestra el estado de carga mientras tanto.
 - No uses `SEED_DEMO_DATA=true` en producción.
+
+### 4b · Blueprint Render (opcional)
+
+El repo incluye `infra/render.yaml`, un blueprint de Render que apunta al Dockerfile
+`infra/backend.Dockerfile` (contexto: raíz del repo) y declara los secretos como variables sin
+valor (`sync: false`) para que Render los pida al crear el blueprint. Para lanzarlo: en el
+dashboard de Render, New → Blueprint y selecciona `infra/render.yaml`. La BD ya está en Neon
+(sección 3): pega la connection string y usuario/contraseña en los campos que pida el
+blueprint, y añade `CORS_ORIGINS` con el dominio real del frontend.
 
 ## 5 · CORS
 

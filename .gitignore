@@ -1,5 +1,6 @@
 # Java / Maven
 target/
+build/
 !.mvn/wrapper/maven-wrapper.jar
 *.class
 *.log
