@@ -1,0 +1,17 @@
+name: Keep Render backend awake
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping backend health endpoint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake the Render service (free tier spins down after ~15 min idle)
+        run: curl -fsS https://shopstack-backend-5dkw.onrender.com/actuator/health > /dev/null
