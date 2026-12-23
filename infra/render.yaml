@@ -1,5 +1,5 @@
 # Render Blueprint for the shopstack backend.
-# Launch with: render blueprint launch  (or New -> Blueprint in the Render dashboard).
+# Launch with the Render dashboard: New -> Blueprint, then select this file.
 # The database is expected to be Neon (see infra/DEPLOYMENT.md, section 3):
 # fill DB_URL / DB_USER / DB_PASSWORD when the blueprint asks for them.
 services:
