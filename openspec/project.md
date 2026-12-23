@@ -43,6 +43,10 @@ OpenAPI contract. Playwright verifies the critical journeys against the real sta
   parser matches them literally; their content is written in Spanish.
 - One ADR per architectural decision, numbered sequentially in `docs/adr/`.
 - Archive a change only after its tasks and scenarios are verified.
+- External platform agent setup (Vercel, Neon) is documented in
+  `.agents/skills/vercel-agent-setup/SKILL.md` and `.agents/skills/neon-agent-setup/SKILL.md`,
+  using the official prompts: https://vercel.com/get-started.md and
+  https://neon.com/prompts/agent-setup.md.
 
 ## Commands
 
