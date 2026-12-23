@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: shopstack-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shopstack}
+    username: ${DB_USER:shopstack}
+    password: ${DB_PASSWORD:shopstack}
+    hikari:
+      # Free-tier databases cap connections: keep the pool small in production.
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        default_batch_fetch_size: 25
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
+
+  threads:
+    virtual:
+      enabled: true
+
+  modulith:
+    events:
+      # Re-publish events left in the outbox when the process crashed mid-publication.
+      republish-outstanding-events-on-restart: true
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+app:
+  security:
+    # LOCAL DEFAULT ONLY. Production must inject JWT_SECRET with a random 32+ byte value.
+    jwt-secret: ${JWT_SECRET:local-dev-only-secret-change-me-32-bytes-minimum}
+    jwt-ttl: PT8H
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+  payments:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:local-webhook-secret}
+  notifications:
+    email-enabled: ${EMAIL_ENABLED:true}
+    from: ${MAIL_FROM:no-reply@shopstack.dev}
+  seed-demo-data: ${SEED_DEMO_DATA:false}
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_PER_MINUTE:60}
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-no-correlation-id}]"
+  level:
+    com.shopstack: INFO

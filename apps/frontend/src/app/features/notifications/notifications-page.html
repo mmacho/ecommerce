@@ -1,0 +1,62 @@
+<section class="page-head">
+  <div>
+    <h1>Centro de avisos</h1>
+    <p>
+      Historial generado por eventos de dominio: pedido creado, pago confirmado o pago rechazado.
+    </p>
+  </div>
+</section>
+
+@if (notifications.isLoading()) {
+  <p class="state" role="status">Cargando avisos…</p>
+} @else if (notifications.error()) {
+  <p class="state error" role="alert">No se pudieron cargar los avisos.</p>
+} @else if ((notifications.value()?.content ?? []).length === 0) {
+  <p class="state" data-testid="notifications-empty">Todavía no tienes avisos. Haz un pedido para generarlos.</p>
+} @else {
+  <ul class="notifications">
+    @for (notification of notifications.value()?.content ?? []; track notification.id) {
+      <li class="card" data-testid="notification" [class.unread]="!notification.read">
+        <div class="notification-head">
+          <span class="pill">{{ typeLabel[notification.type ?? ''] ?? notification.type }}</span>
+          <time class="muted">{{ shortDate(notification.createdAt) }}</time>
+          @if (!notification.read) {
+            <span class="dot" aria-label="sin leer"></span>
+          }
+        </div>
+        <h2>{{ notification.subject }}</h2>
+        <p class="muted">{{ notification.body }}</p>
+        @if (!notification.read) {
+          <button
+            type="button"
+            class="btn secondary small"
+            data-testid="mark-read"
+            (click)="markRead(notification.id)"
+          >
+            Marcar como leído
+          </button>
+        }
+      </li>
+    }
+  </ul>
+
+  <nav class="pager" aria-label="Paginación de avisos">
+    <button
+      type="button"
+      class="btn secondary small"
+      [disabled]="page() === 0"
+      (click)="previous()"
+    >
+      Anterior
+    </button>
+    <span>Página {{ (notifications.value()?.page ?? 0) + 1 }}</span>
+    <button
+      type="button"
+      class="btn secondary small"
+      [disabled]="((notifications.value()?.page ?? 0) + 1) >= (notifications.value()?.totalPages || 1)"
+      (click)="next()"
+    >
+      Siguiente
+    </button>
+  </nav>
+}

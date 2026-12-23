@@ -1,0 +1,102 @@
+<section class="auth card">
+  <div class="tabs" role="tablist" aria-label="Acceso">
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="mode() === 'login'"
+      [class.active]="mode() === 'login'"
+      (click)="switchTo('login')"
+    >
+      Entrar
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [attr.aria-selected]="mode() === 'register'"
+      [class.active]="mode() === 'register'"
+      (click)="switchTo('register')"
+    >
+      Crear cuenta
+    </button>
+  </div>
+
+  @if (mode() === 'login') {
+    <h1>Entra en ShopStack</h1>
+    <form (submit)="submitLogin($event)" novalidate>
+      <label for="login-email">Email</label>
+      <input
+        id="login-email"
+        type="email"
+        autocomplete="email"
+        data-testid="login-email"
+        [formField]="loginForm.email"
+      />
+      @if (loginForm.email().touched() && loginForm.email().invalid()) {
+        <p class="error-text">Introduce un email válido.</p>
+      }
+
+      <label for="login-password">Contraseña</label>
+      <input
+        id="login-password"
+        type="password"
+        autocomplete="current-password"
+        data-testid="login-password"
+        [formField]="loginForm.password"
+      />
+      @if (loginForm.password().touched() && loginForm.password().invalid()) {
+        <p class="error-text">La contraseña necesita al menos 8 caracteres.</p>
+      }
+
+      <button type="submit" class="btn" data-testid="login-submit" [disabled]="busy()">Entrar</button>
+    </form>
+  } @else {
+    <h1>Crea tu cuenta</h1>
+    <form (submit)="submitRegister($event)" novalidate>
+      <label for="register-name">Nombre</label>
+      <input id="register-name" autocomplete="name" data-testid="register-name" [formField]="registerForm.displayName" />
+      @if (registerForm.displayName().touched() && registerForm.displayName().invalid()) {
+        <p class="error-text">Dinos cómo te llamas (2 caracteres mínimo).</p>
+      }
+
+      <label for="register-email">Email</label>
+      <input
+        id="register-email"
+        type="email"
+        autocomplete="email"
+        data-testid="register-email"
+        [formField]="registerForm.email"
+      />
+      @if (registerForm.email().touched() && registerForm.email().invalid()) {
+        <p class="error-text">Introduce un email válido.</p>
+      }
+
+      <label for="register-password">Contraseña</label>
+      <input
+        id="register-password"
+        type="password"
+        autocomplete="new-password"
+        data-testid="register-password"
+        [formField]="registerForm.password"
+      />
+      @if (registerForm.password().touched() && registerForm.password().invalid()) {
+        <p class="error-text">
+          Mínimo 8 caracteres, con al menos una letra y un número.
+        </p>
+      }
+
+      <button type="submit" class="btn" data-testid="register-submit" [disabled]="busy()">Crear cuenta y entrar</button>
+    </form>
+  }
+
+  @if (error()) {
+    <p class="state error" role="alert">{{ error() }}</p>
+  }
+
+  <details class="demo">
+    <summary>Credenciales de demo (perfil local)</summary>
+    <p class="muted">
+      Cliente: <code>customer&#64;shopstack.dev</code> / <code>Customer123!</code><br />
+      Admin: <code>admin&#64;shopstack.dev</code> / <code>Admin123!</code>
+    </p>
+  </details>
+</section>

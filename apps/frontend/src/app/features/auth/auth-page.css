@@ -1,0 +1,60 @@
+.auth {
+  max-width: 440px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.tabs button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+form label {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+form .btn {
+  margin-top: 0.6rem;
+}
+
+.demo {
+  border-top: 1px solid var(--border);
+  padding-top: 0.8rem;
+  font-size: 0.88rem;
+}
+
+.demo summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.demo code {
+  font-size: 0.8rem;
+}

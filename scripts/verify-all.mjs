@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+/**
+ * Single deterministic gate for the whole monorepo.
+ *
+ * Runs the backend harness (Spotless, Checkstyle, Modulith, Testcontainers), the frontend harness
+ * (lint, typecheck, unit tests, build) and the OpenAPI drift check. E2E is opt-in because it needs
+ * the full stack: RUN_E2E=true pnpm verify
+ */
+import { spawnSync } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const isWindows = process.platform === 'win32';
+
+function run(label, command, args, cwd = root) {
+  console.log(`\n▶ ${label}`);
+  console.log(`  $ ${command} ${args.join(' ')}`);
+  const result = spawnSync(command, args, { cwd, stdio: 'inherit', shell: isWindows });
+  if (result.error) {
+    console.error(result.error);
+    process.exit(1);
+  }
+  if (result.status !== 0) {
+    console.error(`\n✖ ${label} failed with exit code ${result.status}`);
+    process.exit(result.status ?? 1);
+  }
+}
+
+run(
+  'Backend · format, static analysis, Modulith, Testcontainers',
+  isWindows ? 'mvnw.cmd' : './mvnw',
+  ['-B', '-ntp', 'test-compile', 'spotless:check', 'checkstyle:check', 'test'],
+  join(root, 'apps', 'backend'),
+);
+
+run('Frontend · lint', 'pnpm', ['--filter', 'frontend', 'lint']);
+run('Frontend · typecheck', 'pnpm', ['--filter', 'frontend', 'typecheck']);
+run('Frontend · unit tests', 'pnpm', ['--filter', 'frontend', 'exec', 'ng', 'test', '--watch=false']);
+run('Frontend · production build', 'pnpm', ['--filter', 'frontend', 'build']);
+run('Contract · OpenAPI drift', process.execPath, [join(root, 'scripts', 'check-openapi-drift.mjs')]);
+
+if (process.env.RUN_E2E === 'true') {
+  run('E2E · Playwright', 'pnpm', ['--filter', '@shopstack/e2e', 'test']);
+}
+
+console.log('\n✔ Everything is green.');

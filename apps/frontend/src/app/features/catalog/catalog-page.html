@@ -1,0 +1,115 @@
+<section class="page-head">
+  <div>
+    <h1>Catálogo</h1>
+    <p>
+      Filtros combinables con JPA Specifications, paginación del servidor y stock real.
+    </p>
+  </div>
+  @if (products.hasValue()) {
+    <span class="muted">{{ products.value()?.totalElements ?? 0 }} productos</span>
+  }
+</section>
+
+<div class="filters card" role="search" aria-label="Filtros del catálogo">
+  <label>
+    <span class="sr-only">Buscar productos</span>
+    <input
+      type="search"
+      placeholder="Buscar por nombre o descripción…"
+      data-testid="catalog-search"
+      (input)="onSearch($any($event.target).value)"
+    />
+  </label>
+
+  <label>
+    <span class="sr-only">Categoría</span>
+    <select data-testid="catalog-category" (change)="onCategory($any($event.target).value)">
+      <option value="">Todas las categorías</option>
+      @for (category of categories.value() ?? []; track category.slug) {
+        <option [value]="category.slug ?? ''">{{ category.name }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="check">
+    <input
+      type="checkbox"
+      data-testid="catalog-instock"
+      (change)="onStock($any($event.target).checked)"
+    />
+    Solo con stock
+  </label>
+
+  <button type="button" class="btn secondary small" (click)="reset()">Limpiar</button>
+</div>
+
+@if (products.isLoading()) {
+  <p class="state" role="status">Cargando productos…</p>
+} @else if (products.error()) {
+  <p class="state error" role="alert">No se pudo cargar el catálogo. ¿Está el backend levantado?</p>
+} @else {
+  @if ((products.value()?.content ?? []).length === 0) {
+    <p class="state">No hay productos que coincidan con esos filtros.</p>
+  } @else {
+    <div class="grid">
+      @for (product of products.value()?.content ?? []; track product.id) {
+        <article class="card product" data-testid="product-card" [attr.data-product-slug]="product.slug">
+          <div class="thumb" aria-hidden="true">{{ product.categoryName }}</div>
+          <div class="product-body">
+            <h2>{{ product.name }}</h2>
+            <p class="muted">{{ product.description }}</p>
+            <div class="row">
+              <strong>{{ money(product.price) }}</strong>
+              @if ((product.stock ?? 0) === 0) {
+                <span class="stock out" data-testid="product-stock">Agotado</span>
+              } @else {
+                <span class="stock" data-testid="product-stock">{{ product.stock }} uds.</span>
+              }
+            </div>
+            <button
+              type="button"
+              class="btn"
+              data-testid="add-to-cart"
+              [disabled]="(product.stock ?? 0) === 0"
+              (click)="addToCart(product.id)"
+            >
+              Añadir al carrito
+            </button>
+            @if (!auth.isAuthenticated()) {
+              <p class="muted tiny">Inicia sesión para finalizar la compra.</p>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <nav class="pager" aria-label="Paginación">
+      <button
+        type="button"
+        class="btn secondary small"
+        data-testid="catalog-prev"
+        [disabled]="page() === 0"
+        (click)="previous()"
+      >
+        Anterior
+      </button>
+      <span data-testid="catalog-page">
+        Página {{ (products.value()?.page ?? 0) + 1 }} de
+        {{ products.value()?.totalPages || 1 }}
+      </span>
+      <button
+        type="button"
+        class="btn secondary small"
+        data-testid="catalog-next"
+        [disabled]="((products.value()?.page ?? 0) + 1) >= (products.value()?.totalPages || 1)"
+        (click)="next()"
+      >
+        Siguiente
+      </button>
+    </nav>
+  }
+}
+
+@if (feedback()) {
+  <p class="toast" role="status">{{ feedback() }}</p>
+}

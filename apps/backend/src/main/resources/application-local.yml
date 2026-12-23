@@ -1,0 +1,9 @@
+# Local developer profile: docker-compose infra + demo accounts.
+# Usage: ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+app:
+  seed-demo-data: true
+
+logging:
+  level:
+    org.hibernate.SQL: INFO
+    org.springframework.modulith: INFO

@@ -1,0 +1,48 @@
+name: shopstack
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: shopstack
+      POSTGRES_USER: shopstack
+      POSTGRES_PASSWORD: shopstack
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U shopstack -d shopstack']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  mailpit:
+    # TODO/VERIFY: pin a concrete tag before a real deployment.
+    image: axllent/mailpit:latest
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # Web UI
+
+  backend:
+    profiles: ['full']
+    build:
+      context: ..
+      dockerfile: infra/backend.Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/shopstack
+      DB_USER: shopstack
+      DB_PASSWORD: shopstack
+      MAIL_HOST: mailpit
+      CORS_ORIGINS: http://localhost:4200
+      SEED_DEMO_DATA: 'true'
+      JWT_SECRET: local-docker-only-secret-change-me-32-bytes
+    ports:
+      - '8080:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

@@ -1,0 +1,75 @@
+<section class="page-head">
+  <div>
+    <h1>Tu carrito</h1>
+    <p>El precio se guarda como instantánea y se revalida contra el catálogo al crear el pedido.</p>
+  </div>
+  @if (cart.itemCount() > 0) {
+    <a class="btn secondary small" routerLink="/catalog">Seguir comprando</a>
+  }
+</section>
+
+@if (error()) {
+  <p class="state error" role="alert">{{ error() }}</p>
+}
+
+@if (cart.lines().length === 0) {
+  <div class="state empty" data-testid="cart-empty">
+    <p>Tu carrito está vacío.</p>
+    <a class="btn" routerLink="/catalog">Explorar el catálogo</a>
+  </div>
+} @else {
+  <div class="cart-layout">
+    <ul class="card lines">
+      @for (line of cart.lines(); track line.productId) {
+        <li data-testid="cart-line" [attr.data-product-id]="line.productId">
+          <div class="line-info">
+            <strong>{{ line.productName }}</strong>
+            <span class="muted">{{ money(line.unitPrice) }} / unidad</span>
+          </div>
+          <div class="qty" role="group" aria-label="Cantidad">
+            <button
+              type="button"
+              class="btn secondary small"
+              aria-label="Quitar una unidad"
+              data-testid="qty-minus"
+              (click)="changeQuantity(line.productId, line.quantity, -1)"
+            >
+              −
+            </button>
+            <span aria-live="polite">{{ line.quantity }}</span>
+            <button
+              type="button"
+              class="btn secondary small"
+              aria-label="Añadir una unidad"
+              data-testid="qty-plus"
+              (click)="changeQuantity(line.productId, line.quantity, 1)"
+            >
+              +
+            </button>
+          </div>
+          <strong class="subtotal">{{ money(line.subtotal) }}</strong>
+          <button
+            type="button"
+            class="btn danger small"
+            data-testid="remove-line"
+            (click)="remove(line.productId)"
+            aria-label="Eliminar del carrito"
+          >
+            Eliminar
+          </button>
+        </li>
+      }
+    </ul>
+
+    <aside class="card summary">
+      <h2>Resumen</h2>
+      <dl>
+        <div><dt>Artículos</dt><dd>{{ cart.itemCount() }}</dd></div>
+        <div><dt>Envío</dt><dd>Gratis</dd></div>
+        <div class="total"><dt>Total</dt><dd data-testid="cart-total">{{ money(cart.total()) }}</dd></div>
+      </dl>
+      <a class="btn" data-testid="go-checkout" routerLink="/checkout">Ir al checkout</a>
+      <button type="button" class="btn secondary" (click)="cart.clear()">Vaciar carrito</button>
+    </aside>
+  </div>
+}

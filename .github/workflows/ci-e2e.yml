@@ -1,0 +1,105 @@
+name: CI · E2E
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Playwright against the full stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: shopstack
+          POSTGRES_USER: shopstack
+          POSTGRES_PASSWORD: shopstack
+        ports:
+          - '5432:5432'
+        options: >-
+          --health-cmd "pg_isready -U shopstack -d shopstack"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+      mailpit:
+        image: axllent/mailpit:latest
+        ports:
+          - '1025:1025'
+          - '8025:8025'
+
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/shopstack
+      DB_USER: shopstack
+      DB_PASSWORD: shopstack
+      MAIL_HOST: localhost
+      MAIL_PORT: '1025'
+      SEED_DEMO_DATA: 'true'
+      CORS_ORIGINS: http://localhost:4200
+      JWT_SECRET: ci-only-secret-with-at-least-32-bytes!!
+      PAYMENT_WEBHOOK_SECRET: ci-webhook-secret
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Install workspace
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browser
+        run: pnpm --filter @shopstack/e2e exec playwright install --with-deps chromium
+
+      - name: Start backend and wait for health
+        working-directory: apps/backend
+        run: |
+          ./mvnw -B -ntp spring-boot:run -Dspring-boot.run.profiles=local > backend.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:8080/actuator/health > /dev/null; then
+              echo "Backend is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Backend did not start in time" >&2
+          tail -n 200 backend.log >&2
+          exit 1
+
+      - name: Run Playwright
+        run: pnpm --filter @shopstack/e2e test
+
+      - name: Upload Playwright report and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Stop backend
+        if: always()
+        run: pkill -f "spring-boot:run" || true

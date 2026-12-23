@@ -1,0 +1,131 @@
+<section class="page-head">
+  <div>
+    <h1>Checkout</h1>
+    <p>
+      Pedido idempotente, reserva de stock con bloqueo optimista y pago simulado que responde por
+      eventos.
+    </p>
+  </div>
+</section>
+
+@if (error()) {
+  <p class="state error" role="alert">{{ error() }}</p>
+}
+
+<div class="checkout">
+  <section class="card panel">
+    <h2>1 · Resumen del carrito</h2>
+    @if (cart.lines().length === 0) {
+      <p class="muted">No quedan artículos en el carrito.</p>
+    } @else {
+      <ul class="mini-lines">
+        @for (line of cart.lines(); track line.productId) {
+          <li>
+            <span>{{ line.quantity }} × {{ line.productName }}</span>
+            <strong>{{ money(line.subtotal) }}</strong>
+          </li>
+        }
+      </ul>
+      <div class="row total-row">
+        <span>Total</span>
+        <strong>{{ money(cart.total()) }}</strong>
+      </div>
+    }
+    @if (!order()) {
+      <button
+        type="button"
+        class="btn"
+        data-testid="create-order"
+        [disabled]="busy() || cart.lines().length === 0"
+        (click)="createOrder()"
+      >
+        Crear pedido
+      </button>
+    }
+  </section>
+
+  @if (order(); as currentOrder) {
+    <section class="card panel" aria-live="polite">
+      <h2>2 · Pedido</h2>
+      <p class="muted mono">{{ currentOrder.id }}</p>
+      <div class="row">
+        <span
+          class="status"
+          data-testid="order-status"
+          [class.ok]="currentOrder.status === 'PAID'"
+          [class.bad]="currentOrder.status === 'PAYMENT_FAILED'"
+        >
+          {{ currentOrder.status }}
+        </span>
+        <span class="spacer"></span>
+        <strong>{{ money(currentOrder.total) }}</strong>
+      </div>
+      @if (currentOrder.failureReason) {
+        <p class="error-text">{{ currentOrder.failureReason }}</p>
+      }
+    </section>
+
+    <section class="card panel">
+      <h2>3 · Pago simulado</h2>
+
+      @if (currentOrder.status === 'PENDING_PAYMENT') {
+        <p class="muted">
+          Tarjeta de prueba <span class="mono">4242 4242 4242 4242</span>. Elige el resultado que
+          quieres ensayar:
+        </p>
+        <div class="pay-actions">
+          <button
+            type="button"
+            class="btn"
+            data-testid="pay-approved"
+            [disabled]="busy()"
+            (click)="simulate('APPROVED')"
+          >
+            Pagar · aprobado
+          </button>
+          <button
+            type="button"
+            class="btn danger"
+            data-testid="pay-declined"
+            [disabled]="busy()"
+            (click)="simulate('DECLINED')"
+          >
+            Rechazo por fondos
+          </button>
+          <button
+            type="button"
+            class="btn secondary"
+            data-testid="pay-timeout"
+            [disabled]="busy()"
+            (click)="simulate('TIMEOUT')"
+          >
+            Error de red / timeout
+          </button>
+        </div>
+        @if (payment()) {
+          <p class="muted" data-testid="payment-status">
+            Pasarela: <strong>{{ payment()?.status }}</strong>
+            @if (payment()?.failureReason) {
+              · {{ payment()?.failureReason }}
+            }
+          </p>
+        }
+        @if (busy()) {
+          <p class="muted" role="status">Procesando pago y esperando el evento…</p>
+        }
+      } @else if (currentOrder.status === 'PAID') {
+        <p class="state ok" data-testid="checkout-paid">Pago confirmado. El pedido está pagado y el stock queda vendido.</p>
+        <div class="row">
+          <a class="btn" routerLink="/notifications">Ver avisos</a>
+          <a class="btn secondary" routerLink="/catalog">Seguir comprando</a>
+        </div>
+      } @else {
+        <p class="state error" data-testid="checkout-failed">
+          El pedido terminó en <strong>{{ currentOrder.status }}</strong>. El stock reservado se ha
+          liberado.
+        </p>
+        <a class="btn" routerLink="/catalog">Volver al catálogo</a>
+      }
+    </section>
+  }
+</div>

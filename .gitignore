@@ -1,0 +1,53 @@
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Node / pnpm
+node_modules/
+.pnpm-store/
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+
+# Frontend env
+apps/frontend/.env
+apps/frontend/.env.local
+
+# Playwright
+e2e/playwright-report/
+e2e/test-results/
+e2e/blob-report/
+e2e/.auth/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+bin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OpenSpec (generated caches only)
+openspec/.cache/
+
+# Local MCP / agent caches
+.opencode/
+.codex/cache/

@@ -1,0 +1,35 @@
+<header class="topbar">
+  <a class="brand" routerLink="/catalog">Shop<span>Stack</span></a>
+
+  <nav aria-label="Navegación principal">
+    <a routerLink="/catalog" routerLinkActive="active">Catálogo</a>
+
+    @if (auth.isAuthenticated()) {
+      <a routerLink="/cart" routerLinkActive="active">
+        Carrito
+        @if (cart.itemCount() > 0) {
+          <span class="badge" data-testid="cart-badge" aria-label="productos en el carrito">{{ cart.itemCount() }}</span>
+        }
+      </a>
+      <a routerLink="/notifications" routerLinkActive="active">
+        Avisos
+        @if (notifications.unread() > 0) {
+          <span class="badge" data-testid="unread-badge" aria-label="avisos sin leer">{{ notifications.unread() }}</span>
+        }
+      </a>
+      <button type="button" class="link" data-testid="logout" (click)="logout()">
+        Salir · {{ auth.user()?.displayName }}
+      </button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Entrar</a>
+    }
+  </nav>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  ShopStack · monorepo de aprendizaje con Spring Modulith + Angular
+</footer>

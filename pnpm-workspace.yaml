@@ -1,0 +1,11 @@
+packages:
+  - apps/frontend
+  - e2e
+
+# pnpm 10 blocks postinstall scripts by default. Angular's toolchain works without them;
+# keep the explicit allow-list so installs are reproducible and silent.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false

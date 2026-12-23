@@ -1,0 +1,23 @@
+{
+  "name": "shopstack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo de aprendizaje: e-commerce modular con Spring Modulith, Angular y Playwright",
+  "scripts": {
+    "verify": "node scripts/verify-all.mjs",
+    "verify:backend": "node scripts/verify-backend.mjs",
+    "verify:frontend": "node scripts/verify-frontend.mjs",
+    "e2e": "pnpm --filter @shopstack/e2e test",
+    "frontend:start": "pnpm --filter frontend start",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d postgres mailpit",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "openspec": "openspec"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.2"
+  }
+}

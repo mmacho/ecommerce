@@ -1,0 +1,29 @@
+# Codex CLI project configuration.
+# Equivalent rules/MCPs to opencode.json; AGENTS.md is read automatically by Codex.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+# --- MCP servers (same set as opencode.json) ---------------------------------
+[mcp_servers.angular-cli]
+command = "npx"
+args = ["-y", "@angular/cli", "mcp"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--headless"]
+
+# Read-only PostgreSQL access for schema inspection.
+# Create the role once (see infra/DEPLOYMENT.md) and export POSTGRES_READONLY_PASSWORD.
+[mcp_servers.postgres]
+command = "npx"
+args = [
+  "-y",
+  "@modelcontextprotocol/server-postgres",
+  "postgresql://shopstack_readonly@localhost:5432/shopstack",
+]
+env = { PGPASSWORD = "${POSTGRES_READONLY_PASSWORD}" }
+
+# Context7 is disabled by default: some corporate networks reset TLS to
+# *.context7.com. Re-enable it when the host is reachable.
+# [mcp_servers.context7]
+# url = "https://mcp.context7.com/mcp"

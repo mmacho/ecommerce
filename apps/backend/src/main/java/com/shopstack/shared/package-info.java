@@ -1,0 +1,6 @@
+@ApplicationModule(type = ApplicationModule.Type.OPEN)
+@NullMarked
+package com.shopstack.shared;
+
+import org.jspecify.annotations.NullMarked;
+import org.springframework.modulith.ApplicationModule;

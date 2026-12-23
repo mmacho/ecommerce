@@ -1,0 +1,22 @@
+# Test profile: no demo accounts, no real email, deterministic secrets.
+app:
+  seed-demo-data: false
+  notifications:
+    email-enabled: false
+  security:
+    jwt-secret: test-only-secret-with-more-than-32-bytes!!
+  payments:
+    webhook-secret: test-webhook-secret
+
+spring:
+  jpa:
+    properties:
+      hibernate:
+        show_sql: false
+  modulith:
+    events:
+      republish-outstanding-events-on-restart: false
+
+logging:
+  level:
+    com.shopstack: INFO
