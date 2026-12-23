@@ -16,6 +16,10 @@ services:
         value: "5"
       - key: EMAIL_ENABLED
         value: "false"
+      # EMAIL_ENABLED=false: no SMTP on Render, so disable the Mail health indicator
+      # (it would otherwise try localhost:1025 and fail).
+      - key: MANAGEMENT_HEALTH_MAIL_ENABLED
+        value: "false"
       - key: SEED_DEMO_DATA
         value: "false"
       - key: DB_URL
