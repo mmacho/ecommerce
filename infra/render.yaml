@@ -11,7 +11,7 @@ services:
     healthCheckPath: /actuator/health
     envVars:
       - key: PORT
-        value: "8080"
+        value: "10000"
       - key: DB_POOL_SIZE
         value: "5"
       - key: EMAIL_ENABLED
