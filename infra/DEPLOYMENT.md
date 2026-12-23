@@ -178,3 +178,33 @@ Opciones:
 - [ ] `/actuator/health` responde `UP`.
 - [ ] `environment.production.ts` apunta al backend real antes del build de Vercel.
 - [ ] Cold start aceptado/documentado.
+
+## 9 · Verificación del despliegue completo (Vercel + Render + Neon)
+
+URLs de referencia (ajusta a las tuyas):
+
+- Frontend (Vercel): la URL del proyecto `mmacho/ecommerce`.
+- Backend (Render): la URL del servicio `shopstack-backend` (p. ej.
+  `https://shopstack-backend-5dkw.onrender.com`).
+
+Comprobaciones verificadas contra el despliegue real:
+
+1. **Backend health**: `GET /actuator/health` responde `UP`
+   (`{"groups":["liveness","readiness"],"status":"UP"}`).
+2. **OpenAPI/Swagger**: `GET /v3/api-docs` responde el JSON OpenAPI (200). Swagger se
+   deja habilitado a propósito.
+3. **Login**: las credenciales demo (`customer@shopstack.dev / Customer123!`,
+   `admin@shopstack.dev / Admin123!`) **no** existen en producción porque el blueprint
+   fija `SEED_DEMO_DATA=false`. Para probar el flujo de autenticación:
+   - En `/login`, pestaña "Crear cuenta": registra un usuario (p. ej.
+     `tester@shopstack.dev` / `Test1234`).
+   - La app navega a `/catalog` con la sesión iniciada automáticamente.
+   - Haz "Salir" y vuelve a `/login` con las mismas credenciales: el login correcto
+     redirige a `/catalog`.
+
+Notas del despliegue:
+
+- El servicio Render debe escuchar en el puerto definido por `PORT` (`10000` en
+  `infra/render.yaml`).
+- Con `EMAIL_ENABLED=false`, el health check de Mail está desactivado
+  (`MANAGEMENT_HEALTH_MAIL_ENABLED=false`), porque en Render no hay SMTP.
