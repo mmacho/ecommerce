@@ -51,3 +51,5 @@ openspec/.cache/
 # Local MCP / agent caches
 .opencode/
 .codex/cache/
+
+.vercel
