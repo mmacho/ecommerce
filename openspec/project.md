@@ -39,6 +39,8 @@ OpenAPI contract. Playwright verifies the critical journeys against the real sta
   **SHALL**. `openspec validate` may warn about the missing English keyword; that warning is
   expected and accepted (the change itself validates).
 - Change ids are zero-padded: `001-mvp-ecommerce`.
+- Proposal headings stay in English (`## Why`, `## What Changes`) because the OpenSpec
+  parser matches them literally; their content is written in Spanish.
 - One ADR per architectural decision, numbered sequentially in `docs/adr/`.
 - Archive a change only after its tasks and scenarios are verified.
 

@@ -1,6 +1,6 @@
 # Cambio 001 · MVP e-commerce modular
 
-## Por qué
+## Why
 
 El estudiante necesita un sistema realista pero acotado donde practicar: límites de módulos,
 eventos de dominio, consistencia transaccional, contrato OpenAPI, Angular moderno y pruebas
@@ -8,7 +8,7 @@ end-to-end. Un monorepo único permite ver todo el ciclo sin repartirlo en repos
 
 Este cambio crea el MVP funcional completo y el arnés de verificación que lo protege.
 
-## Qué cambia
+## What Changes
 
 - Backend Spring Boot 4 / Spring Modulith 2 con 6 módulos de negocio + `shared`.
 - Persistencia PostgreSQL con Flyway, Specifications tipadas y bloqueo optimista.
