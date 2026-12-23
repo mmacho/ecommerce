@@ -69,6 +69,21 @@ DB_PASSWORD=<password>
 DB_POOL_SIZE=5
 ```
 
+### 3b · Crear el proyecto y la base `shopstack` con la CLI/MCP
+
+Con el CLI de Neon (`neon`, ver `.agents/skills/neon-agent-setup/SKILL.md`) o el MCP de Neon
+(tools `Neon.*`): crea un proyecto (p. ej. `shopstack`) con su rama por defecto (`main`) y
+su base por defecto (`neondb`). Si quieres el nombre de base que espera el repo
+en `DB_URL` (`shopstack`), créala en esa rama:
+
+```sql
+CREATE DATABASE shopstack;
+```
+
+Luego copia el connection string de la base `shopstack` (tool `get_connection_string`) y
+convierte a JDBC para `DB_URL`. Al arrancar el backend, Flyway aplicará las migraciones en
+esa base.
+
 ## 4 · Backend en tier gratuito (Render/Koyeb/Fly u otro)
 
 Construye desde `infra/backend.Dockerfile` (contexto: raíz del repo). Configura:
