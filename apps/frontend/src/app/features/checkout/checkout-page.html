@@ -114,7 +114,9 @@
           <p class="muted" role="status">Procesando pago y esperando el evento…</p>
         }
       } @else if (currentOrder.status === 'PAID') {
-        <p class="state ok" data-testid="checkout-paid">Pago confirmado. El pedido está pagado y el stock queda vendido.</p>
+        <p class="state ok" data-testid="checkout-paid">
+          Pago confirmado. El pedido está pagado y el stock queda vendido.
+        </p>
         <div class="row">
           <a class="btn" routerLink="/notifications">Ver avisos</a>
           <a class="btn secondary" routerLink="/catalog">Seguir comprando</a>

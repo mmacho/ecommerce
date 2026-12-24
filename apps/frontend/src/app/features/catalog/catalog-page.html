@@ -1,9 +1,7 @@
 <section class="page-head">
   <div>
     <h1>Catálogo</h1>
-    <p>
-      Filtros combinables con JPA Specifications, paginación del servidor y stock real.
-    </p>
+    <p>Filtros combinables con JPA Specifications, paginación del servidor y stock real.</p>
   </div>
   @if (products.hasValue()) {
     <span class="muted">{{ products.value()?.totalElements ?? 0 }} productos</span>
@@ -53,7 +51,11 @@
   } @else {
     <div class="grid">
       @for (product of products.value()?.content ?? []; track product.id) {
-        <article class="card product" data-testid="product-card" [attr.data-product-slug]="product.slug">
+        <article
+          class="card product"
+          data-testid="product-card"
+          [attr.data-product-slug]="product.slug"
+        >
           <div class="thumb" aria-hidden="true">{{ product.categoryName }}</div>
           <div class="product-body">
             <h2>{{ product.name }}</h2>
@@ -101,7 +103,7 @@
         type="button"
         class="btn secondary small"
         data-testid="catalog-next"
-        [disabled]="((products.value()?.page ?? 0) + 1) >= (products.value()?.totalPages || 1)"
+        [disabled]="(products.value()?.page ?? 0) + 1 >= (products.value()?.totalPages || 1)"
         (click)="next()"
       >
         Siguiente

@@ -45,6 +45,7 @@ run(
   join(root, 'apps', 'backend'),
 );
 
+run('Frontend · format check', 'pnpm', ['--filter', 'frontend', 'run', 'format:check']);
 run('Frontend · lint', 'pnpm', ['--filter', 'frontend', 'lint']);
 run('Frontend · typecheck', 'pnpm', ['--filter', 'frontend', 'typecheck']);
 run('Frontend · unit tests', 'pnpm', ['--filter', 'frontend', 'exec', 'ng', 'test', '--watch=false']);

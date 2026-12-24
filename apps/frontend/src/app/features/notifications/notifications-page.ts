@@ -24,9 +24,7 @@ export class NotificationsPage {
   };
 
   protected readonly notifications = httpResource<NotificationPage>(() =>
-    apiUrl(
-      `/api/notifications?page=${this.page()}&size=${this.pageSize}&sort=createdAt,desc`,
-    ),
+    apiUrl(`/api/notifications?page=${this.page()}&size=${this.pageSize}&sort=createdAt,desc`),
   );
 
   constructor() {

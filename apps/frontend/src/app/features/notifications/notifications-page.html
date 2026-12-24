@@ -12,7 +12,9 @@
 } @else if (notifications.error()) {
   <p class="state error" role="alert">No se pudieron cargar los avisos.</p>
 } @else if ((notifications.value()?.content ?? []).length === 0) {
-  <p class="state" data-testid="notifications-empty">Todavía no tienes avisos. Haz un pedido para generarlos.</p>
+  <p class="state" data-testid="notifications-empty">
+    Todavía no tienes avisos. Haz un pedido para generarlos.
+  </p>
 } @else {
   <ul class="notifications">
     @for (notification of notifications.value()?.content ?? []; track notification.id) {
@@ -53,7 +55,9 @@
     <button
       type="button"
       class="btn secondary small"
-      [disabled]="((notifications.value()?.page ?? 0) + 1) >= (notifications.value()?.totalPages || 1)"
+      [disabled]="
+        (notifications.value()?.page ?? 0) + 1 >= (notifications.value()?.totalPages || 1)
+      "
       (click)="next()"
     >
       Siguiente

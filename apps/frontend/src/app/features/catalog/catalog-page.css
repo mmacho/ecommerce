@@ -41,8 +41,7 @@
   align-items: center;
   justify-content: center;
   min-height: 96px;
-  background:
-    linear-gradient(135deg, var(--brand-soft), #f7f3e7);
+  background: linear-gradient(135deg, var(--brand-soft), #f7f3e7);
   color: var(--brand-dark);
   font-weight: 700;
   letter-spacing: 0.08em;
