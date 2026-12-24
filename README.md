@@ -132,9 +132,9 @@ App en `http://localhost:4200`.
 ## Comandos
 
 ```bash
-pnpm verify               # gate completo: backend + frontend + drift OpenAPI
-pnpm verify:backend       # Spotless + Checkstyle + Modulith + Testcontainers
-pnpm verify:frontend      # lint + typecheck + build
+pnpm verify               # gate completo: backend + frontend + OpenAPI drift
+pnpm verify:backend       # Spotless + Checkstyle + Modulith + tests + JaCoCo + SpotBugs + PMD
+pnpm verify:frontend      # format check + lint + typecheck + tests + build
 pnpm e2e                  # Playwright (requiere backend + BD levantados)
 pnpm --filter frontend gen:api   # regenerar cliente tipado desde openapi.json
 pnpm infra:up / infra:down
