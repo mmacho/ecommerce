@@ -29,4 +29,20 @@ class ArchUnitTests {
 		.onlyDependOnClassesThat()
 		.resideInAnyPackage("..internal.domain..");
 
+	@ArchTest
+	static final ArchRule lombok_forbidden_annotations_are_not_used = noClasses().should()
+		.beAnnotatedWith("lombok.Data")
+		.orShould()
+		.beAnnotatedWith("lombok.Value")
+		.orShould()
+		.beAnnotatedWith("lombok.Builder")
+		.orShould()
+		.beAnnotatedWith("lombok.AllArgsConstructor")
+		.orShould()
+		.beAnnotatedWith("lombok.EqualsAndHashCode")
+		.orShould()
+		.beAnnotatedWith("lombok.ToString")
+		.because("Lombok is limited to @Slf4j/@RequiredArgsConstructor/getters-setters; "
+				+ "forbidden annotations hide design and break JPA entities");
+
 }

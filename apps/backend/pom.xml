@@ -161,6 +161,20 @@
       <version>${jspecify.version}</version>
     </dependency>
 
+    <!-- Lombok (limited use only; see ArchUnitTests for allowed/forbidden annotations) -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- JPA static metamodel generation for type-safe Specifications -->
+    <dependency>
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-processor</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-configuration-processor</artifactId>
@@ -220,6 +234,18 @@
         <configuration>
           <release>${java.version}</release>
           <parameters>true</parameters>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.hibernate.orm</groupId>
+              <artifactId>hibernate-processor</artifactId>
+              <version>${hibernate.version}</version>
+            </path>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+            </path>
+          </annotationProcessorPaths>
         </configuration>
       </plugin>
 
@@ -350,6 +376,7 @@
             <exclude>**/*Application.class</exclude>
             <exclude>**/*Config.class</exclude>
             <exclude>**/DemoDataSeeder.class</exclude>
+            <exclude>**/*_.class</exclude>
           </excludes>
         </configuration>
         <executions>
@@ -415,6 +442,7 @@
           <effort>Max</effort>
           <threshold>Medium</threshold>
           <failOnError>true</failOnError>
+          <excludeFilterFile>config/spotbugs/exclude.xml</excludeFilterFile>
           <plugins>
             <plugin>
               <groupId>com.h3xstream.findsecbugs</groupId>
