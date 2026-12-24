@@ -2,33 +2,50 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["AGENTS.md", "apps/backend/AGENTS.md", "apps/frontend/AGENTS.md"],
   "mcp": {
-    "angular-cli": {
-      "type": "local",
-      "command": ["npx", "-y", "@angular/cli", "mcp"],
-      "enabled": true
-    },
-    "playwright": {
-      "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest", "--headless"],
-      "enabled": true
-    },
-    "postgres": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-postgres",
-        "postgresql://shopstack_readonly@localhost:5432/shopstack"
-      ],
-      "environment": {
-        "PGPASSWORD": "{env:POSTGRES_READONLY_PASSWORD}"
+    "servers": {
+      "codegraph": {
+        "type": "local",
+        "command": [
+          "codegraph",
+          "serve",
+          "--mcp"
+        ],
+        "disabled": false,
+        "codemode": false
       },
-      "enabled": true
-    },
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "enabled": false
+      "angular-cli": {
+        "type": "local",
+        "command": ["npx", "-y", "@angular/cli", "mcp"],
+        "enabled": true
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@latest", "--headless"],
+        "enabled": true
+      },
+      "postgres": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-postgres",
+          "postgresql://shopstack_readonly@localhost:5432/shopstack"
+        ],
+        "environment": {
+          "PGPASSWORD": "{env:POSTGRES_READONLY_PASSWORD}"
+        },
+        "enabled": true
+      },
+      "neon": {
+        "type": "remote",
+        "url": "https://mcp.neon.tech/mcp?projectId=lucky-river-83145190",
+        "enabled": false
+      },
+      "vercel": {
+        "type": "remote",
+        "url": "https://mcp.vercel.com/mcp",
+        "enabled": true
+      }
     }
   }
 }

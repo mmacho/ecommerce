@@ -185,6 +185,7 @@ defender el sistema en una entrevista o revisión.
   (Angular CLI, Playwright, PostgreSQL de solo lectura, Context7) y mismas reglas.
   Context7 viene deshabilitado por defecto porque muchas redes corporativas bloquean
   `*.context7.com`; reactívalo con una línea si tu red lo permite.
+- [DeepWiki](https://deepwiki.com/mmacho/ecommerce) - documentación interactiva del proyecto.
 - El harness es **fail-closed**: límites de módulos, lint, formato, contrato y tests.
 
 ## Testing
