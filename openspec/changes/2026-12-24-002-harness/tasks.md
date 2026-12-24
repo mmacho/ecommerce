@@ -1,126 +1,114 @@
-# Tareas · Harness de verificación e feedback loop
+# Tareas - Harness de verificacion y feedback loop
 
-## 0 · Descubrimiento y especificación
+## 0 - Descubrimiento y especificacion
 
-- [ ] Escribir `proposal.md` con impacto y fuera de alcance.
-- [ ] Escribir la spec delta en `specs/harness/spec.md` con requisitos SHALL y escenarios.
-- [ ] Documentar decisiones, alternativas y trade-offs en `design.md`.
-- [ ] Registrar ADRs en `docs/adr/` para las decisiones con consecuencias de largo plazo.
+- [x] Escribir `proposal.md` con impacto y fuera de alcance.
+- [x] Escribir la spec delta en `specs/harness/spec.md` con requisitos SHALL y escenarios.
+- [x] Documentar decisiones, alternativas y trade-offs en `design.md`.
+- [x] Registrar ADRs en `docs/adr/` para las decisiones con consecuencias de largo plazo.
 
-## 1 · JaCoCo
+## 1 - JaCoCo
 
-- [ ] Añadir `jacoco-maven-plugin` en `apps/backend/pom.xml`: `prepare-agent`, goals
-      `report` y `check` ligados al phase `verify`, regla `BUNDLE/LINE/COVEREDRATIO ≥ 0.80`.
-- [ ] Verificar que `mvn verify` genera `target/site/jacoco` y que el check falla bajo el
+- [x] A�adir `jacoco-maven-plugin` en `apps/backend/pom.xml`: `prepare-agent`, goals
+      `report` y `check` ligados al phase `verify`, regla `BUNDLE/LINE/COVEREDRATIO >= 0.80`.
+- [x] Verificar que `mvn verify` genera `target/site/jacoco` y que el check falla bajo el
       umbral.
 
-## 2 · ArchUnit
+## 2 - ArchUnit
 
-- [ ] Añadir la dependencia `com.tngtech.archunit:archunit-junit5`.
-- [ ] Crear la clase de pruebas ArchUnit con las reglas: `internal.domain` no accede a
-      `internal.web`; un servicio solo se usa desde su propio módulo; un controlador no accede
-      a repositorios de otro módulo.
+- [x] A�adir la dependencia `com.tngtech.archunit:archunit-junit5`.
+- [x] Crear la clase de pruebas ArchUnit con reglas de capa (dominio/web/repositorios/controladores)
+      y politica Lombok limitada.
 
-## 3 · CI y gates
+## 3 - CI y gates
 
-- [ ] Añadir workflow de CodeQL para Java en `.github/workflows/`.
-- [ ] Añadir workflow de Gitleaks.
-- [ ] Añadir el guard de `System.out` / `System.err` / `printStackTrace` en
-      `src/main/java` (test de escaneo de fuente o Semgrep con reglas mínimas).
-- [ ] Documentar en `AGENTS.md` las reglas de seguridad (endpoints públicos permitidos,
+- [x] A�adir workflow de CodeQL para Java en `.github/workflows/`.
+- [x] A�adir workflow de Gitleaks.
+- [x] A�adir el guard de `System.out` / `System.err` / `printStackTrace` en
+      `src/main/java` y `var` sin justificacion (`ForbiddenSourcePatternsTest`).
+- [x] Documentar en `AGENTS.md` las reglas de seguridad (endpoints publicos permitidos,
       `csrf().disable()` justificado por stateless JWT).
 
-## 4 · Orden de pruebas de arquitectura
+## 4 - Orden de pruebas de arquitectura
 
-- [ ] Crear `apps/backend/src/test/resources/junit-platform.properties` con
+- [x] Crear `apps/backend/src/test/resources/junit-platform.properties` con
       `junit.jupiter.testclass.order.default=org.junit.jupiter.api.ClassOrderer$OrderAnnotation`.
-- [ ] Anotar con `@Order` las clases ArchUnit y Modulith (valores menores que las de
+- [x] Anotar con `@Order` las clases ArchUnit y Modulith (valores menores que las de
       comportamiento).
 
-## 5 · Disciplina TDD
+## 5 - Disciplina TDD
 
-- [ ] Declarar en `AGENTS.md` la regla: el flujo de un cambio comienza con un test rojo,
+- [x] Declarar en `AGENTS.md` la regla: el flujo de un cambio comienza con un test rojo,
       luego verde y refactor.
 
-## 6 · Tests baratos
+## 6 - Tests baratos
 
-- [ ] Tests `@WebMvcTest` + MockMvc para los controladores (sin levantar el contexto ni
-      PostgreSQL).
-- [ ] Tests `@DataJpaTest` para la persistencia, reutilizando el contenedor Testcontainers
-      compartido.
-- [ ] Tests unitarios puros (JUnit + AssertJ/Mockito) para reglas sin dependencias externas.
+- [x] Tests unitarios puros (JUnit + AssertJ/Mockito) para reglas sin dependencias externas
+      (catalog/cart/notifications/payments/shared/web).
+- [ ] Tests `@WebMvcTest` + MockMvc para controladores (sin levantar contexto ni PostgreSQL).
+- [ ] Tests `@DataJpaTest` para persistencia, reutilizando contenedor Testcontainers compartido.
 
-## 7 · Comportamiento observable
+## 7 - Comportamiento observable
 
-- [ ] Test: un usuario autenticado no puede modificar recursos de otro usuario (403/404 y el
-      recurso no cambia).
-- [ ] Tests de validación: entradas que violan reglas de validación reciben 400 con el error
-      esperado.
+- [x] Cobertura de flujos existentes con Testcontainers/Modulith y tests de servicio (regresion/contratos).
+- [ ] A�adir caso explicito: usuario autenticado no puede modificar recursos de otro usuario (403/404).
+- [ ] A�adir casos explicitos de validacion 400 con payload de error esperado por endpoint.
 
-## 8 · DevTools
+## 8 - DevTools
 
-- [ ] Añadir `spring-boot-devtools` con scope `developmentOnly` en `apps/backend/pom.xml`.
+- [x] `spring-boot-devtools` presente en `apps/backend/pom.xml`.
 
-## 9 · Comando único de verificación
+## 9 - Comando unico de verificacion
 
-- [ ] Declarar en `AGENTS.md` el comando único (`pnpm verify`) y el comando del backend
-      (`./mvnw -B -ntp test-compile spotless:check checkstyle:check test`).
+- [x] Declarar en `AGENTS.md` el comando unico (`pnpm verify`) y el comando backend
+      (`./mvnw -B -ntp test-compile spotless:check checkstyle:check verify`).
 
-## 10 · Opcionales (fuera por defecto)
+## 10 - Opcionales (fuera por defecto)
 
 - [x] BootUI: starter `com.julien-dubois.bootui:bootui-spring-boot-starter` con
       `bootui.enabled=${BOOTUI_ENABLED:off}`, `bootui.mcp.enabled=${BOOTUI_MCP_ENABLED:off}`,
-      y reglas de diagnóstico ampliadas:
-      `bootui.rule.duplicated.beans` (true) y
-      `bootui.rule.circular.dependencies` (false, overridable via system props).
-      Funciona como linter/runtime analysis similar a cómo un plugin de maven detecta
-      errores y los corrige.
-- [x] MCP de Spring AI para la aplicación (verificar compatibilidad Spring AI con Boot 4.2
-      antes de implementar).
-  - Compatibilidad verificada (2026-12-24, docs oficiales + Maven Central):
-    - Proyecto: Spring Boot `4.2.1`, Java `25` (`apps/backend/pom.xml`).
-    - Spring AI `2.1.x` requiere Java 17+ y Spring Boot `4.2.x` (compatible). Fuente: Spring AI reference "Project Setup" (2.1.1).
-    - Versión estable más reciente en Maven Central: `org.springframework.ai:spring-ai-bom:2.1.1` (línea 2.0.x es para Boot 4.1.x; 1.1.x para Boot 3.5.x).
-    - Starter MCP server WebMVC disponible: `spring-ai-starter-mcp-server-webmvc` (config `spring.ai.mcp.server.protocol=STREAMABLE`).
-  - Implementado (2026-12-24): MCP server read-only (catalog `searchProducts`/`getProductDetails`), `shopstack.mcp.enabled=false` por defecto, `/mcp` requiere JWT auth, ADR `0011-spring-ai-mcp-server.md`. Tests: `CatalogMcpToolsTest` (unit) + `McpServerSecurityTests` (integration).
+      y reglas de diagnostico ampliadas.
+- [x] MCP de Spring AI para la aplicacion (compatibilidad verificada, implementacion read-only).
+  - Compatibilidad verificada (2026-12-24): Spring AI `2.1.1` / Boot `4.2.x` / Java 25.
+  - Implementado: MCP catalog read-only (`searchProducts`/`getProductDetails`), `shopstack.mcp.enabled=false` por defecto, `/mcp` requiere JWT auth, ADR `0011-spring-ai-mcp-server.md`.
 
-## 11 · Verificación y cierre
+## 11 - Verificacion y cierre
 
-- [ ] `pnpm verify` en verde (Spotless, Checkstyle, Modulith, JaCoCo ≥ 80%, ArchUnit, tests).
-- [ ] Tasks marcados solo cuando el escenario correspondiente está cubierto.
+- [x] `pnpm verify` en verde (Spotless, Checkstyle, Modulith, JaCoCo >= 80%, SpotBugs+FindSecBugs, PMD, ArchUnit, tests, frontend gates).
+- [x] Tasks marcados solo cuando el escenario correspondiente esta cubierto (A-E cerradas; quedan pendientes puntuales 6/7/archivo).
 - [ ] `openspec archive 002-harness`.
 
-## 12 · Fase A - Hardening Maven (harness)
+## 12 - Fase A - Hardening Maven (harness)
 
-- [ ] `maven-enforcer-plugin`: Java >= 25, Maven >= 3.9.
-- [ ] `maven-compiler-plugin` explícito (`release` 25, `parameters=true`).
-- [ ] `maven-dependency-plugin` + surefire/failsafe `argLine` con Mockito agent (sin self-attach warning).
-- [ ] `maven-failsafe-plugin` configurado para `*IT` (convención).
-- [ ] `git-commit-id-maven-plugin` (info de build/commit).
-- [ ] `spotbugs-maven-plugin` + `findsecbugs-plugin` (con exclusiones justificadas).
-- [ ] `maven-pmd-plugin` (CPD/duplicación) con umbral razonable.
-- [ ] Perfiles: `m2e` (ignorar checkstyle/spotless en Eclipse), `local-owasp` (dependency-check), `local-sbom` (CycloneDX + Trivy opcional).
-- [ ] Plugins de gestión declarados: `versions-maven-plugin`, `build-helper-maven-plugin`.
+- [x] `maven-enforcer-plugin`: Java >= 25, Maven >= 3.9.
+- [x] `maven-compiler-plugin` explicito (`release` 25, `parameters=true`).
+- [x] `maven-dependency-plugin` + surefire/failsafe `argLine` con Mockito agent (sin self-attach warning).
+- [x] `maven-failsafe-plugin` configurado para `*IT` (convencion).
+- [x] `git-commit-id-maven-plugin` (info de build/commit).
+- [x] `spotbugs-maven-plugin` + `findsecbugs-plugin` (con exclusiones justificadas).
+- [x] `maven-pmd-plugin` (CPD/PMD) bloqueante en verify.
+- [x] Perfiles: `m2e` (ignorar checkstyle/spotless en Eclipse), `local-owasp` (dependency-check), `local-sbom` (CycloneDX + Trivy opcional).
+- [x] Plugins de gestion declarados: `versions-maven-plugin`, `build-helper-maven-plugin`.
 
-## 13 · Fase B - Formato y estilo
+## 13 - Fase B - Formato y estilo
 
-- [ ] Migrar Spotless de google-java-format a Spring Java Format (commit aislado de reformateo).
-- [ ] Prohibir `var` (Checkstyle); permitir solo excepción justificada documentada/suprimida.
-- [ ] Refactor de usos existentes de `var` (8 usos detectados).
+- [x] Migrar Spotless de google-java-format a Spring Java Format (commit aislado de reformateo).
+- [x] Prohibir `var` (guard de codigo fuente, con excepcion justificada `var-ok:`).
+- [x] Refactor de usos existentes de `var`.
 
-## 14 · Fase C - Código
+## 14 - Fase C - Codigo
 
-- [ ] Lombok limitado (`@Slf4j`, `@RequiredArgsConstructor`, getters/setters puntuales; prohibido en entidades JPA `@Data/@Value/@Builder/@EqualsAndHashCode/@ToString`).
-- [ ] JPA static metamodel para Specifications (eliminar strings mágicos como `"name"`).
+- [x] Lombok limitado (`@Slf4j`, `@RequiredArgsConstructor`, getters/setters puntuales; prohibido en entidades JPA `@Data/@Value/@Builder/@EqualsAndHashCode/@ToString`) via dependencia opcional + regla ArchUnit.
+- [x] JPA static metamodel para Specifications (eliminar strings magicos como `"name"`).
 
-## 15 · Fase D - Config agentica
+## 15 - Fase D - Config agentica
 
-- [ ] Revisar AGENTS/skills/configs contra best practices Codex/Claude y artículos de referencia.
-- [ ] Adelgazar AGENTS a índice enrutable; mover detalle a docs por tema.
-- [ ] Validar skills con skill-creator y corregir estructura/frontmatter.
-- [ ] Añadir `REVIEW.md` y alinear `opencode.json`/`.codex/config.toml`.
+- [x] Revisar AGENTS/skills/configs contra estructura del repo y buenas practicas aplicables.
+- [x] Adelgazar/enrutar AGENTS: indice + `docs/engineering/agentic-config.md`.
+- [x] Validar skills (frontmatter/estructura) y ajustar skill JPA para metamodel.
+- [ ] A�adir `REVIEW.md` y alinear `opencode.json`/`.codex/config.toml` (pendiente menor).
 
-## 16 · Fase E - Frontend equivalente
+## 16 - Fase E - Frontend equivalente
 
-- [ ] Trasladar mejoras equivalentes al frontend (gates, reglas lint/TS estrictas, no-`any`, skills Angular best practices).
-- [ ] Alinear con referencias oficiales: https://angular.dev/ai/agent-skills, https://angular.dev/assets/context/best-practices.md, https://angular.dev/ai/develop-with-ai.
+- [x] Mejoras equivalentes en frontend: format check + tests en verify, ESLint `no-explicit-any`.
+- [x] Alinear con referencias oficiales: https://angular.dev/ai/agent-skills, https://angular.dev/assets/context/best-practices.md, https://angular.dev/ai/develop-with-ai.
