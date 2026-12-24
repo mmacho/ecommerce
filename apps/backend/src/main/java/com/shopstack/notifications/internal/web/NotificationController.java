@@ -21,28 +21,28 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/notifications")
 class NotificationController {
 
-  private final NotificationService notifications;
+	private final NotificationService notifications;
 
-  NotificationController(NotificationService notifications) {
-    this.notifications = notifications;
-  }
+	NotificationController(NotificationService notifications) {
+		this.notifications = notifications;
+	}
 
-  @GetMapping
-  PageResponse<NotificationResponse> list(
-      @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC)
-          Pageable pageable,
-      @AuthenticationPrincipal Jwt jwt) {
-    return PageResponse.from(
-        notifications.list(CurrentUser.from(jwt).id(), pageable).map(NotificationResponse::from));
-  }
+	@GetMapping
+	PageResponse<NotificationResponse> list(
+			@PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
+			@AuthenticationPrincipal Jwt jwt) {
+		return PageResponse
+			.from(notifications.list(CurrentUser.from(jwt).id(), pageable).map(NotificationResponse::from));
+	}
 
-  @GetMapping("/unread-count")
-  Map<String, Long> unreadCount(@AuthenticationPrincipal Jwt jwt) {
-    return Map.of("unread", notifications.unreadCount(CurrentUser.from(jwt).id()));
-  }
+	@GetMapping("/unread-count")
+	Map<String, Long> unreadCount(@AuthenticationPrincipal Jwt jwt) {
+		return Map.of("unread", notifications.unreadCount(CurrentUser.from(jwt).id()));
+	}
 
-  @PatchMapping("/{id}/read")
-  NotificationResponse markRead(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
-    return NotificationResponse.from(notifications.markRead(id, CurrentUser.from(jwt).id()));
-  }
+	@PatchMapping("/{id}/read")
+	NotificationResponse markRead(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
+		return NotificationResponse.from(notifications.markRead(id, CurrentUser.from(jwt).id()));
+	}
+
 }

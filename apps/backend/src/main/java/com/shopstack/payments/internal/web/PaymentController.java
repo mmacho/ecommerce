@@ -21,37 +21,36 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/payments")
 class PaymentController {
 
-  private final PaymentService payments;
+	private final PaymentService payments;
 
-  PaymentController(PaymentService payments) {
-    this.payments = payments;
-  }
+	PaymentController(PaymentService payments) {
+		this.payments = payments;
+	}
 
-  @GetMapping("/{paymentIntentId}")
-  PaymentResponse get(@PathVariable UUID paymentIntentId, @AuthenticationPrincipal Jwt jwt) {
-    CurrentUser user = CurrentUser.from(jwt);
-    return PaymentResponse.from(payments.getIntent(paymentIntentId, user.id(), user.isAdmin()));
-  }
+	@GetMapping("/{paymentIntentId}")
+	PaymentResponse get(@PathVariable UUID paymentIntentId, @AuthenticationPrincipal Jwt jwt) {
+		CurrentUser user = CurrentUser.from(jwt);
+		return PaymentResponse.from(payments.getIntent(paymentIntentId, user.id(), user.isAdmin()));
+	}
 
-  /** Sandbox endpoint: the checkout simulator calls it with an explicit scenario. */
-  @PostMapping("/{paymentIntentId}/simulate")
-  PaymentResponse simulate(
-      @PathVariable UUID paymentIntentId,
-      @Valid @RequestBody SimulatePaymentRequest request,
-      @AuthenticationPrincipal Jwt jwt) {
-    CurrentUser user = CurrentUser.from(jwt);
-    return PaymentResponse.from(
-        payments.simulate(
-            paymentIntentId, user.id(), user.isAdmin(), request.cardNumber(), request.scenario()));
-  }
+	/** Sandbox endpoint: the checkout simulator calls it with an explicit scenario. */
+	@PostMapping("/{paymentIntentId}/simulate")
+	PaymentResponse simulate(@PathVariable UUID paymentIntentId, @Valid @RequestBody SimulatePaymentRequest request,
+			@AuthenticationPrincipal Jwt jwt) {
+		CurrentUser user = CurrentUser.from(jwt);
+		return PaymentResponse.from(payments.simulate(paymentIntentId, user.id(), user.isAdmin(), request.cardNumber(),
+				request.scenario()));
+	}
 
-  /** Provider callback simulation; guarded by the shared webhook secret, not by a user JWT. */
-  @PostMapping("/webhook")
-  PaymentResponse webhook(
-      @RequestHeader("X-Webhook-Secret") String secret,
-      @Valid @RequestBody WebhookRequest request) {
-    return PaymentResponse.from(
-        payments.handleWebhook(
-            secret, request.paymentIntentId(), request.status(), request.reason()));
-  }
+	/**
+	 * Provider callback simulation; guarded by the shared webhook secret, not by a user
+	 * JWT.
+	 */
+	@PostMapping("/webhook")
+	PaymentResponse webhook(@RequestHeader("X-Webhook-Secret") String secret,
+			@Valid @RequestBody WebhookRequest request) {
+		return PaymentResponse
+			.from(payments.handleWebhook(secret, request.paymentIntentId(), request.status(), request.reason()));
+	}
+
 }

@@ -28,55 +28,41 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/products")
 class ProductController {
 
-  private final CatalogService catalog;
+	private final CatalogService catalog;
 
-  ProductController(CatalogService catalog) {
-    this.catalog = catalog;
-  }
+	ProductController(CatalogService catalog) {
+		this.catalog = catalog;
+	}
 
-  @GetMapping
-  PageResponse<ProductResponse> list(
-      @RequestParam(required = false) String q,
-      @RequestParam(required = false) String category,
-      @RequestParam(required = false) BigDecimal minPrice,
-      @RequestParam(required = false) BigDecimal maxPrice,
-      @RequestParam(required = false) Boolean inStock,
-      @PageableDefault(size = 12, sort = "name") Pageable pageable) {
-    var filter = new ProductFilter(q, category, minPrice, maxPrice, inStock);
-    return PageResponse.from(catalog.search(filter, pageable).map(ProductResponse::from));
-  }
+	@GetMapping
+	PageResponse<ProductResponse> list(@RequestParam(required = false) String q,
+			@RequestParam(required = false) String category, @RequestParam(required = false) BigDecimal minPrice,
+			@RequestParam(required = false) BigDecimal maxPrice, @RequestParam(required = false) Boolean inStock,
+			@PageableDefault(size = 12, sort = "name") Pageable pageable) {
+		ProductFilter filter = new ProductFilter(q, category, minPrice, maxPrice, inStock);
+		return PageResponse.from(catalog.search(filter, pageable).map(ProductResponse::from));
+	}
 
-  @GetMapping("/{id}")
-  ProductResponse get(@PathVariable UUID id) {
-    return ProductResponse.from(catalog.getEntity(id));
-  }
+	@GetMapping("/{id}")
+	ProductResponse get(@PathVariable UUID id) {
+		return ProductResponse.from(catalog.getEntity(id));
+	}
 
-  @PostMapping
-  @ResponseStatus(HttpStatus.CREATED)
-  @PreAuthorize("hasRole('ADMIN')")
-  ProductResponse create(@Valid @RequestBody CreateProductRequest request) {
-    Product product =
-        catalog.create(
-            request.name(),
-            request.slug(),
-            request.description(),
-            request.price(),
-            request.stock(),
-            request.categorySlug());
-    return ProductResponse.from(product);
-  }
+	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
+	@PreAuthorize("hasRole('ADMIN')")
+	ProductResponse create(@Valid @RequestBody CreateProductRequest request) {
+		Product product = catalog.create(request.name(), request.slug(), request.description(), request.price(),
+				request.stock(), request.categorySlug());
+		return ProductResponse.from(product);
+	}
 
-  @PutMapping("/{id}")
-  @PreAuthorize("hasRole('ADMIN')")
-  ProductResponse update(@PathVariable UUID id, @Valid @RequestBody UpdateProductRequest request) {
-    Product product =
-        catalog.update(
-            id,
-            request.name(),
-            request.description(),
-            request.price(),
-            request.stock(),
-            request.categorySlug());
-    return ProductResponse.from(product);
-  }
+	@PutMapping("/{id}")
+	@PreAuthorize("hasRole('ADMIN')")
+	ProductResponse update(@PathVariable UUID id, @Valid @RequestBody UpdateProductRequest request) {
+		Product product = catalog.update(id, request.name(), request.description(), request.price(), request.stock(),
+				request.categorySlug());
+		return ProductResponse.from(product);
+	}
+
 }

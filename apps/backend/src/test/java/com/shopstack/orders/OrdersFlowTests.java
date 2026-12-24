@@ -29,251 +29,208 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 
 /**
- * Black-box integration test of the checkout saga: HTTP + real PostgreSQL + async domain events.
+ * Black-box integration test of the checkout saga: HTTP + real PostgreSQL + async domain
+ * events.
  *
- * <p>It deliberately uses plain {@link HttpClient} instead of a framework-specific client so the
- * test reads like a real consumer of the API.
+ * <p>
+ * It deliberately uses plain {@link HttpClient} instead of a framework-specific client so
+ * the test reads like a real consumer of the API.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Import(TestcontainersConfiguration.class)
 @ActiveProfiles("test")
 class OrdersFlowTests {
 
-  private static final String APPROVED_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000001";
-  private static final String DECLINED_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000002";
-  private static final String TIMEOUT_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000003";
-  private static final String CONTENDED_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000005";
-  private static final String VALID_CARD = "4242424242424242";
+	private static final String APPROVED_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000001";
 
-  private final HttpClient client = HttpClient.newHttpClient();
+	private static final String DECLINED_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000002";
 
-  @Autowired Environment environment;
-  @Autowired JdbcTemplate jdbc;
+	private static final String TIMEOUT_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000003";
 
-  private String baseUrl;
+	private static final String CONTENDED_PRODUCT = "aaaaaaaa-0000-0000-0000-000000000005";
 
-  @BeforeEach
-  void setUp() {
-    baseUrl = "http://localhost:" + environment.getProperty("local.server.port");
-  }
+	private static final String VALID_CARD = "4242424242424242";
 
-  @Test
-  void approvedPaymentMarksOrderPaidKeepsStockAndNotifies() throws Exception {
-    String token = register();
-    int initialStock = stockOf(APPROVED_PRODUCT);
+	private final HttpClient client = HttpClient.newHttpClient();
 
-    addToCart(token, APPROVED_PRODUCT, 2);
+	@Autowired
+	Environment environment;
 
-    String key = UUID.randomUUID().toString();
-    HttpResponse<String> created = placeOrder(token, key, APPROVED_PRODUCT, 2);
-    assertEquals(201, created.statusCode(), created.body());
+	@Autowired
+	JdbcTemplate jdbc;
 
-    String orderId = JsonPath.read(created.body(), "$.id");
-    String paymentId = JsonPath.read(created.body(), "$.paymentIntentId");
+	private String baseUrl;
 
-    // Idempotent replay: same key, same order, no double reservation.
-    HttpResponse<String> replay = placeOrder(token, key, APPROVED_PRODUCT, 2);
-    assertEquals(orderId, JsonPath.read(replay.body(), "$.id"));
-    assertEquals(initialStock - 2, stockOf(APPROVED_PRODUCT));
+	@BeforeEach
+	void setUp() {
+		baseUrl = "http://localhost:" + environment.getProperty("local.server.port");
+	}
 
-    HttpResponse<String> payment = simulate(token, paymentId, "APPROVED");
-    assertEquals(200, payment.statusCode(), payment.body());
+	@Test
+	void approvedPaymentMarksOrderPaidKeepsStockAndNotifies() throws Exception {
+		String token = register();
+		int initialStock = stockOf(APPROVED_PRODUCT);
 
-    await()
-        .atMost(ofSeconds(10))
-        .untilAsserted(() ->
-            assertEquals(
-                "PAID", JsonPath.read(get("/api/orders/" + orderId, token).body(), "$.status")));
+		addToCart(token, APPROVED_PRODUCT, 2);
 
-    await()
-        .atMost(ofSeconds(10))
-        .untilAsserted(() ->
-            assertThat(get("/api/notifications", token).body()).contains("PAYMENT_SUCCEEDED"));
+		String key = UUID.randomUUID().toString();
+		HttpResponse<String> created = placeOrder(token, key, APPROVED_PRODUCT, 2);
+		assertEquals(201, created.statusCode(), created.body());
 
-    // A successful sale keeps the reservation.
-    assertEquals(initialStock - 2, stockOf(APPROVED_PRODUCT));
-  }
+		String orderId = JsonPath.read(created.body(), "$.id");
+		String paymentId = JsonPath.read(created.body(), "$.paymentIntentId");
 
-  @Test
-  void declinedPaymentFailsOrderAndReleasesStock() throws Exception {
-    String token = register();
-    int initialStock = stockOf(DECLINED_PRODUCT);
+		// Idempotent replay: same key, same order, no double reservation.
+		HttpResponse<String> replay = placeOrder(token, key, APPROVED_PRODUCT, 2);
+		assertEquals(orderId, JsonPath.read(replay.body(), "$.id"));
+		assertEquals(initialStock - 2, stockOf(APPROVED_PRODUCT));
 
-    HttpResponse<String> created =
-        placeOrder(token, UUID.randomUUID().toString(), DECLINED_PRODUCT, 3);
-    assertEquals(201, created.statusCode(), created.body());
-    String orderId = JsonPath.read(created.body(), "$.id");
-    String paymentId = JsonPath.read(created.body(), "$.paymentIntentId");
+		HttpResponse<String> payment = simulate(token, paymentId, "APPROVED");
+		assertEquals(200, payment.statusCode(), payment.body());
 
-    await()
-        .atMost(ofSeconds(5))
-        .untilAsserted(() -> assertEquals(initialStock - 3, stockOf(DECLINED_PRODUCT)));
+		await().atMost(ofSeconds(10))
+			.untilAsserted(
+					() -> assertEquals("PAID", JsonPath.read(get("/api/orders/" + orderId, token).body(), "$.status")));
 
-    assertEquals(200, simulate(token, paymentId, "DECLINED").statusCode());
+		await().atMost(ofSeconds(10))
+			.untilAsserted(() -> assertThat(get("/api/notifications", token).body()).contains("PAYMENT_SUCCEEDED"));
 
-    await()
-        .atMost(ofSeconds(10))
-        .untilAsserted(() ->
-            assertEquals(
-                "PAYMENT_FAILED",
-                JsonPath.read(get("/api/orders/" + orderId, token).body(), "$.status")));
+		// A successful sale keeps the reservation.
+		assertEquals(initialStock - 2, stockOf(APPROVED_PRODUCT));
+	}
 
-    // Compensating transaction restored the reservation.
-    await()
-        .atMost(ofSeconds(10))
-        .untilAsserted(() -> assertEquals(initialStock, stockOf(DECLINED_PRODUCT)));
+	@Test
+	void declinedPaymentFailsOrderAndReleasesStock() throws Exception {
+		String token = register();
+		int initialStock = stockOf(DECLINED_PRODUCT);
 
-    await()
-        .atMost(ofSeconds(10))
-        .untilAsserted(
-            () -> assertThat(get("/api/notifications", token).body()).contains("PAYMENT_FAILED"));
-  }
+		HttpResponse<String> created = placeOrder(token, UUID.randomUUID().toString(), DECLINED_PRODUCT, 3);
+		assertEquals(201, created.statusCode(), created.body());
+		String orderId = JsonPath.read(created.body(), "$.id");
+		String paymentId = JsonPath.read(created.body(), "$.paymentIntentId");
 
-  @Test
-  void gatewayTimeoutIsReportedAsFailureAndReleasesStock() throws Exception {
-    String token = register();
-    int initialStock = stockOf(TIMEOUT_PRODUCT);
+		await().atMost(ofSeconds(5)).untilAsserted(() -> assertEquals(initialStock - 3, stockOf(DECLINED_PRODUCT)));
 
-    HttpResponse<String> created =
-        placeOrder(token, UUID.randomUUID().toString(), TIMEOUT_PRODUCT, 1);
-    String orderId = JsonPath.read(created.body(), "$.id");
-    String paymentId = JsonPath.read(created.body(), "$.paymentIntentId");
+		assertEquals(200, simulate(token, paymentId, "DECLINED").statusCode());
 
-    assertEquals(200, simulate(token, paymentId, "TIMEOUT").statusCode());
+		await().atMost(ofSeconds(10))
+			.untilAsserted(() -> assertEquals("PAYMENT_FAILED",
+					JsonPath.read(get("/api/orders/" + orderId, token).body(), "$.status")));
 
-    await()
-        .atMost(ofSeconds(10))
-        .untilAsserted(() -> {
-          String order = get("/api/orders/" + orderId, token).body();
-          assertEquals("PAYMENT_FAILED", JsonPath.read(order, "$.status"));
-          assertThat((String) JsonPath.read(order, "$.failureReason")).contains("GATEWAY_ERROR");
-        });
+		// Compensating transaction restored the reservation.
+		await().atMost(ofSeconds(10)).untilAsserted(() -> assertEquals(initialStock, stockOf(DECLINED_PRODUCT)));
 
-    await()
-        .atMost(ofSeconds(10))
-        .untilAsserted(() -> assertEquals(initialStock, stockOf(TIMEOUT_PRODUCT)));
-  }
+		await().atMost(ofSeconds(10))
+			.untilAsserted(() -> assertThat(get("/api/notifications", token).body()).contains("PAYMENT_FAILED"));
+	}
 
-  @Test
-  void concurrentCheckoutsCannotOversell() throws Exception {
-    String token = register();
-    jdbc.update("update products set stock = 1 where id = ?::uuid", CONTENDED_PRODUCT);
+	@Test
+	void gatewayTimeoutIsReportedAsFailureAndReleasesStock() throws Exception {
+		String token = register();
+		int initialStock = stockOf(TIMEOUT_PRODUCT);
 
-    ExecutorService pool = Executors.newFixedThreadPool(2);
-    CountDownLatch ready = new CountDownLatch(2);
-    CountDownLatch start = new CountDownLatch(1);
-    try {
-      List<Future<Integer>> futures =
-          List.of(
-              pool.submit(checkoutTask(token, ready, start)),
-              pool.submit(checkoutTask(token, ready, start)));
+		HttpResponse<String> created = placeOrder(token, UUID.randomUUID().toString(), TIMEOUT_PRODUCT, 1);
+		String orderId = JsonPath.read(created.body(), "$.id");
+		String paymentId = JsonPath.read(created.body(), "$.paymentIntentId");
 
-      assertThat(ready.await(10, TimeUnit.SECONDS)).isTrue();
-      start.countDown();
+		assertEquals(200, simulate(token, paymentId, "TIMEOUT").statusCode());
 
-      List<Integer> statuses =
-          List.of(
-              futures.get(0).get(60, TimeUnit.SECONDS), futures.get(1).get(60, TimeUnit.SECONDS));
+		await().atMost(ofSeconds(10)).untilAsserted(() -> {
+			String order = get("/api/orders/" + orderId, token).body();
+			assertEquals("PAYMENT_FAILED", JsonPath.read(order, "$.status"));
+			assertThat((String) JsonPath.read(order, "$.failureReason")).contains("GATEWAY_ERROR");
+		});
 
-      assertThat(statuses).containsExactlyInAnyOrder(201, 409);
-      assertEquals(0, stockOf(CONTENDED_PRODUCT), "Exactly one unit was sold");
-    } finally {
-      pool.shutdownNow();
-    }
-  }
+		await().atMost(ofSeconds(10)).untilAsserted(() -> assertEquals(initialStock, stockOf(TIMEOUT_PRODUCT)));
+	}
 
-  private java.util.concurrent.Callable<Integer> checkoutTask(
-      String token, CountDownLatch ready, CountDownLatch start) {
-    return () -> {
-      ready.countDown();
-      start.await();
-      return placeOrder(token, UUID.randomUUID().toString(), CONTENDED_PRODUCT, 1).statusCode();
-    };
-  }
+	@Test
+	void concurrentCheckoutsCannotOversell() throws Exception {
+		String token = register();
+		jdbc.update("update products set stock = 1 where id = ?::uuid", CONTENDED_PRODUCT);
 
-  // ------------------------------------------------------------------ helpers
+		ExecutorService pool = Executors.newFixedThreadPool(2);
+		CountDownLatch ready = new CountDownLatch(2);
+		CountDownLatch start = new CountDownLatch(1);
+		try {
+			List<Future<Integer>> futures = List.of(pool.submit(checkoutTask(token, ready, start)),
+					pool.submit(checkoutTask(token, ready, start)));
 
-  private String register() throws Exception {
-    String email = "student-" + UUID.randomUUID() + "@example.com";
-    HttpResponse<String> response =
-        send(
-            "POST",
-            "/api/auth/register",
-            """
-            {"email":"%s","password":"Secret123!","displayName":"Test Student"}
-            """
-                .formatted(email),
-            null,
-            Map.of());
-    assertEquals(201, response.statusCode(), response.body());
-    return JsonPath.read(response.body(), "$.accessToken");
-  }
+			assertThat(ready.await(10, TimeUnit.SECONDS)).isTrue();
+			start.countDown();
 
-  private void addToCart(String token, String productId, int quantity) throws Exception {
-    HttpResponse<String> response =
-        send(
-            "POST",
-            "/api/cart/items",
-            """
-            {"productId":"%s","quantity":%d}
-            """
-                .formatted(productId, quantity),
-            token,
-            Map.of());
-    assertEquals(200, response.statusCode(), response.body());
-  }
+			List<Integer> statuses = List.of(futures.get(0).get(60, TimeUnit.SECONDS),
+					futures.get(1).get(60, TimeUnit.SECONDS));
 
-  private HttpResponse<String> placeOrder(
-      String token, String idempotencyKey, String productId, int quantity) throws Exception {
-    return send(
-        "POST",
-        "/api/orders",
-        """
-        {"items":[{"productId":"%s","quantity":%d}]}
-        """
-            .formatted(productId, quantity),
-        token,
-        Map.of("Idempotency-Key", idempotencyKey));
-  }
+			assertThat(statuses).containsExactlyInAnyOrder(201, 409);
+			assertEquals(0, stockOf(CONTENDED_PRODUCT), "Exactly one unit was sold");
+		}
+		finally {
+			pool.shutdownNow();
+		}
+	}
 
-  private HttpResponse<String> simulate(String token, String paymentId, String scenario)
-      throws Exception {
-    return send(
-        "POST",
-        "/api/payments/" + paymentId + "/simulate",
-        """
-        {"cardNumber":"%s","scenario":"%s"}
-        """
-            .formatted(VALID_CARD, scenario),
-        token,
-        Map.of());
-  }
+	private java.util.concurrent.Callable<Integer> checkoutTask(String token, CountDownLatch ready,
+			CountDownLatch start) {
+		return () -> {
+			ready.countDown();
+			start.await();
+			return placeOrder(token, UUID.randomUUID().toString(), CONTENDED_PRODUCT, 1).statusCode();
+		};
+	}
 
-  private HttpResponse<String> get(String path, String token) throws Exception {
-    return send("GET", path, null, token, Map.of());
-  }
+	// ------------------------------------------------------------------ helpers
 
-  private int stockOf(String productId) throws Exception {
-    HttpResponse<String> response = get("/api/products/" + productId, null);
-    assertEquals(200, response.statusCode(), response.body());
-    return JsonPath.read(response.body(), "$.stock");
-  }
+	private String register() throws Exception {
+		String email = "student-" + UUID.randomUUID() + "@example.com";
+		HttpResponse<String> response = send("POST", "/api/auth/register", """
+				{"email":"%s","password":"Secret123!","displayName":"Test Student"}
+				""".formatted(email), null, Map.of());
+		assertEquals(201, response.statusCode(), response.body());
+		return JsonPath.read(response.body(), "$.accessToken");
+	}
 
-  private HttpResponse<String> send(
-      String method, String path, String body, String token, Map<String, String> extraHeaders)
-      throws Exception {
-    HttpRequest.Builder builder =
-        HttpRequest.newBuilder(URI.create(baseUrl + path))
-            .header("Content-Type", "application/json");
-    if (token != null) {
-      builder.header("Authorization", "Bearer " + token);
-    }
-    extraHeaders.forEach(builder::header);
-    builder.method(
-        method,
-        body == null
-            ? HttpRequest.BodyPublishers.noBody()
-            : HttpRequest.BodyPublishers.ofString(body));
-    return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
-  }
+	private void addToCart(String token, String productId, int quantity) throws Exception {
+		HttpResponse<String> response = send("POST", "/api/cart/items", """
+				{"productId":"%s","quantity":%d}
+				""".formatted(productId, quantity), token, Map.of());
+		assertEquals(200, response.statusCode(), response.body());
+	}
+
+	private HttpResponse<String> placeOrder(String token, String idempotencyKey, String productId, int quantity)
+			throws Exception {
+		return send("POST", "/api/orders", """
+				{"items":[{"productId":"%s","quantity":%d}]}
+				""".formatted(productId, quantity), token, Map.of("Idempotency-Key", idempotencyKey));
+	}
+
+	private HttpResponse<String> simulate(String token, String paymentId, String scenario) throws Exception {
+		return send("POST", "/api/payments/" + paymentId + "/simulate", """
+				{"cardNumber":"%s","scenario":"%s"}
+				""".formatted(VALID_CARD, scenario), token, Map.of());
+	}
+
+	private HttpResponse<String> get(String path, String token) throws Exception {
+		return send("GET", path, null, token, Map.of());
+	}
+
+	private int stockOf(String productId) throws Exception {
+		HttpResponse<String> response = get("/api/products/" + productId, null);
+		assertEquals(200, response.statusCode(), response.body());
+		return JsonPath.read(response.body(), "$.stock");
+	}
+
+	private HttpResponse<String> send(String method, String path, String body, String token,
+			Map<String, String> extraHeaders) throws Exception {
+		HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(baseUrl + path))
+			.header("Content-Type", "application/json");
+		if (token != null) {
+			builder.header("Authorization", "Bearer " + token);
+		}
+		extraHeaders.forEach(builder::header);
+		builder.method(method,
+				body == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body));
+		return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+	}
+
 }

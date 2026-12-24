@@ -26,132 +26,130 @@ import org.springframework.data.jpa.domain.Specification;
 
 class CatalogServiceTest {
 
-  private final ProductRepository products = mock(ProductRepository.class);
-  private final CategoryRepository categories = mock(CategoryRepository.class);
-  private final CatalogService service = new CatalogService(products, categories);
+	private final ProductRepository products = mock(ProductRepository.class);
 
-  private Category category() {
-    return new Category("keyboards", "Keyboards");
-  }
+	private final CategoryRepository categories = mock(CategoryRepository.class);
 
-  private Product product(Category cat) {
-    return new Product("K1", "k1", "desc", new BigDecimal("10.00"), 5, cat);
-  }
+	private final CatalogService service = new CatalogService(products, categories);
 
-  @Test
-  void search_appliesFilters() {
-    when(products.findAll(any(Specification.class), eq(Pageable.unpaged())))
-        .thenReturn(new PageImpl<>(List.of()));
-    Page<Product> page =
-        service.search(
-            new ProductFilter(
-                "key", "keyboards", new BigDecimal("1.00"), new BigDecimal("20.00"), true),
-            Pageable.unpaged());
-    assertThat(page.getContent()).isEmpty();
-    verify(products).findAll(any(Specification.class), eq(Pageable.unpaged()));
-  }
+	private Category category() {
+		return new Category("keyboards", "Keyboards");
+	}
 
-  @Test
-  void search_worksWithEmptyFilter() {
-    when(products.findAll(any(Specification.class), eq(Pageable.unpaged())))
-        .thenReturn(Page.empty());
-    Page<Product> page =
-        service.search(new ProductFilter(null, " ", null, null, false), Pageable.unpaged());
-    assertThat(page).isEmpty();
-  }
+	private Product product(Category cat) {
+		return new Product("K1", "k1", "desc", new BigDecimal("10.00"), 5, cat);
+	}
 
-  @Test
-  void getEntity_returnsActiveProduct() {
-    Category cat = category();
-    Product p = product(cat);
-    UUID id = UUID.randomUUID();
-    when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
-    assertThat(service.getEntity(id)).isSameAs(p);
-  }
+	@Test
+	void search_appliesFilters() {
+		when(products.findAll(any(Specification.class), eq(Pageable.unpaged()))).thenReturn(new PageImpl<>(List.of()));
+		Page<Product> page = service.search(
+				new ProductFilter("key", "keyboards", new BigDecimal("1.00"), new BigDecimal("20.00"), true),
+				Pageable.unpaged());
+		assertThat(page.getContent()).isEmpty();
+		verify(products).findAll(any(Specification.class), eq(Pageable.unpaged()));
+	}
 
-  @Test
-  void getEntity_missingThrowsNotFound() {
-    UUID id = UUID.randomUUID();
-    when(products.findWithCategoryById(id)).thenReturn(Optional.empty());
-    assertThatThrownBy(() -> service.getEntity(id)).isInstanceOf(ApiException.NotFound.class);
-  }
+	@Test
+	void search_worksWithEmptyFilter() {
+		when(products.findAll(any(Specification.class), eq(Pageable.unpaged()))).thenReturn(Page.empty());
+		Page<Product> page = service.search(new ProductFilter(null, " ", null, null, false), Pageable.unpaged());
+		assertThat(page).isEmpty();
+	}
 
-  @Test
-  void create_rejectsDuplicateSlug() {
-    when(products.existsBySlug("k1")).thenReturn(true);
-    assertThatThrownBy(() -> service.create("K1", "k1", "d", BigDecimal.ONE, 1, "keyboards"))
-        .isInstanceOf(ApiException.Conflict.class);
-  }
+	@Test
+	void getEntity_returnsActiveProduct() {
+		Category cat = category();
+		Product p = product(cat);
+		UUID id = UUID.randomUUID();
+		when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
+		assertThat(service.getEntity(id)).isSameAs(p);
+	}
 
-  @Test
-  void create_savesProduct() {
-    when(products.existsBySlug("k1")).thenReturn(false);
-    when(categories.findBySlug("keyboards")).thenReturn(Optional.of(category()));
-    when(products.save(any(Product.class))).thenAnswer(inv -> inv.getArgument(0));
+	@Test
+	void getEntity_missingThrowsNotFound() {
+		UUID id = UUID.randomUUID();
+		when(products.findWithCategoryById(id)).thenReturn(Optional.empty());
+		assertThatThrownBy(() -> service.getEntity(id)).isInstanceOf(ApiException.NotFound.class);
+	}
 
-    Product p = service.create("K1", "k1", "d", new BigDecimal("10.00"), 5, "keyboards");
+	@Test
+	void create_rejectsDuplicateSlug() {
+		when(products.existsBySlug("k1")).thenReturn(true);
+		assertThatThrownBy(() -> service.create("K1", "k1", "d", BigDecimal.ONE, 1, "keyboards"))
+			.isInstanceOf(ApiException.Conflict.class);
+	}
 
-    assertThat(p.getName()).isEqualTo("K1");
-    assertThat(p.getCategory().getSlug()).isEqualTo("keyboards");
-  }
+	@Test
+	void create_savesProduct() {
+		when(products.existsBySlug("k1")).thenReturn(false);
+		when(categories.findBySlug("keyboards")).thenReturn(Optional.of(category()));
+		when(products.save(any(Product.class))).thenAnswer(inv -> inv.getArgument(0));
 
-  @Test
-  void update_updatesProduct() {
-    Category cat = category();
-    Product p = product(cat);
-    UUID id = UUID.randomUUID();
-    when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
-    when(categories.findBySlug("keyboards")).thenReturn(Optional.of(cat));
+		Product p = service.create("K1", "k1", "d", new BigDecimal("10.00"), 5, "keyboards");
 
-    Product updated = service.update(id, "K2", "d2", new BigDecimal("12.00"), 7, "keyboards");
+		assertThat(p.getName()).isEqualTo("K1");
+		assertThat(p.getCategory().getSlug()).isEqualTo("keyboards");
+	}
 
-    assertThat(updated.getName()).isEqualTo("K2");
-    assertThat(updated.getStock()).isEqualTo(7);
-  }
+	@Test
+	void update_updatesProduct() {
+		Category cat = category();
+		Product p = product(cat);
+		UUID id = UUID.randomUUID();
+		when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
+		when(categories.findBySlug("keyboards")).thenReturn(Optional.of(cat));
 
-  @Test
-  void reserveStock_reservesAndFlushes() {
-    Category cat = category();
-    Product p = product(cat);
-    UUID id = UUID.randomUUID();
-    when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
+		Product updated = service.update(id, "K2", "d2", new BigDecimal("12.00"), 7, "keyboards");
 
-    CatalogApi.ProductSnapshot snap = service.reserveStock(id, 2);
+		assertThat(updated.getName()).isEqualTo("K2");
+		assertThat(updated.getStock()).isEqualTo(7);
+	}
 
-    assertThat(snap.name()).isEqualTo("K1");
-    assertThat(p.getStock()).isEqualTo(3);
-    verify(products).flush();
-  }
+	@Test
+	void reserveStock_reservesAndFlushes() {
+		Category cat = category();
+		Product p = product(cat);
+		UUID id = UUID.randomUUID();
+		when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
 
-  @Test
-  void releaseStock_releases() {
-    Category cat = category();
-    Product p = product(cat);
-    UUID id = UUID.randomUUID();
-    when(products.findById(id)).thenReturn(Optional.of(p));
+		CatalogApi.ProductSnapshot snap = service.reserveStock(id, 2);
 
-    service.releaseStock(id, 2);
+		assertThat(snap.name()).isEqualTo("K1");
+		assertThat(p.getStock()).isEqualTo(3);
+		verify(products).flush();
+	}
 
-    assertThat(p.getStock()).isEqualTo(7);
-  }
+	@Test
+	void releaseStock_releases() {
+		Category cat = category();
+		Product p = product(cat);
+		UUID id = UUID.randomUUID();
+		when(products.findById(id)).thenReturn(Optional.of(p));
 
-  @Test
-  void releaseStock_missingThrows() {
-    UUID id = UUID.randomUUID();
-    when(products.findById(id)).thenReturn(Optional.empty());
-    assertThatThrownBy(() -> service.releaseStock(id, 1)).isInstanceOf(ApiException.NotFound.class);
-  }
+		service.releaseStock(id, 2);
 
-  @Test
-  void getProduct_returnsSnapshot() {
-    Category cat = category();
-    Product p = product(cat);
-    UUID id = UUID.randomUUID();
-    when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
+		assertThat(p.getStock()).isEqualTo(7);
+	}
 
-    CatalogApi.ProductSnapshot snap = service.getProduct(id);
+	@Test
+	void releaseStock_missingThrows() {
+		UUID id = UUID.randomUUID();
+		when(products.findById(id)).thenReturn(Optional.empty());
+		assertThatThrownBy(() -> service.releaseStock(id, 1)).isInstanceOf(ApiException.NotFound.class);
+	}
 
-    assertThat(snap.name()).isEqualTo("K1");
-    assertThat(snap.price()).isEqualByComparingTo("10.00");
-  }
+	@Test
+	void getProduct_returnsSnapshot() {
+		Category cat = category();
+		Product p = product(cat);
+		UUID id = UUID.randomUUID();
+		when(products.findWithCategoryById(id)).thenReturn(Optional.of(p));
+
+		CatalogApi.ProductSnapshot snap = service.getProduct(id);
+
+		assertThat(snap.name()).isEqualTo("K1");
+		assertThat(snap.price()).isEqualByComparingTo("10.00");
+	}
+
 }

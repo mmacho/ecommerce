@@ -14,49 +14,50 @@ import org.springframework.web.servlet.HandlerInterceptor;
 /**
  * Minimal in-memory sliding-window rate limiter for sensitive endpoints.
  *
- * <p>Trade-off: this is per-instance and resets on restart. Good enough for a single-node learning
- * deployment; a distributed system would use Redis or a gateway policy instead.
+ * <p>
+ * Trade-off: this is per-instance and resets on restart. Good enough for a single-node
+ * learning deployment; a distributed system would use Redis or a gateway policy instead.
  */
 @Component
 public class RateLimitInterceptor implements HandlerInterceptor {
 
-  private static final long WINDOW_MS = 60_000L;
+	private static final long WINDOW_MS = 60_000L;
 
-  private final Map<String, Deque<Long>> hits = new ConcurrentHashMap<>();
-  private final int maxRequestsPerMinute;
+	private final Map<String, Deque<Long>> hits = new ConcurrentHashMap<>();
 
-  public RateLimitInterceptor(
-      @Value("${app.rate-limit.requests-per-minute:60}") int maxRequestsPerMinute) {
-    this.maxRequestsPerMinute = maxRequestsPerMinute;
-  }
+	private final int maxRequestsPerMinute;
 
-  @Override
-  public boolean preHandle(
-      HttpServletRequest request, HttpServletResponse response, Object handler) {
-    String path = request.getRequestURI();
-    if (!isSensitive(path)) {
-      return true;
-    }
+	public RateLimitInterceptor(@Value("${app.rate-limit.requests-per-minute:60}") int maxRequestsPerMinute) {
+		this.maxRequestsPerMinute = maxRequestsPerMinute;
+	}
 
-    String bucket = path.startsWith("/api/auth") ? "auth" : "payments";
-    String key = request.getRemoteAddr() + "|" + bucket;
-    long now = System.currentTimeMillis();
+	@Override
+	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+		String path = request.getRequestURI();
+		if (!isSensitive(path)) {
+			return true;
+		}
 
-    Deque<Long> window = hits.computeIfAbsent(key, ignored -> new ArrayDeque<>());
-    synchronized (window) {
-      while (!window.isEmpty() && now - window.peekFirst() >= WINDOW_MS) {
-        window.pollFirst();
-      }
-      if (window.size() >= maxRequestsPerMinute) {
-        throw new ApiException.TooManyRequests(
-            "Rate limit exceeded for " + bucket + ". Retry in less than a minute.");
-      }
-      window.addLast(now);
-    }
-    return true;
-  }
+		String bucket = path.startsWith("/api/auth") ? "auth" : "payments";
+		String key = request.getRemoteAddr() + "|" + bucket;
+		long now = System.currentTimeMillis();
 
-  private boolean isSensitive(String path) {
-    return path.startsWith("/api/auth") || path.startsWith("/api/payments");
-  }
+		Deque<Long> window = hits.computeIfAbsent(key, ignored -> new ArrayDeque<>());
+		synchronized (window) {
+			while (!window.isEmpty() && now - window.peekFirst() >= WINDOW_MS) {
+				window.pollFirst();
+			}
+			if (window.size() >= maxRequestsPerMinute) {
+				throw new ApiException.TooManyRequests(
+						"Rate limit exceeded for " + bucket + ". Retry in less than a minute.");
+			}
+			window.addLast(now);
+		}
+		return true;
+	}
+
+	private boolean isSensitive(String path) {
+		return path.startsWith("/api/auth") || path.startsWith("/api/payments");
+	}
+
 }

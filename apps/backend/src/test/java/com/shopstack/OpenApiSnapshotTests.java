@@ -19,7 +19,8 @@ import org.springframework.test.context.ActiveProfiles;
 /**
  * Exports the live OpenAPI contract to {@code target/openapi.json}.
  *
- * <p>CI uses this artifact for the TypeScript client drift check, so the contract is always
+ * <p>
+ * CI uses this artifact for the TypeScript client drift check, so the contract is always
  * generated from the running application instead of being maintained by hand.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -27,24 +28,22 @@ import org.springframework.test.context.ActiveProfiles;
 @ActiveProfiles("test")
 class OpenApiSnapshotTests {
 
-  @Autowired Environment environment;
+	@Autowired
+	Environment environment;
 
-  @Test
-  void writesOpenApiJson() throws Exception {
-    String url =
-        "http://localhost:" + environment.getProperty("local.server.port") + "/v3/api-docs";
-    HttpResponse<String> response =
-        HttpClient.newHttpClient()
-            .send(
-                HttpRequest.newBuilder(URI.create(url)).GET().build(),
-                HttpResponse.BodyHandlers.ofString());
+	@Test
+	void writesOpenApiJson() throws Exception {
+		String url = "http://localhost:" + environment.getProperty("local.server.port") + "/v3/api-docs";
+		HttpResponse<String> response = HttpClient.newHttpClient()
+			.send(HttpRequest.newBuilder(URI.create(url)).GET().build(), HttpResponse.BodyHandlers.ofString());
 
-    assertEquals(200, response.statusCode(), response.body());
-    String contract = response.body();
-    assertThat(contract).contains("\"openapi\"").contains("/api/products").contains("/api/orders");
+		assertEquals(200, response.statusCode(), response.body());
+		String contract = response.body();
+		assertThat(contract).contains("\"openapi\"").contains("/api/products").contains("/api/orders");
 
-    Path target = Path.of("target", "openapi.json");
-    Files.createDirectories(target.getParent());
-    Files.writeString(target, contract);
-  }
+		Path target = Path.of("target", "openapi.json");
+		Files.createDirectories(target.getParent());
+		Files.writeString(target, contract);
+	}
+
 }

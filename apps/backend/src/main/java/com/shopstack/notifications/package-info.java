@@ -1,4 +1,4 @@
-@ApplicationModule(allowedDependencies = {"orders :: events", "payments :: events", "shared"})
+@ApplicationModule(allowedDependencies = { "orders :: events", "payments :: events", "shared" })
 @NullMarked
 package com.shopstack.notifications;
 

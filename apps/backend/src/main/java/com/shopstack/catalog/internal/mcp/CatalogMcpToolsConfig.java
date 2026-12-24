@@ -10,19 +10,21 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Registers catalog MCP tools only when explicitly enabled.
  *
- * <p>Disabled by default to keep the MCP surface fail-closed.
+ * <p>
+ * Disabled by default to keep the MCP surface fail-closed.
  */
 @Configuration
 @ConditionalOnProperty(name = "shopstack.mcp.enabled", havingValue = "true")
 public class CatalogMcpToolsConfig {
 
-  @Bean
-  CatalogMcpTools catalogMcpTools(CatalogService catalogService) {
-    return new CatalogMcpTools(catalogService);
-  }
+	@Bean
+	CatalogMcpTools catalogMcpTools(CatalogService catalogService) {
+		return new CatalogMcpTools(catalogService);
+	}
 
-  @Bean
-  ToolCallbackProvider catalogMcpToolCallbackProvider(CatalogMcpTools catalogMcpTools) {
-    return MethodToolCallbackProvider.builder().toolObjects(catalogMcpTools).build();
-  }
+	@Bean
+	ToolCallbackProvider catalogMcpToolCallbackProvider(CatalogMcpTools catalogMcpTools) {
+		return MethodToolCallbackProvider.builder().toolObjects(catalogMcpTools).build();
+	}
+
 }

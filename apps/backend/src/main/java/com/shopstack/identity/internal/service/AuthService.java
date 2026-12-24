@@ -13,52 +13,42 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class AuthService {
 
-  private final UserRepository users;
-  private final PasswordEncoder passwordEncoder;
-  private final JwtService jwtService;
+	private final UserRepository users;
 
-  public AuthService(UserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService) {
-    this.users = users;
-    this.passwordEncoder = passwordEncoder;
-    this.jwtService = jwtService;
-  }
+	private final PasswordEncoder passwordEncoder;
 
-  @Transactional
-  public AuthResult register(String email, String rawPassword, String displayName) {
-    if (users.existsByEmailIgnoreCase(email)) {
-      throw new ApiException.Conflict("An account with that email already exists.");
-    }
-    UserAccount user =
-        users.save(
-            new UserAccount(
-                email, passwordEncoder.encode(rawPassword), displayName, UserRole.USER));
-    return resultFor(user);
-  }
+	private final JwtService jwtService;
 
-  public AuthResult login(String email, String rawPassword) {
-    UserAccount user =
-        users
-            .findByEmailIgnoreCase(email)
-            .filter(candidate -> passwordEncoder.matches(rawPassword, candidate.getPasswordHash()))
-            .orElseThrow(() -> new ApiException.BadRequest("Invalid email or password."));
-    return resultFor(user);
-  }
+	public AuthService(UserRepository users, PasswordEncoder passwordEncoder, JwtService jwtService) {
+		this.users = users;
+		this.passwordEncoder = passwordEncoder;
+		this.jwtService = jwtService;
+	}
 
-  private AuthResult resultFor(UserAccount user) {
-    return new AuthResult(
-        jwtService.issueAccessToken(user),
-        jwtService.ttlSeconds(),
-        user.getId(),
-        user.getEmail(),
-        user.getDisplayName(),
-        user.getRole().name());
-  }
+	@Transactional
+	public AuthResult register(String email, String rawPassword, String displayName) {
+		if (users.existsByEmailIgnoreCase(email)) {
+			throw new ApiException.Conflict("An account with that email already exists.");
+		}
+		UserAccount user = users
+			.save(new UserAccount(email, passwordEncoder.encode(rawPassword), displayName, UserRole.USER));
+		return resultFor(user);
+	}
 
-  public record AuthResult(
-      String accessToken,
-      long expiresInSeconds,
-      UUID userId,
-      String email,
-      String displayName,
-      String role) {}
+	public AuthResult login(String email, String rawPassword) {
+		UserAccount user = users.findByEmailIgnoreCase(email)
+			.filter(candidate -> passwordEncoder.matches(rawPassword, candidate.getPasswordHash()))
+			.orElseThrow(() -> new ApiException.BadRequest("Invalid email or password."));
+		return resultFor(user);
+	}
+
+	private AuthResult resultFor(UserAccount user) {
+		return new AuthResult(jwtService.issueAccessToken(user), jwtService.ttlSeconds(), user.getId(), user.getEmail(),
+				user.getDisplayName(), user.getRole().name());
+	}
+
+	public record AuthResult(String accessToken, long expiresInSeconds, UUID userId, String email, String displayName,
+			String role) {
+	}
+
 }

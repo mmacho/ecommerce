@@ -9,14 +9,15 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrderRepository extends JpaRepository<Order, UUID> {
 
-  @EntityGraph(attributePaths = "items")
-  Optional<Order> findByIdempotencyKey(String idempotencyKey);
+	@EntityGraph(attributePaths = "items")
+	Optional<Order> findByIdempotencyKey(String idempotencyKey);
 
-  Optional<Order> findByIdAndUserId(UUID id, UUID userId);
+	Optional<Order> findByIdAndUserId(UUID id, UUID userId);
 
-  @EntityGraph(attributePaths = "items")
-  Page<Order> findByUserId(UUID userId, Pageable pageable);
+	@EntityGraph(attributePaths = "items")
+	Page<Order> findByUserId(UUID userId, Pageable pageable);
 
-  @EntityGraph(attributePaths = "items")
-  Optional<Order> findWithItemsById(UUID id);
+	@EntityGraph(attributePaths = "items")
+	Optional<Order> findWithItemsById(UUID id);
+
 }

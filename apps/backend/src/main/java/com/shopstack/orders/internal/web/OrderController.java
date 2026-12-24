@@ -27,48 +27,43 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/orders")
 class OrderController {
 
-  private final OrderService orders;
+	private final OrderService orders;
 
-  OrderController(OrderService orders) {
-    this.orders = orders;
-  }
+	OrderController(OrderService orders) {
+		this.orders = orders;
+	}
 
-  @PostMapping
-  @ResponseStatus(HttpStatus.CREATED)
-  OrderResponse place(
-      @RequestHeader("Idempotency-Key") String idempotencyKey,
-      @Valid @RequestBody PlaceOrderRequest request,
-      @AuthenticationPrincipal Jwt jwt) {
-    CurrentUser user = CurrentUser.from(jwt);
-    Order order =
-        orders.placeOrder(
-            user.id(),
-            user.email(),
-            idempotencyKey,
-            request.items().stream()
-                .map(item -> new OrderService.Line(item.productId(), item.quantity()))
-                .toList());
-    return OrderResponse.from(order);
-  }
+	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
+	OrderResponse place(@RequestHeader("Idempotency-Key") String idempotencyKey,
+			@Valid @RequestBody PlaceOrderRequest request, @AuthenticationPrincipal Jwt jwt) {
+		CurrentUser user = CurrentUser.from(jwt);
+		Order order = orders.placeOrder(user.id(), user.email(), idempotencyKey,
+				request.items()
+					.stream()
+					.map(item -> new OrderService.Line(item.productId(), item.quantity()))
+					.toList());
+		return OrderResponse.from(order);
+	}
 
-  @GetMapping
-  PageResponse<OrderResponse> list(
-      @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC)
-          Pageable pageable,
-      @AuthenticationPrincipal Jwt jwt) {
-    CurrentUser user = CurrentUser.from(jwt);
-    return PageResponse.from(orders.listOrders(user.id(), pageable).map(OrderResponse::from));
-  }
+	@GetMapping
+	PageResponse<OrderResponse> list(
+			@PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable,
+			@AuthenticationPrincipal Jwt jwt) {
+		CurrentUser user = CurrentUser.from(jwt);
+		return PageResponse.from(orders.listOrders(user.id(), pageable).map(OrderResponse::from));
+	}
 
-  @GetMapping("/{id}")
-  OrderResponse get(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
-    CurrentUser user = CurrentUser.from(jwt);
-    return OrderResponse.from(orders.getOrder(id, user.id(), user.isAdmin()));
-  }
+	@GetMapping("/{id}")
+	OrderResponse get(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
+		CurrentUser user = CurrentUser.from(jwt);
+		return OrderResponse.from(orders.getOrder(id, user.id(), user.isAdmin()));
+	}
 
-  @PostMapping("/{id}/cancel")
-  OrderResponse cancel(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
-    CurrentUser user = CurrentUser.from(jwt);
-    return OrderResponse.from(orders.cancel(id, user.id(), user.isAdmin()));
-  }
+	@PostMapping("/{id}/cancel")
+	OrderResponse cancel(@PathVariable UUID id, @AuthenticationPrincipal Jwt jwt) {
+		CurrentUser user = CurrentUser.from(jwt);
+		return OrderResponse.from(orders.cancel(id, user.id(), user.isAdmin()));
+	}
+
 }

@@ -19,31 +19,30 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/auth")
 class AuthController {
 
-  private final AuthService auth;
+	private final AuthService auth;
 
-  AuthController(AuthService auth) {
-    this.auth = auth;
-  }
+	AuthController(AuthService auth) {
+		this.auth = auth;
+	}
 
-  @PostMapping("/register")
-  @ResponseStatus(HttpStatus.CREATED)
-  AuthResponse register(@Valid @RequestBody RegisterRequest request) {
-    return AuthResponse.from(
-        auth.register(request.email(), request.password(), request.displayName()));
-  }
+	@PostMapping("/register")
+	@ResponseStatus(HttpStatus.CREATED)
+	AuthResponse register(@Valid @RequestBody RegisterRequest request) {
+		return AuthResponse.from(auth.register(request.email(), request.password(), request.displayName()));
+	}
 
-  @PostMapping("/login")
-  AuthResponse login(@Valid @RequestBody LoginRequest request) {
-    return AuthResponse.from(auth.login(request.email(), request.password()));
-  }
+	@PostMapping("/login")
+	AuthResponse login(@Valid @RequestBody LoginRequest request) {
+		return AuthResponse.from(auth.login(request.email(), request.password()));
+	}
 
-  /** Echoes the validated token claims; useful to debug the Angular auth interceptor. */
-  @GetMapping("/me")
-  AuthResponse.UserResponse me(@AuthenticationPrincipal Jwt jwt) {
-    return new AuthResponse.UserResponse(
-        java.util.UUID.fromString(jwt.getSubject()),
-        jwt.getClaimAsString("email"),
-        jwt.getClaimAsString("name"),
-        jwt.getClaimAsString("role"));
-  }
+	/**
+	 * Echoes the validated token claims; useful to debug the Angular auth interceptor.
+	 */
+	@GetMapping("/me")
+	AuthResponse.UserResponse me(@AuthenticationPrincipal Jwt jwt) {
+		return new AuthResponse.UserResponse(java.util.UUID.fromString(jwt.getSubject()), jwt.getClaimAsString("email"),
+				jwt.getClaimAsString("name"), jwt.getClaimAsString("role"));
+	}
+
 }

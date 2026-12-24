@@ -11,14 +11,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/categories")
 class CategoryController {
 
-  private final CatalogService catalog;
+	private final CatalogService catalog;
 
-  CategoryController(CatalogService catalog) {
-    this.catalog = catalog;
-  }
+	CategoryController(CatalogService catalog) {
+		this.catalog = catalog;
+	}
 
-  @GetMapping
-  List<CategoryResponse> list() {
-    return catalog.listCategories().stream().map(CategoryResponse::from).toList();
-  }
+	@GetMapping
+	List<CategoryResponse> list() {
+		return catalog.listCategories().stream().map(CategoryResponse::from).toList();
+	}
+
 }

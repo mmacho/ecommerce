@@ -23,7 +23,7 @@
     <springdoc.version>3.3.0</springdoc.version>
     <jspecify.version>1.0.1</jspecify.version>
     <spotless.version>3.12.0</spotless.version>
-    <google-java-format.version>2.0.0</google-java-format.version>
+    <spring-javaformat.version>0.0.47</spring-javaformat.version>
     <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
     <checkstyle.version>14.5.0</checkstyle.version>
     <jacoco.version>0.8.16</jacoco.version>
@@ -296,18 +296,24 @@
       </plugin>
 
       <plugin>
+        <groupId>io.spring.javaformat</groupId>
+        <artifactId>spring-javaformat-maven-plugin</artifactId>
+        <version>${spring-javaformat.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>validate</goal>
+            </goals>
+            <phase>validate</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
         <groupId>com.diffplug.spotless</groupId>
         <artifactId>spotless-maven-plugin</artifactId>
         <version>${spotless.version}</version>
         <configuration>
-          <java>
-            <googleJavaFormat>
-              <version>${google-java-format.version}</version>
-            </googleJavaFormat>
-            <removeUnusedImports/>
-            <trimTrailingWhitespace/>
-            <endWithNewline/>
-          </java>
           <pom>
             <sortPom>
               <expandEmptyElements>false</expandEmptyElements>
@@ -441,10 +447,10 @@
         <executions>
           <execution>
             <id>pmd-check</id>
-            <phase>verify</phase>
             <goals>
               <goal>check</goal>
             </goals>
+            <phase>verify</phase>
           </execution>
         </executions>
       </plugin>

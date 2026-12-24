@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CartRepository extends JpaRepository<Cart, UUID> {
 
-  @EntityGraph(attributePaths = "items")
-  Optional<Cart> findByUserId(UUID userId);
+	@EntityGraph(attributePaths = "items")
+	Optional<Cart> findByUserId(UUID userId);
+
 }

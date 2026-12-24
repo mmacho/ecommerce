@@ -5,5 +5,5 @@ import jakarta.validation.constraints.NotNull;
 import java.util.UUID;
 
 /** Payload of the simulated provider callback. */
-public record WebhookRequest(
-    @NotNull UUID paymentIntentId, @NotBlank String status, String reason) {}
+public record WebhookRequest(@NotNull UUID paymentIntentId, @NotBlank String status, String reason) {
+}

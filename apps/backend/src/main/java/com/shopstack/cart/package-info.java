@@ -1,4 +1,4 @@
-@ApplicationModule(allowedDependencies = {"catalog :: api", "shared"})
+@ApplicationModule(allowedDependencies = { "catalog :: api", "shared" })
 @NullMarked
 package com.shopstack.cart;
 

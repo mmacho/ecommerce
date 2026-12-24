@@ -14,57 +14,59 @@ import java.util.UUID;
 @Table(name = "order_items")
 public class OrderItem {
 
-  @Id private UUID id;
+	@Id
+	private UUID id;
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @JoinColumn(name = "order_id", nullable = false)
-  private Order order;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "order_id", nullable = false)
+	private Order order;
 
-  @Column(name = "product_id", nullable = false)
-  private UUID productId;
+	@Column(name = "product_id", nullable = false)
+	private UUID productId;
 
-  @Column(name = "product_name", nullable = false, length = 160)
-  private String productName;
+	@Column(name = "product_name", nullable = false, length = 160)
+	private String productName;
 
-  @Column(nullable = false)
-  private int quantity;
+	@Column(nullable = false)
+	private int quantity;
 
-  @Column(name = "unit_price", nullable = false, precision = 12, scale = 2)
-  private BigDecimal unitPrice;
+	@Column(name = "unit_price", nullable = false, precision = 12, scale = 2)
+	private BigDecimal unitPrice;
 
-  protected OrderItem() {
-    // JPA
-  }
+	protected OrderItem() {
+		// JPA
+	}
 
-  public OrderItem(UUID productId, String productName, int quantity, BigDecimal unitPrice) {
-    this.id = UUID.randomUUID();
-    this.productId = productId;
-    this.productName = productName;
-    this.quantity = quantity;
-    this.unitPrice = unitPrice;
-  }
+	public OrderItem(UUID productId, String productName, int quantity, BigDecimal unitPrice) {
+		this.id = UUID.randomUUID();
+		this.productId = productId;
+		this.productName = productName;
+		this.quantity = quantity;
+		this.unitPrice = unitPrice;
+	}
 
-  void attachTo(Order order) {
-    this.order = order;
-  }
+	void attachTo(Order order) {
+		this.order = order;
+	}
 
-  public BigDecimal subtotal() {
-    return unitPrice.multiply(BigDecimal.valueOf(quantity));
-  }
+	public BigDecimal subtotal() {
+		return unitPrice.multiply(BigDecimal.valueOf(quantity));
+	}
 
-  public UUID getProductId() {
-    return productId;
-  }
+	public UUID getProductId() {
+		return productId;
+	}
 
-  public String getProductName() {
-    return productName;
-  }
+	public String getProductName() {
+		return productName;
+	}
 
-  public int getQuantity() {
-    return quantity;
-  }
+	public int getQuantity() {
+		return quantity;
+	}
 
-  public BigDecimal getUnitPrice() {
-    return unitPrice;
-  }
+	public BigDecimal getUnitPrice() {
+		return unitPrice;
+	}
+
 }

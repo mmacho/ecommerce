@@ -1,5 +1,4 @@
-@ApplicationModule(
-    allowedDependencies = {"catalog :: api", "payments :: api", "payments :: events", "shared"})
+@ApplicationModule(allowedDependencies = { "catalog :: api", "payments :: api", "payments :: events", "shared" })
 @NullMarked
 package com.shopstack.orders;
 

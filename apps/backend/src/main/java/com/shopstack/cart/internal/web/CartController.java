@@ -22,40 +22,36 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/cart")
 class CartController {
 
-  private final CartService carts;
+	private final CartService carts;
 
-  CartController(CartService carts) {
-    this.carts = carts;
-  }
+	CartController(CartService carts) {
+		this.carts = carts;
+	}
 
-  @GetMapping
-  CartResponse get(@AuthenticationPrincipal Jwt jwt) {
-    return CartResponse.from(carts.getCart(CurrentUser.from(jwt).id()));
-  }
+	@GetMapping
+	CartResponse get(@AuthenticationPrincipal Jwt jwt) {
+		return CartResponse.from(carts.getCart(CurrentUser.from(jwt).id()));
+	}
 
-  @PostMapping("/items")
-  CartResponse add(
-      @Valid @RequestBody AddCartItemRequest request, @AuthenticationPrincipal Jwt jwt) {
-    return CartResponse.from(
-        carts.addItem(CurrentUser.from(jwt).id(), request.productId(), request.quantity()));
-  }
+	@PostMapping("/items")
+	CartResponse add(@Valid @RequestBody AddCartItemRequest request, @AuthenticationPrincipal Jwt jwt) {
+		return CartResponse.from(carts.addItem(CurrentUser.from(jwt).id(), request.productId(), request.quantity()));
+	}
 
-  @PatchMapping("/items/{productId}")
-  CartResponse changeQuantity(
-      @PathVariable UUID productId,
-      @Valid @RequestBody UpdateCartItemRequest request,
-      @AuthenticationPrincipal Jwt jwt) {
-    return CartResponse.from(
-        carts.changeQuantity(CurrentUser.from(jwt).id(), productId, request.quantity()));
-  }
+	@PatchMapping("/items/{productId}")
+	CartResponse changeQuantity(@PathVariable UUID productId, @Valid @RequestBody UpdateCartItemRequest request,
+			@AuthenticationPrincipal Jwt jwt) {
+		return CartResponse.from(carts.changeQuantity(CurrentUser.from(jwt).id(), productId, request.quantity()));
+	}
 
-  @DeleteMapping("/items/{productId}")
-  CartResponse remove(@PathVariable UUID productId, @AuthenticationPrincipal Jwt jwt) {
-    return CartResponse.from(carts.removeItem(CurrentUser.from(jwt).id(), productId));
-  }
+	@DeleteMapping("/items/{productId}")
+	CartResponse remove(@PathVariable UUID productId, @AuthenticationPrincipal Jwt jwt) {
+		return CartResponse.from(carts.removeItem(CurrentUser.from(jwt).id(), productId));
+	}
 
-  @DeleteMapping
-  void clear(@AuthenticationPrincipal Jwt jwt) {
-    carts.clear(CurrentUser.from(jwt).id());
-  }
+	@DeleteMapping
+	void clear(@AuthenticationPrincipal Jwt jwt) {
+		carts.clear(CurrentUser.from(jwt).id());
+	}
+
 }

@@ -31,104 +31,91 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableMethodSecurity
 public class SecurityConfig {
 
-  @Bean
-  PasswordEncoder passwordEncoder() {
-    return new BCryptPasswordEncoder();
-  }
+	@Bean
+	PasswordEncoder passwordEncoder() {
+		return new BCryptPasswordEncoder();
+	}
 
-  @Bean
-  SecretKey jwtSecretKey(@Value("${app.security.jwt-secret}") String secret) {
-    byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
-    if (bytes.length < 32) {
-      throw new IllegalStateException(
-          "app.security.jwt-secret must be at least 32 bytes (256 bits) for HS256.");
-    }
-    return new SecretKeySpec(bytes, "HmacSHA256");
-  }
+	@Bean
+	SecretKey jwtSecretKey(@Value("${app.security.jwt-secret}") String secret) {
+		byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
+		if (bytes.length < 32) {
+			throw new IllegalStateException("app.security.jwt-secret must be at least 32 bytes (256 bits) for HS256.");
+		}
+		return new SecretKeySpec(bytes, "HmacSHA256");
+	}
 
-  @Bean
-  JwtEncoder jwtEncoder(SecretKey secretKey) {
-    return new NimbusJwtEncoder(new ImmutableSecret<>(secretKey));
-  }
+	@Bean
+	JwtEncoder jwtEncoder(SecretKey secretKey) {
+		return new NimbusJwtEncoder(new ImmutableSecret<>(secretKey));
+	}
 
-  @Bean
-  JwtDecoder jwtDecoder(SecretKey secretKey) {
-    return NimbusJwtDecoder.withSecretKey(secretKey).macAlgorithm(MacAlgorithm.HS256).build();
-  }
+	@Bean
+	JwtDecoder jwtDecoder(SecretKey secretKey) {
+		return NimbusJwtDecoder.withSecretKey(secretKey).macAlgorithm(MacAlgorithm.HS256).build();
+	}
 
-  @Bean
-  JwtAuthenticationConverter jwtAuthenticationConverter() {
-    JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-    converter.setJwtGrantedAuthoritiesConverter(jwt -> {
-      String role = jwt.getClaimAsString("role");
-      return role == null ? List.of() : List.of(new SimpleGrantedAuthority("ROLE_" + role));
-    });
-    return converter;
-  }
+	@Bean
+	JwtAuthenticationConverter jwtAuthenticationConverter() {
+		JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+		converter.setJwtGrantedAuthoritiesConverter(jwt -> {
+			String role = jwt.getClaimAsString("role");
+			return role == null ? List.of() : List.of(new SimpleGrantedAuthority("ROLE_" + role));
+		});
+		return converter;
+	}
 
-  @Bean
-  SecurityFilterChain apiSecurity(
-      HttpSecurity http,
-      CorsConfigurationSource corsConfigurationSource,
-      JwtAuthenticationConverter jwtAuthenticationConverter)
-      throws Exception {
-    http.csrf(AbstractHttpConfigurer::disable)
-        .cors(cors -> cors.configurationSource(corsConfigurationSource))
-        .sessionManagement(
-            session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .httpBasic(AbstractHttpConfigurer::disable)
-        .formLogin(AbstractHttpConfigurer::disable)
-        .authorizeHttpRequests(auth ->
-            auth.requestMatchers(
-                    "/api/auth/**",
-                    "/actuator/health",
-                    "/v3/api-docs/**",
-                    "/swagger-ui/**",
-                    "/swagger-ui.html")
-                .permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**")
-                .permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/payments/webhook")
-                .permitAll()
-                // MCP server (optional, disabled by default). When enabled, it must never be
-                // public.
-                .requestMatchers("/mcp", "/mcp/**")
-                .authenticated()
-                .anyRequest()
-                .authenticated())
-        .oauth2ResourceServer(
-            oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)));
-    return http.build();
-  }
+	@Bean
+	SecurityFilterChain apiSecurity(HttpSecurity http, CorsConfigurationSource corsConfigurationSource,
+			JwtAuthenticationConverter jwtAuthenticationConverter) throws Exception {
+		http.csrf(AbstractHttpConfigurer::disable)
+			.cors(cors -> cors.configurationSource(corsConfigurationSource))
+			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+			.httpBasic(AbstractHttpConfigurer::disable)
+			.formLogin(AbstractHttpConfigurer::disable)
+			.authorizeHttpRequests(auth -> auth
+				.requestMatchers("/api/auth/**", "/actuator/health", "/v3/api-docs/**", "/swagger-ui/**",
+						"/swagger-ui.html")
+				.permitAll()
+				.requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**")
+				.permitAll()
+				.requestMatchers(HttpMethod.POST, "/api/payments/webhook")
+				.permitAll()
+				// MCP server (optional, disabled by default). When enabled, it must never
+				// be
+				// public.
+				.requestMatchers("/mcp", "/mcp/**")
+				.authenticated()
+				.anyRequest()
+				.authenticated())
+			.oauth2ResourceServer(
+					oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)));
+		return http.build();
+	}
 
-  @Bean
-  CorsConfigurationSource corsConfigurationSource(
-      @Value("${app.cors.allowed-origins:http://localhost:4200}") String allowedOrigins) {
-    List<String> origins =
-        java.util.Arrays.stream(allowedOrigins.split(","))
-            .map(String::trim)
-            .filter(origin -> !origin.isEmpty())
-            .toList();
-    if (origins.contains("*")) {
-      throw new IllegalStateException(
-          "app.cors.allowed-origins cannot contain '*' when credentials are allowed.");
-    }
-    CorsConfiguration configuration = new CorsConfiguration();
-    configuration.setAllowedOrigins(origins);
-    configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-    configuration.setAllowedHeaders(
-        List.of(
-            "Authorization",
-            "Content-Type",
-            "Idempotency-Key",
-            "X-Correlation-Id",
-            "X-Webhook-Secret"));
-    configuration.setExposedHeaders(List.of("X-Correlation-Id"));
-    configuration.setAllowCredentials(true);
-    configuration.setMaxAge(3600L);
+	@Bean
+	CorsConfigurationSource corsConfigurationSource(
+			@Value("${app.cors.allowed-origins:http://localhost:4200}") String allowedOrigins) {
+		List<String> origins = java.util.Arrays.stream(allowedOrigins.split(","))
+			.map(String::trim)
+			.filter(origin -> !origin.isEmpty())
+			.toList();
+		if (origins.contains("*")) {
+			throw new IllegalStateException(
+					"app.cors.allowed-origins cannot contain '*' when credentials are allowed.");
+		}
+		CorsConfiguration configuration = new CorsConfiguration();
+		configuration.setAllowedOrigins(origins);
+		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+		configuration.setAllowedHeaders(
+				List.of("Authorization", "Content-Type", "Idempotency-Key", "X-Correlation-Id", "X-Webhook-Secret"));
+		configuration.setExposedHeaders(List.of("X-Correlation-Id"));
+		configuration.setAllowCredentials(true);
+		configuration.setMaxAge(3600L);
 
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-    source.registerCorsConfiguration("/api/**", configuration);
-    return source;
-  }
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+		source.registerCorsConfiguration("/api/**", configuration);
+		return source;
+	}
+
 }

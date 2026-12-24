@@ -8,11 +8,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface NotificationRepository extends JpaRepository<Notification, UUID> {
 
-  Page<Notification> findByUserId(UUID userId, Pageable pageable);
+	Page<Notification> findByUserId(UUID userId, Pageable pageable);
 
-  Optional<Notification> findByIdAndUserId(UUID id, UUID userId);
+	Optional<Notification> findByIdAndUserId(UUID id, UUID userId);
 
-  boolean existsByOrderIdAndType(UUID orderId, NotificationType type);
+	boolean existsByOrderIdAndType(UUID orderId, NotificationType type);
 
-  long countByUserIdAndReadFalse(UUID userId);
+	long countByUserIdAndReadFalse(UUID userId);
+
 }

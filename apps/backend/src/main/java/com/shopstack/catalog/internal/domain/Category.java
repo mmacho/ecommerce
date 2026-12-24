@@ -10,33 +10,35 @@ import java.util.UUID;
 @Table(name = "categories")
 public class Category {
 
-  @Id private UUID id;
+	@Id
+	private UUID id;
 
-  @Column(nullable = false, unique = true, length = 80)
-  private String slug;
+	@Column(nullable = false, unique = true, length = 80)
+	private String slug;
 
-  @Column(nullable = false, length = 120)
-  private String name;
+	@Column(nullable = false, length = 120)
+	private String name;
 
-  protected Category() {
-    // JPA
-  }
+	protected Category() {
+		// JPA
+	}
 
-  public Category(String slug, String name) {
-    this.id = UUID.randomUUID();
-    this.slug = slug;
-    this.name = name;
-  }
+	public Category(String slug, String name) {
+		this.id = UUID.randomUUID();
+		this.slug = slug;
+		this.name = name;
+	}
 
-  public UUID getId() {
-    return id;
-  }
+	public UUID getId() {
+		return id;
+	}
 
-  public String getSlug() {
-    return slug;
-  }
+	public String getSlug() {
+		return slug;
+	}
 
-  public String getName() {
-    return name;
-  }
+	public String getName() {
+		return name;
+	}
+
 }

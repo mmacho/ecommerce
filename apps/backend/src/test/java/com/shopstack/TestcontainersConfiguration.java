@@ -8,21 +8,23 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 /**
  * A single PostgreSQL container shared by every Spring test context in the JVM.
  *
- * <p>Starting one container instead of one per test class keeps the suite fast while still using
- * the real database (Flyway migrations included).
+ * <p>
+ * Starting one container instead of one per test class keeps the suite fast while still
+ * using the real database (Flyway migrations included).
  */
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
-  private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:17-alpine");
+	private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:17-alpine");
 
-  static {
-    POSTGRES.start();
-  }
+	static {
+		POSTGRES.start();
+	}
 
-  @Bean
-  @ServiceConnection
-  PostgreSQLContainer postgresContainer() {
-    return POSTGRES;
-  }
+	@Bean
+	@ServiceConnection
+	PostgreSQLContainer postgresContainer() {
+		return POSTGRES;
+	}
+
 }

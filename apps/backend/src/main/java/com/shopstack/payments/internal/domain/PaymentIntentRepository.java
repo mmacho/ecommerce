@@ -6,5 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PaymentIntentRepository extends JpaRepository<PaymentIntent, UUID> {
 
-  Optional<PaymentIntent> findByIdempotencyKey(String idempotencyKey);
+	Optional<PaymentIntent> findByIdempotencyKey(String idempotencyKey);
+
 }

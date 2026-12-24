@@ -12,64 +12,62 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class CartService {
 
-  private final CartRepository carts;
-  private final CatalogApi catalog;
+	private final CartRepository carts;
 
-  public CartService(CartRepository carts, CatalogApi catalog) {
-    this.carts = carts;
-    this.catalog = catalog;
-  }
+	private final CatalogApi catalog;
 
-  public Cart getCart(UUID userId) {
-    return carts.findByUserId(userId).orElseGet(() -> Cart.forUser(userId));
-  }
+	public CartService(CartRepository carts, CatalogApi catalog) {
+		this.carts = carts;
+		this.catalog = catalog;
+	}
 
-  @Transactional
-  public Cart addItem(UUID userId, UUID productId, int quantity) {
-    if (quantity <= 0) {
-      throw new ApiException.BadRequest("Quantity must be positive.");
-    }
-    CatalogApi.ProductSnapshot product = catalog.getProduct(productId);
-    if (product.availableStock() < quantity) {
-      throw new ApiException.Conflict(
-          "Only %d units of '%s' are available"
-              .formatted(product.availableStock(), product.name()));
-    }
-    Cart cart = carts.findByUserId(userId).orElseGet(() -> carts.save(Cart.forUser(userId)));
-    cart.addItem(productId, product.name(), product.price(), quantity);
-    return cart;
-  }
+	public Cart getCart(UUID userId) {
+		return carts.findByUserId(userId).orElseGet(() -> Cart.forUser(userId));
+	}
 
-  @Transactional
-  public Cart changeQuantity(UUID userId, UUID productId, int quantity) {
-    Cart cart = requireCart(userId);
-    if (quantity > 0) {
-      CatalogApi.ProductSnapshot product = catalog.getProduct(productId);
-      if (product.availableStock() < quantity) {
-        throw new ApiException.Conflict(
-            "Only %d units of '%s' are available"
-                .formatted(product.availableStock(), product.name()));
-      }
-    }
-    cart.changeQuantity(productId, quantity);
-    return cart;
-  }
+	@Transactional
+	public Cart addItem(UUID userId, UUID productId, int quantity) {
+		if (quantity <= 0) {
+			throw new ApiException.BadRequest("Quantity must be positive.");
+		}
+		CatalogApi.ProductSnapshot product = catalog.getProduct(productId);
+		if (product.availableStock() < quantity) {
+			throw new ApiException.Conflict(
+					"Only %d units of '%s' are available".formatted(product.availableStock(), product.name()));
+		}
+		Cart cart = carts.findByUserId(userId).orElseGet(() -> carts.save(Cart.forUser(userId)));
+		cart.addItem(productId, product.name(), product.price(), quantity);
+		return cart;
+	}
 
-  @Transactional
-  public Cart removeItem(UUID userId, UUID productId) {
-    Cart cart = requireCart(userId);
-    cart.removeItem(productId);
-    return cart;
-  }
+	@Transactional
+	public Cart changeQuantity(UUID userId, UUID productId, int quantity) {
+		Cart cart = requireCart(userId);
+		if (quantity > 0) {
+			CatalogApi.ProductSnapshot product = catalog.getProduct(productId);
+			if (product.availableStock() < quantity) {
+				throw new ApiException.Conflict(
+						"Only %d units of '%s' are available".formatted(product.availableStock(), product.name()));
+			}
+		}
+		cart.changeQuantity(productId, quantity);
+		return cart;
+	}
 
-  @Transactional
-  public void clear(UUID userId) {
-    carts.findByUserId(userId).ifPresent(Cart::clear);
-  }
+	@Transactional
+	public Cart removeItem(UUID userId, UUID productId) {
+		Cart cart = requireCart(userId);
+		cart.removeItem(productId);
+		return cart;
+	}
 
-  private Cart requireCart(UUID userId) {
-    return carts
-        .findByUserId(userId)
-        .orElseThrow(() -> new ApiException.NotFound("The cart is empty."));
-  }
+	@Transactional
+	public void clear(UUID userId) {
+		carts.findByUserId(userId).ifPresent(Cart::clear);
+	}
+
+	private Cart requireCart(UUID userId) {
+		return carts.findByUserId(userId).orElseThrow(() -> new ApiException.NotFound("The cart is empty."));
+	}
+
 }

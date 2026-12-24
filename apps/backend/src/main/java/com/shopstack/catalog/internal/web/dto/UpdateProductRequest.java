@@ -7,9 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
-public record UpdateProductRequest(
-    @NotBlank @Size(max = 160) String name,
-    @NotBlank @Size(max = 2000) String description,
-    @NotNull @DecimalMin(value = "0.01") BigDecimal price,
-    @Min(0) int stock,
-    @NotBlank String categorySlug) {}
+public record UpdateProductRequest(@NotBlank @Size(max = 160) String name,
+		@NotBlank @Size(max = 2000) String description, @NotNull @DecimalMin(value = "0.01") BigDecimal price,
+		@Min(0) int stock, @NotBlank String categorySlug) {
+}

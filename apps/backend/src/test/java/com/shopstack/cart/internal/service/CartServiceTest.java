@@ -18,86 +18,85 @@ import org.junit.jupiter.api.Test;
 
 class CartServiceTest {
 
-  private final CartRepository carts = mock(CartRepository.class);
-  private final CatalogApi catalog = mock(CatalogApi.class);
-  private final CartService service = new CartService(carts, catalog);
+	private final CartRepository carts = mock(CartRepository.class);
 
-  @Test
-  void getCart_returnsExistingOrNew() {
-    UUID userId = UUID.randomUUID();
-    when(carts.findByUserId(userId)).thenReturn(Optional.empty());
-    Cart cart = service.getCart(userId);
-    assertThat(cart.getUserId()).isEqualTo(userId);
-  }
+	private final CatalogApi catalog = mock(CatalogApi.class);
 
-  @Test
-  void addItem_createsCartAndAddsLine() {
-    UUID userId = UUID.randomUUID();
-    UUID productId = UUID.randomUUID();
-    when(catalog.getProduct(productId))
-        .thenReturn(
-            new CatalogApi.ProductSnapshot(productId, "Keyboard", new BigDecimal("50.00"), 10));
-    when(carts.findByUserId(userId)).thenReturn(Optional.empty());
-    when(carts.save(any(Cart.class))).thenAnswer(inv -> inv.getArgument(0));
+	private final CartService service = new CartService(carts, catalog);
 
-    Cart cart = service.addItem(userId, productId, 2);
+	@Test
+	void getCart_returnsExistingOrNew() {
+		UUID userId = UUID.randomUUID();
+		when(carts.findByUserId(userId)).thenReturn(Optional.empty());
+		Cart cart = service.getCart(userId);
+		assertThat(cart.getUserId()).isEqualTo(userId);
+	}
 
-    assertThat(cart.getItems()).hasSize(1);
-    assertThat(cart.total()).isEqualByComparingTo("100.00");
-    verify(carts).save(any(Cart.class));
-  }
+	@Test
+	void addItem_createsCartAndAddsLine() {
+		UUID userId = UUID.randomUUID();
+		UUID productId = UUID.randomUUID();
+		when(catalog.getProduct(productId))
+			.thenReturn(new CatalogApi.ProductSnapshot(productId, "Keyboard", new BigDecimal("50.00"), 10));
+		when(carts.findByUserId(userId)).thenReturn(Optional.empty());
+		when(carts.save(any(Cart.class))).thenAnswer(inv -> inv.getArgument(0));
 
-  @Test
-  void addItem_rejectsInsufficientStock() {
-    UUID userId = UUID.randomUUID();
-    UUID productId = UUID.randomUUID();
-    when(catalog.getProduct(productId))
-        .thenReturn(
-            new CatalogApi.ProductSnapshot(productId, "Keyboard", new BigDecimal("50.00"), 1));
+		Cart cart = service.addItem(userId, productId, 2);
 
-    assertThatThrownBy(() -> service.addItem(userId, productId, 2))
-        .isInstanceOf(ApiException.Conflict.class);
-  }
+		assertThat(cart.getItems()).hasSize(1);
+		assertThat(cart.total()).isEqualByComparingTo("100.00");
+		verify(carts).save(any(Cart.class));
+	}
 
-  @Test
-  void addItem_rejectsNonPositiveQuantity() {
-    assertThatThrownBy(() -> service.addItem(UUID.randomUUID(), UUID.randomUUID(), 0))
-        .isInstanceOf(ApiException.BadRequest.class);
-  }
+	@Test
+	void addItem_rejectsInsufficientStock() {
+		UUID userId = UUID.randomUUID();
+		UUID productId = UUID.randomUUID();
+		when(catalog.getProduct(productId))
+			.thenReturn(new CatalogApi.ProductSnapshot(productId, "Keyboard", new BigDecimal("50.00"), 1));
 
-  @Test
-  void changeQuantity_checksStockAndUpdates() {
-    UUID userId = UUID.randomUUID();
-    UUID productId = UUID.randomUUID();
-    Cart cart = Cart.forUser(userId);
-    cart.addItem(productId, "Keyboard", new BigDecimal("50.00"), 1);
-    when(carts.findByUserId(userId)).thenReturn(Optional.of(cart));
-    when(catalog.getProduct(productId))
-        .thenReturn(
-            new CatalogApi.ProductSnapshot(productId, "Keyboard", new BigDecimal("50.00"), 10));
+		assertThatThrownBy(() -> service.addItem(userId, productId, 2)).isInstanceOf(ApiException.Conflict.class);
+	}
 
-    Cart updated = service.changeQuantity(userId, productId, 3);
+	@Test
+	void addItem_rejectsNonPositiveQuantity() {
+		assertThatThrownBy(() -> service.addItem(UUID.randomUUID(), UUID.randomUUID(), 0))
+			.isInstanceOf(ApiException.BadRequest.class);
+	}
 
-    assertThat(updated.getItems().getFirst().getQuantity()).isEqualTo(3);
-  }
+	@Test
+	void changeQuantity_checksStockAndUpdates() {
+		UUID userId = UUID.randomUUID();
+		UUID productId = UUID.randomUUID();
+		Cart cart = Cart.forUser(userId);
+		cart.addItem(productId, "Keyboard", new BigDecimal("50.00"), 1);
+		when(carts.findByUserId(userId)).thenReturn(Optional.of(cart));
+		when(catalog.getProduct(productId))
+			.thenReturn(new CatalogApi.ProductSnapshot(productId, "Keyboard", new BigDecimal("50.00"), 10));
 
-  @Test
-  void removeItem_removesLine() {
-    UUID userId = UUID.randomUUID();
-    UUID productId = UUID.randomUUID();
-    Cart cart = Cart.forUser(userId);
-    cart.addItem(productId, "Keyboard", new BigDecimal("50.00"), 1);
-    when(carts.findByUserId(userId)).thenReturn(Optional.of(cart));
+		Cart updated = service.changeQuantity(userId, productId, 3);
 
-    Cart updated = service.removeItem(userId, productId);
+		assertThat(updated.getItems().getFirst().getQuantity()).isEqualTo(3);
+	}
 
-    assertThat(updated.getItems()).isEmpty();
-  }
+	@Test
+	void removeItem_removesLine() {
+		UUID userId = UUID.randomUUID();
+		UUID productId = UUID.randomUUID();
+		Cart cart = Cart.forUser(userId);
+		cart.addItem(productId, "Keyboard", new BigDecimal("50.00"), 1);
+		when(carts.findByUserId(userId)).thenReturn(Optional.of(cart));
 
-  @Test
-  void clear_whenCartMissing_doesNothing() {
-    UUID userId = UUID.randomUUID();
-    when(carts.findByUserId(userId)).thenReturn(Optional.empty());
-    service.clear(userId);
-  }
+		Cart updated = service.removeItem(userId, productId);
+
+		assertThat(updated.getItems()).isEmpty();
+	}
+
+	@Test
+	void clear_whenCartMissing_doesNothing() {
+		UUID userId = UUID.randomUUID();
+		when(carts.findByUserId(userId)).thenReturn(Optional.empty());
+		service.clear(userId);
+	}
+
 }
