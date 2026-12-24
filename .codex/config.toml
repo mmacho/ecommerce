@@ -4,15 +4,27 @@ approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 
 # --- MCP servers (same set as opencode.json) ---------------------------------
+
+# codegraph: local server (codegraph serve --mcp)
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp"]
+disabled = false
+codemode = false
+
+# angular-cli: local server via npx
 [mcp_servers.angular-cli]
 command = "npx"
 args = ["-y", "@angular/cli", "mcp"]
+enabled = true
 
+# playwright: local server via npx
 [mcp_servers.playwright]
 command = "npx"
 args = ["-y", "@playwright/mcp@latest", "--headless"]
+enabled = true
 
-# Read-only PostgreSQL access for schema inspection.
+# postgres: local readonly PostgreSQL via MCP
 # Create the role once (see infra/DEPLOYMENT.md) and export POSTGRES_READONLY_PASSWORD.
 [mcp_servers.postgres]
 command = "npx"
@@ -22,8 +34,22 @@ args = [
   "postgresql://shopstack_readonly@localhost:5432/shopstack",
 ]
 env = { PGPASSWORD = "${POSTGRES_READONLY_PASSWORD}" }
+enabled = true
 
-# Context7 is disabled by default: some corporate networks reset TLS to
-# *.context7.com. Re-enable it when the host is reachable.
+# neon: remote MCP server, project-scoped to lucky-river-83145190
+# OAuth credentials are stored outside the repo; enabled=false until needed.
+[mcp_servers.neon]
+type = "remote"
+url = "https://mcp.neon.tech/mcp?projectId=lucky-river-83145190"
+enabled = false
+
+# vercel: remote MCP server, OAuth-authenticated
+# Flow completed but list shows 404 due to server-name mismatch after config move.
+# Run `opencode mcp auth vercel` to refresh credentials if needed.
+[mcp_servers.vercel]
+type = "remote"
+url = "https://mcp.vercel.com"
+enabled = true
+
 # [mcp_servers.context7]
 # url = "https://mcp.context7.com/mcp"
