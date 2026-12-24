@@ -70,7 +70,7 @@ public class OrderService {
         throw new ApiException.Conflict(
             "That Idempotency-Key was already used by another customer.");
       }
-      log.info("Idempotent replay for order {} (key {})", order.getId(), idempotencyKey);
+      log.info("Idempotent replay for order {}", order.getId());
       return order;
     }
 

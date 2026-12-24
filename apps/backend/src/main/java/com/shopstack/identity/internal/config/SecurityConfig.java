@@ -90,6 +90,10 @@ public class SecurityConfig {
                 .permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/payments/webhook")
                 .permitAll()
+                // MCP server (optional, disabled by default). When enabled, it must never be
+                // public.
+                .requestMatchers("/mcp", "/mcp/**")
+                .authenticated()
                 .anyRequest()
                 .authenticated())
         .oauth2ResourceServer(

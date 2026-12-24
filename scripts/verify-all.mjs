@@ -13,10 +13,21 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const isWindows = process.platform === 'win32';
 
+function quote(arg) {
+  return /[\s"]/u.test(arg) ? `"${arg.replaceAll('"', '\\"')}"` : arg;
+}
+
 function run(label, command, args, cwd = root) {
   console.log(`\n▶ ${label}`);
   console.log(`  $ ${command} ${args.join(' ')}`);
-  const result = spawnSync(command, args, { cwd, stdio: 'inherit', shell: isWindows });
+  // On Windows .cmd/.ps1 shims need a shell; pass a single command string to avoid DEP0190.
+  const result = isWindows
+    ? spawnSync([command, ...args].map(quote).join(' '), [], {
+        cwd,
+        stdio: 'inherit',
+        shell: true,
+      })
+    : spawnSync(command, args, { cwd, stdio: 'inherit', shell: false });
   if (result.error) {
     console.error(result.error);
     process.exit(1);
@@ -28,9 +39,9 @@ function run(label, command, args, cwd = root) {
 }
 
 run(
-  'Backend · format, static analysis, Modulith, Testcontainers',
+  'Backend · format, static analysis, Modulith, Testcontainers, coverage, SpotBugs',
   isWindows ? 'mvnw.cmd' : './mvnw',
-  ['-B', '-ntp', 'test-compile', 'spotless:check', 'checkstyle:check', 'test'],
+  ['-B', '-ntp', 'test-compile', 'spotless:check', 'checkstyle:check', 'verify'],
   join(root, 'apps', 'backend'),
 );
 

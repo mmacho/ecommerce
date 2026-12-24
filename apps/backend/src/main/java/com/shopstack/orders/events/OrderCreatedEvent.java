@@ -19,5 +19,9 @@ public record OrderCreatedEvent(
     List<Line> lines,
     Instant occurredAt) {
 
+  public OrderCreatedEvent {
+    lines = List.copyOf(lines);
+  }
+
   public record Line(UUID productId, String productName, int quantity, BigDecimal unitPrice) {}
 }

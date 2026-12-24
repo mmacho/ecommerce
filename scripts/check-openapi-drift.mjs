@@ -18,12 +18,30 @@ const generated = join(tempDir, 'schema.d.ts');
 
 const normalize = (value) => value.replace(/\r\n/g, '\n').trimEnd();
 
+function quote(arg) {
+  return /[\s"]/u.test(arg) ? `"${arg.replaceAll('"', '\\"')}"` : arg;
+}
+
 try {
-  execFileSync(
-    'pnpm',
-    ['--filter', 'frontend', 'exec', 'openapi-typescript', '../backend/openapi.json', '-o', generated],
-    { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' },
-  );
+  const args = [
+    '--filter',
+    'frontend',
+    'exec',
+    'openapi-typescript',
+    '../backend/openapi.json',
+    '-o',
+    generated,
+  ];
+  // On Windows .cmd/.ps1 shims need a shell; pass a single command string to avoid DEP0190.
+  if (process.platform === 'win32') {
+    execFileSync(['pnpm', ...args].map(quote).join(' '), [], {
+      cwd: root,
+      stdio: 'inherit',
+      shell: true,
+    });
+  } else {
+    execFileSync('pnpm', args, { cwd: root, stdio: 'inherit' });
+  }
 
   if (normalize(readFileSync(committed, 'utf8')) !== normalize(readFileSync(generated, 'utf8'))) {
     console.error(

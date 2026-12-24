@@ -9,5 +9,9 @@ import java.util.UUID;
 
 public record PlaceOrderRequest(@NotEmpty List<@Valid Item> items) {
 
+  public PlaceOrderRequest {
+    items = List.copyOf(items);
+  }
+
   public record Item(@NotNull UUID productId, @Min(1) int quantity) {}
 }

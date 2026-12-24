@@ -7,6 +7,10 @@ import java.util.UUID;
 
 public record CartResponse(List<Line> items, int itemCount, BigDecimal total) {
 
+  public CartResponse {
+    items = List.copyOf(items);
+  }
+
   public static CartResponse from(Cart cart) {
     return new CartResponse(
         cart.getItems().stream().map(Line::from).toList(),

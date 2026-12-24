@@ -36,6 +36,18 @@ A learning monorepo for a modular e-commerce system:
 7. **No secrets in the repo.** Use environment variables; local defaults are clearly marked.
 8. **Generated code is read-only.** `apps/frontend/src/app/core/api/schema.d.ts` comes from
    `apps/backend/openapi.json`; regenerate with `pnpm --filter frontend gen:api`.
+9. **TDD.** Every change starts with a red test, then green, then refactor. Never weaken or skip
+   tests to make a build pass.
+10. **No console output in production code.** `src/main/java` must not contain `System.out`,
+    `System.err` or `printStackTrace`; use SLF4J logging.
+11. **Security surface.** Only the allowlisted public endpoints are `permitAll`; `csrf().disable()`
+    is justified by the stateless JWT resource server. Optional MCP endpoint (`/mcp`, Spring AI,
+    disabled by default via `shopstack.mcp.enabled`) must require authentication when enabled.
+12. **BootUI diagnostic rules.** Optional runtime code analysis activated via system properties:
+    `bootui.enabled=true` + `bootui.rule.duplicated.beans=true` detects duplicate Spring beans,
+    `bootui.rule.circular.dependencies=true` finds circular dependencies. Disabled by default
+    (`off`) to avoid impacting build/performance; can be enabled during development to improve
+    code quality, similarly to how a maven plugin detects and helps fix errors.
 
 ## Commands
 
@@ -58,6 +70,18 @@ pnpm e2e
 ```
 
 On Windows use `mvnw.cmd` and quote Maven `-D` arguments.
+
+## Unique verification command
+
+The single command that must stay green is `pnpm verify` (Spotless, Checkstyle, Modulith, JaCoCo
+80% line coverage, SpotBugs+FindSecBugs, ArchUnit, backend tests, frontend lint/typecheck/build, OpenAPI drift).
+
+The backend-only equivalent is:
+
+```bash
+cd apps/backend
+./mvnw -B -ntp test-compile spotless:check checkstyle:check verify
+```
 
 ## Workflow for an agent
 

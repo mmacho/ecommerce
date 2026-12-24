@@ -39,6 +39,18 @@ spring:
       # Re-publish events left in the outbox when the process crashed mid-publication.
       republish-outstanding-events-on-restart: true
 
+  ai:
+    mcp:
+      server:
+        # Disabled by default (fail-closed). Enable explicitly per environment.
+        enabled: ${shopstack.mcp.enabled:false}
+        protocol: STREAMABLE
+        name: shopstack-mcp
+        version: 0.1.0
+        type: SYNC
+        annotation-scanner:
+          enabled: true
+
 server:
   port: ${PORT:8080}
   shutdown: graceful
@@ -64,6 +76,11 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
     operations-sorter: method
+
+shopstack:
+  mcp:
+    # Optional MCP server (Spring AI). Disabled by default; enable only where intended.
+    enabled: ${MCP_ENABLED:false}
 
 app:
   security:
