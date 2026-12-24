@@ -107,4 +107,5 @@ cd apps/backend
 - Reusable workflows: `.agents/skills/*/SKILL.md`
 - Active change: `openspec/changes/001-mvp-ecommerce/`
 - Decisions: `docs/adr/`
+- Agentic config index: `docs/engineering/agentic-config.md`
 - Human onboarding: `README.md`
