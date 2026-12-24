@@ -233,4 +233,17 @@ class OrdersFlowTests {
 		return client.send(builder.build(), HttpResponse.BodyHandlers.ofString());
 	}
 
+	@Test
+	void userCannotReadAnotherUsersOrder() throws Exception {
+		String owner = register();
+		HttpResponse<String> created = placeOrder(owner, UUID.randomUUID().toString(), APPROVED_PRODUCT, 1);
+		assertEquals(201, created.statusCode(), created.body());
+		String orderId = JsonPath.read(created.body(), "$.id");
+
+		String other = register();
+		HttpResponse<String> response = get("/api/orders/" + orderId, other);
+
+		assertThat(response.statusCode()).isIn(403, 404);
+	}
+
 }
