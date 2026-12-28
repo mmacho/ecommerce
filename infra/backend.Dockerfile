@@ -9,6 +9,9 @@ WORKDIR /workspace
 COPY apps/backend/.mvn .mvn
 COPY apps/backend/mvnw apps/backend/mvnw.cmd ./
 COPY apps/backend/pom.xml ./
+COPY apps/backend/config config
+COPY apps/backend/owasp-suppressions.xml ./
+COPY config/pmd/ruleset.xml /config/pmd/ruleset.xml
 RUN --mount=type=cache,target=/root/.m2 chmod +x mvnw && ./mvnw -B -ntp -q dependency:go-offline || true
 
 COPY apps/backend/src src
