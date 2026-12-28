@@ -48,6 +48,7 @@ jobs:
       CORS_ORIGINS: http://localhost:4200
       JWT_SECRET: ci-only-secret-with-at-least-32-bytes!!
       PAYMENT_WEBHOOK_SECRET: ci-webhook-secret
+      SPRING_DOCKER_COMPOSE_ENABLED: 'false'
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
