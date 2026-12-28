@@ -1,0 +1,79 @@
+name: Release - bump next snapshot
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    name: Prepare next development version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Compute next version
+        id: version
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$TAG"
+          NEXT="${MAJOR}.${MINOR}.$((PATCH + 1))-SNAPSHOT"
+          echo "release=$TAG" >> "$GITHUB_OUTPUT"
+          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
+
+      - name: Bump versions
+        shell: bash
+        run: |
+          NEXT="${{ steps.version.outputs.next }}"
+          RELEASE="${{ steps.version.outputs.release }}"
+          python - <<'PY'
+          import json, pathlib, os, re
+          next_v = os.environ["NEXT"]
+          release = os.environ["RELEASE"]
+          # pom.xml project version (first match)
+          pom = pathlib.Path('apps/backend/pom.xml')
+          t = pom.read_text(encoding='utf-8')
+          t = t.replace(f'  <version>{release}</version>', f'  <version>{next_v}</version>', 1)
+          pom.write_text(t, encoding='utf-8')
+          # package.json files
+          for f in ['package.json','apps/frontend/package.json']:
+              p = pathlib.Path(f)
+              j = json.loads(p.read_text(encoding='utf-8'))
+              j['version'] = next_v.replace('-SNAPSHOT','')
+              p.write_text(json.dumps(j, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+          # frontend env versions
+          for f in ['apps/frontend/src/environments/environment.ts','apps/frontend/src/environments/environment.production.ts']:
+              p = pathlib.Path(f)
+              t = p.read_text(encoding='utf-8')
+              t = re.sub(r"version:\s*'[^']+'", f"version: '{next_v.replace('-SNAPSHOT','')}'", t)
+              p.write_text(t, encoding='utf-8')
+          print('ok')
+          PY
+        env:
+          NEXT: ${{ steps.version.outputs.next }}
+          RELEASE: ${{ steps.version.outputs.release }}
+
+      - name: Create pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT: ${{ steps.version.outputs.next }}
+          RELEASE: ${{ steps.version.outputs.release }}
+        run: |
+          BRANCH="chore/bump-${NEXT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add apps/backend/pom.xml package.json apps/frontend/package.json apps/frontend/src/environments/environment.ts apps/frontend/src/environments/environment.production.ts
+          git commit -m "chore(release): bump development version to ${NEXT}" -m "Automated post-release bump after v${RELEASE}."
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "chore(release): bump development version to ${NEXT}" --body "Automated post-release bump after \`v${RELEASE}\`.\n\n- Backend: \`${NEXT}\`\n- Frontend/root package versions: \`${NEXT%-SNAPSHOT}\`"
