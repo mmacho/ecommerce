@@ -50,5 +50,11 @@ type = "remote"
 url = "https://mcp.vercel.com"
 enabled = true
 
+# render: remote MCP server (deploys/logs/metrics). Create API key in Render Dashboard.
+# Auth: export RENDER_API_KEY and configure header per client, or use OAuth flow.
+[mcp_servers.render]
+url = "https://mcp.render.com/mcp"
+enabled = false
+
 # [mcp_servers.context7]
 # url = "https://mcp.context7.com/mcp"
