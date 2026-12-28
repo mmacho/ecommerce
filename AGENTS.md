@@ -108,13 +108,15 @@ cd apps/backend
 1. Read `AGENTS.md` (this file), the active spec in `openspec/changes/`, and only the files of the
    module you are changing.
 2. If the requirement is ambiguous, add it to the spec before coding.
-3. Implement the smallest vertical slice that satisfies one scenario.
-4. Apply formatters before committing (auto-fix), run the narrowest relevant test, then the full gate.
+3. Create/switch to a short-lived feature branch from `main` (e.g. `feat/006-m2m-client-credentials`). Do not develop non-trivial changes directly on `main`.
+4. Implement the smallest vertical slice that satisfies one scenario.
+5. Apply formatters before committing (auto-fix), run the narrowest relevant test, then the full gate.
    - Backend (Java/POM): `cd apps/backend && ./mvnw spring-javaformat:apply spotless:apply`
    - Frontend: `pnpm --filter frontend format`
    - Then fix any remaining Checkstyle issues (e.g. unused imports) and rerun.
-5. Update `tasks.md`, and add an ADR when you make an architectural choice with alternatives.
-6. Archive the change once all tasks and scenarios are verified.
+6. Commit with a clear message, push the branch, and open a PR to `main`. Merge only when CI is green (and review passes). Prefer squash/rebase merge per repo convention.
+7. Update `tasks.md`, and add an ADR when you make an architectural choice with alternatives.
+8. Archive the change once all tasks and scenarios are verified.
 
 ## Definition of done
 
