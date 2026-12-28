@@ -1,4 +1,4 @@
-name: CI · Frontend
+name: CI - Frontend
 
 on:
   push:
@@ -26,15 +26,17 @@ permissions:
 
 jobs:
   frontend:
-    name: Drift · Lint · Typecheck · Unit · Build
+    name: Format - Drift - Lint - Typecheck - Unit - Build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: pnpm
@@ -45,21 +47,35 @@ jobs:
       - name: OpenAPI drift check
         run: node scripts/check-openapi-drift.mjs
 
+      - name: Format check
+        run: pnpm --filter frontend run format:check
+
       - name: Lint
         run: pnpm --filter frontend lint
 
       - name: Typecheck
         run: pnpm --filter frontend typecheck
 
-      - name: Unit tests
-        run: pnpm --filter frontend exec ng test --watch=false
+      - name: Unit tests (coverage)
+        run: pnpm --filter frontend exec ng test --watch=false --coverage
 
       - name: Production build (strict budgets)
         run: pnpm --filter frontend build
 
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: frontend-coverage
+          path: apps/frontend/coverage
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload build
-        uses: actions/upload-artifact@v7
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: frontend-dist
           path: apps/frontend/dist
+          if-no-files-found: ignore
           retention-days: 7

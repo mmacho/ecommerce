@@ -10,8 +10,7 @@
           "serve",
           "--mcp"
         ],
-        "disabled": false,
-        "codemode": false
+        "enabled": true
       },
       "angular-cli": {
         "type": "local",
@@ -32,7 +31,7 @@
           "postgresql://shopstack_readonly@localhost:5432/shopstack"
         ],
         "environment": {
-          "PGPASSWORD": "{env:POSTGRES_READONLY_PASSWORD}"
+          "PGPASSWORD": "{env:PGPASSWORD}"
         },
         "enabled": true
       },

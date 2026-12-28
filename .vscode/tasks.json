@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "infra: up (postgres + mailpit)",
+      "type": "shell",
+      "command": "pnpm infra:up",
+      "problemMatcher": []
+    },
+    {
+      "label": "infra: down",
+      "type": "shell",
+      "command": "pnpm infra:down",
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: start",
+      "type": "shell",
+      "command": "pnpm frontend:start",
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: run (local profile)",
+      "type": "shell",
+      "command": ".\\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local",
+      "options": {
+        "cwd": "${workspaceFolder}/apps/backend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "verify: all",
+      "type": "shell",
+      "command": "pnpm verify",
+      "problemMatcher": []
+    },
+    {
+      "label": "verify: backend",
+      "type": "shell",
+      "command": "pnpm verify:backend",
+      "problemMatcher": []
+    },
+    {
+      "label": "verify: frontend",
+      "type": "shell",
+      "command": "pnpm verify:frontend",
+      "problemMatcher": []
+    },
+    {
+      "label": "e2e: playwright",
+      "type": "shell",
+      "command": "pnpm e2e",
+      "problemMatcher": []
+    }
+  ]
+}

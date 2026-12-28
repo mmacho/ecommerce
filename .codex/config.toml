@@ -9,8 +9,7 @@ sandbox_mode = "workspace-write"
 [mcp_servers.codegraph]
 command = "codegraph"
 args = ["serve", "--mcp"]
-disabled = false
-codemode = false
+enabled = true
 
 # angular-cli: local server via npx
 [mcp_servers.angular-cli]
@@ -25,7 +24,7 @@ args = ["-y", "@playwright/mcp@latest", "--headless"]
 enabled = true
 
 # postgres: local readonly PostgreSQL via MCP
-# Create the role once (see infra/DEPLOYMENT.md) and export POSTGRES_READONLY_PASSWORD.
+# Create the role once (see infra/DEPLOYMENT.md) and export PGPASSWORD.
 [mcp_servers.postgres]
 command = "npx"
 args = [
@@ -33,7 +32,7 @@ args = [
   "@modelcontextprotocol/server-postgres",
   "postgresql://shopstack_readonly@localhost:5432/shopstack",
 ]
-env = { PGPASSWORD = "${POSTGRES_READONLY_PASSWORD}" }
+env_vars = ["PGPASSWORD"]
 enabled = true
 
 # neon: remote MCP server, project-scoped to lucky-river-83145190
