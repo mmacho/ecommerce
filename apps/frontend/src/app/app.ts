@@ -3,6 +3,7 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { AuthService } from './core/auth/auth.service';
 import { CartService } from './core/cart/cart.service';
 import { NotificationService } from './core/notifications/notification.service';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -14,6 +15,7 @@ export class App {
   protected readonly auth = inject(AuthService);
   protected readonly cart = inject(CartService);
   protected readonly notifications = inject(NotificationService);
+  protected readonly version = environment.version;
   private readonly router = inject(Router);
 
   // Session-derived state: the cart badge and unread counter follow authentication.

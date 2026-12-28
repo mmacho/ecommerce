@@ -7,4 +7,5 @@
 export const environment = {
   production: true,
   apiBaseUrl: 'https://shopstack-backend-5dkw.onrender.com',
+  version: '1.0.0',
 };
