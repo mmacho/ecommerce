@@ -9,3 +9,9 @@ allowBuilds:
   esbuild: false
   lmdb: false
   msgpackr-extract: false
+
+minimumReleaseAgeExclude:
+  - tar@8.2.3
+
+overrides:
+  tar: 8.2.3
