@@ -9,6 +9,23 @@ import { CartService } from '../../core/cart/cart.service';
 import { CheckoutPage } from './checkout-page';
 
 describe('CheckoutPage', () => {
+  const order = (status: string, version = 0) => ({
+    id: 'o1',
+    status,
+    total: 100,
+    paymentIntentId: 'pay1',
+    version,
+  });
+
+  const payment = (status: string, version = 0, failureReason?: string) => ({
+    id: 'pay1',
+    orderId: 'o1',
+    status,
+    amount: 100,
+    version,
+    ...(failureReason ? { failureReason } : {}),
+  });
+
   function setup(
     lines = [
       { productId: 'p1', productName: 'Keyboard', quantity: 2, unitPrice: 50, subtotal: 100 },
@@ -36,6 +53,17 @@ describe('CheckoutPage', () => {
     return { fixture, http, cart };
   }
 
+  function createOrder(
+    fixture: ReturnType<typeof setup>['fixture'],
+    http: HttpTestingController,
+    status = 'PENDING_PAYMENT',
+  ) {
+    const comp = fixture.componentInstance as unknown as { createOrder(): void };
+    comp.createOrder();
+    http.expectOne('http://localhost:8080/api/orders').flush(order(status));
+    return comp;
+  }
+
   it('loads cart and shows summary', () => {
     const { fixture, cart } = setup();
     expect(cart.load).toHaveBeenCalled();
@@ -47,7 +75,7 @@ describe('CheckoutPage', () => {
     const comp = fixture.componentInstance as unknown as { createOrder(): void };
     comp.createOrder();
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('carrito está vacío');
+    expect(fixture.nativeElement.textContent).toContain('El carrito está vacío.');
   });
 
   it('creates order and clears cart', async () => {
@@ -57,19 +85,13 @@ describe('CheckoutPage', () => {
     const req = http.expectOne('http://localhost:8080/api/orders');
     expect(req.request.method).toBe('POST');
     expect(req.request.headers.get('Idempotency-Key')).toBeTruthy();
-    req.flush({
-      id: 'o1',
-      status: 'PENDING_PAYMENT',
-      total: 100,
-      paymentIntentId: 'pay1',
-      version: 0,
-    });
+    req.flush(order('PENDING_PAYMENT'));
     await fixture.whenStable();
     fixture.detectChanges();
     expect(cart.clear).toHaveBeenCalled();
-    expect(
-      fixture.nativeElement.querySelector('[data-testid="order-status"]')?.textContent,
-    ).toContain('PENDING_PAYMENT');
+    expect(fixture.nativeElement.querySelector('[data-testid="order-status"]')?.textContent).toContain(
+      'PENDING_PAYMENT',
+    );
     http.verify();
   });
 
@@ -87,32 +109,22 @@ describe('CheckoutPage', () => {
 
   it('simulates payment and polls until order is paid', async () => {
     const { fixture, http } = setup();
-    const comp = fixture.componentInstance as unknown as {
-      createOrder(): void;
+    const comp = createOrder(fixture, http) as unknown as {
       simulate(s: 'APPROVED' | 'DECLINED' | 'TIMEOUT'): Promise<void>;
     };
-    comp.createOrder();
-    http.expectOne('http://localhost:8080/api/orders').flush({
-      id: 'o1',
-      status: 'PENDING_PAYMENT',
-      total: 100,
-      paymentIntentId: 'pay1',
-      version: 0,
-    });
     await fixture.whenStable();
 
     const p = comp.simulate('APPROVED');
     const getPayment = http.expectOne('http://localhost:8080/api/payments/pay1');
     expect(getPayment.request.method).toBe('GET');
-    getPayment.flush({ id: 'pay1', orderId: 'o1', status: 'PENDING', amount: 100, version: 0 });
+    getPayment.flush(payment('PENDING', 0));
     await Promise.resolve();
     const post = http.expectOne('http://localhost:8080/api/payments/pay1/simulate');
     expect(post.request.method).toBe('POST');
     expect(post.request.headers.get('If-Match')).toBe('"0"');
-    post.flush({ id: 'pay1', orderId: 'o1', status: 'APPROVED', amount: 100, version: 1 });
+    post.flush(payment('APPROVED', 1));
     await Promise.resolve();
-    const poll = http.expectOne('http://localhost:8080/api/orders/o1');
-    poll.flush({ id: 'o1', status: 'PAID', total: 100, paymentIntentId: 'pay1', version: 2 });
+    http.expectOne('http://localhost:8080/api/orders/o1').flush(order('PAID', 2));
     await p;
     fixture.detectChanges();
 
@@ -122,18 +134,8 @@ describe('CheckoutPage', () => {
 
   it('creates order via button click', async () => {
     const { fixture, http, cart } = setup();
-    const btn = fixture.nativeElement.querySelector(
-      '[data-testid="create-order"]',
-    ) as HTMLButtonElement;
-    btn.click();
-    const req = http.expectOne('http://localhost:8080/api/orders');
-    req.flush({
-      id: 'o1',
-      status: 'PENDING_PAYMENT',
-      total: 100,
-      paymentIntentId: 'pay1',
-      version: 0,
-    });
+    (fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement).click();
+    http.expectOne('http://localhost:8080/api/orders').flush(order('PENDING_PAYMENT'));
     await fixture.whenStable();
     expect(cart.clear).toHaveBeenCalled();
     http.verify();
@@ -141,44 +143,19 @@ describe('CheckoutPage', () => {
 
   it('simulates via DOM button', async () => {
     const { fixture, http } = setup();
-    (
-      fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement
-    ).click();
-    http.expectOne('http://localhost:8080/api/orders').flush({
-      id: 'o1',
-      status: 'PENDING_PAYMENT',
-      total: 100,
-      paymentIntentId: 'pay1',
-      version: 0,
-    });
+    (fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement).click();
+    http.expectOne('http://localhost:8080/api/orders').flush(order('PENDING_PAYMENT'));
     await fixture.whenStable();
     fixture.detectChanges();
 
-    (
-      fixture.nativeElement.querySelector('[data-testid="pay-declined"]') as HTMLButtonElement
-    ).click();
-    http
-      .expectOne('http://localhost:8080/api/payments/pay1')
-      .flush({ id: 'pay1', orderId: 'o1', status: 'PENDING', amount: 100, version: 0 });
+    (fixture.nativeElement.querySelector('[data-testid="pay-declined"]') as HTMLButtonElement).click();
+    http.expectOne('http://localhost:8080/api/payments/pay1').flush(payment('PENDING', 0));
     await Promise.resolve();
     await fixture.whenStable();
-    http.expectOne('http://localhost:8080/api/payments/pay1/simulate').flush({
-      id: 'pay1',
-      orderId: 'o1',
-      status: 'DECLINED',
-      amount: 100,
-      version: 1,
-      failureReason: 'x',
-    });
+    http.expectOne('http://localhost:8080/api/payments/pay1/simulate').flush(payment('DECLINED', 1, 'x'));
     await Promise.resolve();
     await fixture.whenStable();
-    http.expectOne('http://localhost:8080/api/orders/o1').flush({
-      id: 'o1',
-      status: 'PAYMENT_FAILED',
-      total: 100,
-      paymentIntentId: 'pay1',
-      version: 2,
-    });
+    http.expectOne('http://localhost:8080/api/orders/o1').flush(order('PAYMENT_FAILED', 2));
     await Promise.resolve();
     await fixture.whenStable();
     fixture.detectChanges();
@@ -188,18 +165,9 @@ describe('CheckoutPage', () => {
 
   it('shows simulate error', async () => {
     const { fixture, http } = setup();
-    const comp = fixture.componentInstance as unknown as {
-      createOrder(): void;
+    const comp = createOrder(fixture, http) as unknown as {
       simulate(s: 'APPROVED' | 'DECLINED' | 'TIMEOUT'): Promise<void>;
     };
-    comp.createOrder();
-    http.expectOne('http://localhost:8080/api/orders').flush({
-      id: 'o1',
-      status: 'PENDING_PAYMENT',
-      total: 100,
-      paymentIntentId: 'pay1',
-      version: 0,
-    });
     await fixture.whenStable();
 
     const p = comp.simulate('APPROVED');

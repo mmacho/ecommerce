@@ -8,7 +8,7 @@ const dirs = readdirSync(skillsDir, { withFileTypes: true })
   .map((d) => d.name)
   .sort();
 const errors = [];
-const mojibakeMarkers = ['\uFFFD', 'Ã', 'Â', 'â€', 'ðŸ', '�'];
+const mojibakeMarkers = ['\uFFFD', 'Ã', 'Â', 'â€', 'ðŸ'];
 
 for (const dir of dirs) {
   const file = join(skillsDir, dir, 'SKILL.md');

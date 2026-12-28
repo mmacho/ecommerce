@@ -1,4 +1,4 @@
-﻿# Skills Index (ShopStack)
+# Skills Index (ShopStack)
 
 Source of truth for rules: `../../AGENTS.md`. Skills are reusable workflows (progressive disclosure).
 

@@ -3,7 +3,6 @@ package com.shopstack.orders.internal.application.placeorder;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -57,6 +56,7 @@ class PlaceOrderTest {
 	@Test
 	@DisplayName("rejects missing idempotency key")
 	void handle_missingIdempotencyKey_throwsBadRequest() {
+
 		PlaceOrderCommand command = new PlaceOrderCommand(UUID.randomUUID(), "user@shopstack.dev", " ",
 				List.of(new PlaceOrderCommand.Line(UUID.randomUUID(), 1)));
 
@@ -67,6 +67,7 @@ class PlaceOrderTest {
 	@Test
 	@DisplayName("rejects null idempotency key")
 	void handle_nullIdempotencyKey_throwsBadRequest() {
+
 		PlaceOrderCommand command = new PlaceOrderCommand(UUID.randomUUID(), "user@shopstack.dev", null,
 				List.of(new PlaceOrderCommand.Line(UUID.randomUUID(), 1)));
 
@@ -77,6 +78,7 @@ class PlaceOrderTest {
 	@Test
 	@DisplayName("rejects empty order lines")
 	void handle_emptyLines_throwsBadRequest() {
+
 		PlaceOrderCommand command = new PlaceOrderCommand(UUID.randomUUID(), "user@shopstack.dev", "idem-1", List.of());
 
 		assertThatThrownBy(() -> useCase.handle(command)).isInstanceOf(ApiException.BadRequest.class);
@@ -85,6 +87,7 @@ class PlaceOrderTest {
 	@Test
 	@DisplayName("replays existing order for same user")
 	void handle_existingSameUser_replays() {
+
 		UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000001");
 		Order existing = mock(Order.class);
 		when(existing.getUserId()).thenReturn(userId);
@@ -107,6 +110,7 @@ class PlaceOrderTest {
 	@Test
 	@DisplayName("rejects idempotency key reused by another user")
 	void handle_existingDifferentUser_throwsConflict() {
+
 		UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000001");
 		Order existing = mock(Order.class);
 		when(existing.getUserId()).thenReturn(UUID.fromString("00000000-0000-0000-0000-000000000099"));
@@ -120,6 +124,7 @@ class PlaceOrderTest {
 	@Test
 	@DisplayName("places order, reserves merged quantities, creates payment and publishes event")
 	void handle_newOrder_placesOrder() {
+
 		UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000001");
 		UUID productId = UUID.fromString("00000000-0000-0000-0000-000000000010");
 		UUID orderId = UUID.fromString("00000000-0000-0000-0000-000000000020");

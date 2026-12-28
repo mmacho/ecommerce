@@ -2,7 +2,6 @@ package com.shopstack.orders.internal.application.getorder;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import com.shopstack.orders.internal.application.OrderAccess;
 import com.shopstack.orders.internal.application.OrderResponse;
@@ -32,6 +31,7 @@ class GetOrderTest {
 	@Test
 	@DisplayName("returns mapped order for requester")
 	void handle_returnsMappedOrder() {
+
 		UUID orderId = UUID.fromString("00000000-0000-0000-0000-000000000001");
 		UUID requesterId = UUID.fromString("00000000-0000-0000-0000-000000000002");
 		Order order = mock(Order.class);

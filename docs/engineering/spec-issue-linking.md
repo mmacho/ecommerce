@@ -1,4 +1,4 @@
-﻿# Specs ↔ GitHub Issues (convención)
+# Specs ↔ GitHub Issues (convención)
 
 ## Objetivo
 Usar **GitHub Issues** como unidad de tracking/visibilidad y **OpenSpec** como unidad de diseño/contrato de cambio. No compiten: se enlazan.

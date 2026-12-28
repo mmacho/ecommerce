@@ -97,9 +97,9 @@ cd apps/backend
 | Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
 | Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
 | Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
-| Arquitectura de m�dulos/eventos | skill `backend-modular-architecture` (dise�o + ArchUnit/Modulith) |
+| Arquitectura de módulos/eventos | skill `backend-modular-architecture` (diseño + ArchUnit/Modulith) |
 | Frontend Angular | `apps/frontend/AGENTS.md` + skill `frontend-angular-feature` |
-| Tests | `backend-testing` / `frontend-unit-testing` / `qa-e2e` (seg�n capa) |
+| Tests | `backend-testing` / `frontend-unit-testing` / `qa-e2e` (según capa) |
 | CI/verify/build | `scripts/verify-all.mjs` + skill `backend-maven-quality-gate` |
 | Specs ↔ GitHub issues | `docs/engineering/spec-issue-linking.md` |
 
@@ -109,7 +109,10 @@ cd apps/backend
    module you are changing.
 2. If the requirement is ambiguous, add it to the spec before coding.
 3. Implement the smallest vertical slice that satisfies one scenario.
-4. Run the narrowest relevant test, then the full gate.
+4. Apply formatters before committing (auto-fix), run the narrowest relevant test, then the full gate.
+   - Backend (Java/POM): `cd apps/backend && ./mvnw spring-javaformat:apply spotless:apply`
+   - Frontend: `pnpm --filter frontend format`
+   - Then fix any remaining Checkstyle issues (e.g. unused imports) and rerun.
 5. Update `tasks.md`, and add an ADR when you make an architectural choice with alternatives.
 6. Archive the change once all tasks and scenarios are verified.
 

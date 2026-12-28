@@ -1,4 +1,4 @@
-﻿-- Audit fields (created_by/updated_by) and missing version/updated_at columns.
+-- Audit fields (created_by/updated_by) and missing version/updated_at columns.
 -- Existing rows get version=0 and updated_at=created_at where applicable.
 
 ALTER TABLE users

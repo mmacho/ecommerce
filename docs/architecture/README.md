@@ -1,4 +1,4 @@
-﻿# ShopStack - Architecture (one-page)
+# ShopStack - Architecture (one-page)
 
 Source of truth: code + OpenSpec (`openspec/`) + ADRs (`docs/adr/`). Diagrams must reflect real module boundaries/events, not AI guesses.
 

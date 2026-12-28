@@ -48,7 +48,10 @@
       "render": {
         "type": "remote",
         "url": "https://mcp.render.com/mcp",
-        "enabled": false
+        "headers": {
+          "Authorization": "Bearer {env:RENDER_API_KEY}"
+        },
+        "enabled": true
       }
     }
   }

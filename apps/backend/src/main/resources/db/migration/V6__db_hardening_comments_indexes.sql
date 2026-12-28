@@ -1,4 +1,4 @@
-﻿-- V6: DBA hardening (comments, missing index). Naming/constraint-policy cleanup tracked in follow-up.
+-- V6: DBA hardening (comments, missing index). Naming/constraint-policy cleanup tracked in follow-up.
 COMMENT ON TABLE users IS 'User accounts (local auth demo; roles USER/ADMIN).';
 COMMENT ON COLUMN users.email IS 'Unique login email (case-insensitive uniqueness enforced by app + unique index).';
 COMMENT ON COLUMN users.role IS 'Application role: USER or ADMIN.';
