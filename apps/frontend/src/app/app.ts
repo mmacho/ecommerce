@@ -29,6 +29,6 @@ export class App {
 
   protected logout(): void {
     this.auth.logout();
-    this.router.navigateByUrl('/catalog');
+    void this.router.navigateByUrl('/catalog');
   }
 }

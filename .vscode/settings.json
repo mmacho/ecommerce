@@ -48,5 +48,15 @@
     "**/.angular/**": true,
     "**/node_modules/**": true
   },
-  "java.import.generatesMetadataFilesAtProjectRoot": false
+  "java.import.generatesMetadataFilesAtProjectRoot": false,
+  "sonarlint.connectedMode.connections.sonarcloud": [
+    {
+      "organizationKey": "mmacho",
+      "connectionId": "mmacho-sonarcloud"
+    }
+  ],
+  "sonarlint.connectedMode.project": {
+    "connectionId": "mmacho-sonarcloud",
+    "projectKey": "mmacho_ecommerce"
+  }
 }

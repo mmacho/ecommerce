@@ -1,4 +1,4 @@
-> Estado: **planned / not started** (sin integración SonarQube en código/CI).
+> Estado: **implementado (monorepo SonarCloud + CI)**. Enfoque real: `sonarqube-scan-action` + `sonar-project.properties` en raíz (backend+frontend), no plugin Maven-only.
 
 ﻿# Cambio 003 - SonarQube Integration
 

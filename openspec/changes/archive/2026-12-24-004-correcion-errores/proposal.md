@@ -1,4 +1,4 @@
-> Estado: **re-scope / tracking desalineado**. Parte de las correcciones se absorbieron en otros cambios/hardening; revisar y cerrar/reducir scope antes de ejecutar.
+> Estado: **superseded / cerrado**. Absorbido por 002-harness, hardening CI/agentic, y 003-sonarqube (enfoque real). No se mantiene como backlog activo; futuros hallazgos se tratarán como cambios/issues concretos.
 
 # Cambio 004 - Corrección de Errores Detectados por el Harness
 

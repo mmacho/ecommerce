@@ -41,6 +41,10 @@ jobs:
         working-directory: apps/backend
         run: ./mvnw -B -ntp verify
 
+      - name: Copy backend dependencies for Sonar analysis
+        working-directory: apps/backend
+        run: ./mvnw -B -ntp dependency:copy-dependencies -DincludeScope=test -DoutputDirectory=target/dependency
+
       - name: Frontend tests and coverage (lcov)
         run: pnpm --filter frontend exec ng test --watch=false --coverage
 
