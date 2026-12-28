@@ -1,0 +1,26 @@
+# Root build context (infra/backend.Dockerfile uses repo root).
+.git
+.github
+.agents
+.codex
+.opencode
+docs
+openspec
+e2e
+infra/postgres/init
+**/node_modules
+**/dist
+**/target
+**/.angular
+**/.cache
+**/coverage
+**/.env
+**/.env.*
+**/*.log
+**/*.pem
+**/*.key
+**/npm-debug.log*
+**/pnpm-debug.log*
+**/yarn-error.log*
+.DS_Store
+Thumbs.db

@@ -29,6 +29,7 @@ A learning monorepo for a modular e-commerce system:
    stay green.
 4. **No entity leaks.** Controllers return DTOs/records, never JPA entities. Controllers contain
    no business logic: `controller → service → repository`.
+4b. **Use-case oriented.** Code and naming are organized around business use cases (e.g. `CreateProduct`, `PlaceOrder`), not generic technical services with mixed methods. Each use case has one clear responsibility/entry point; shared helpers are only for real cross-cutting duplication. Use guard clauses first (fail fast with domain/ApiException), keep the happy path linear (no pyramid if/else).
 5. **The database is owned by Flyway.** `ddl-auto=validate`, never `update/create`. Applied
    migrations are immutable: add a new version instead.
 6. **Events, not calls, for side effects.** Order/payment side effects go through domain events
@@ -36,14 +37,19 @@ A learning monorepo for a modular e-commerce system:
 7. **No secrets in the repo.** Use environment variables; local defaults are clearly marked.
 8. **Generated code is read-only.** `apps/frontend/src/app/core/api/schema.d.ts` comes from
    `apps/backend/openapi.json`; regenerate with `pnpm --filter frontend gen:api`.
+8b. **Contract change flow (backend first).** When an API endpoint/DTO changes: update backend + OpenAPI annotations/tests, regenerate `apps/backend/openapi.json` (and commit it), then regenerate frontend types (`pnpm --filter frontend gen:api`) and adapt frontend code to the new contract. Never hand-edit `schema.d.ts`; keep OpenAPI drift check green.
 9. **TDD.** Every change starts with a red test, then green, then refactor. Never weaken or skip
    tests to make a build pass.
 10. **No console output in production code.** `src/main/java` must not contain `System.out`,
     `System.err` or `printStackTrace`; use SLF4J logging.
-11. **Security surface.** Only the allowlisted public endpoints are `permitAll`; `csrf().disable()`
+11. **Lombok limited**. Allowed: `@Slf4j`, `@RequiredArgsConstructor` (simple DI only), `@Getter`,
+    `@NoArgsConstructor(access = PROTECTED)` for JPA, and `@UtilityClass` for stateless utility/constants classes.
+    Avoid class-wide `@Setter` on entities (prefer domain methods). Forbidden on JPA entities: `@Data`,
+    Lombok `@Value`, `@Builder`, `@AllArgsConstructor`, `@EqualsAndHashCode`, `@ToString`.
+12. **Security surface.** Only the allowlisted public endpoints are `permitAll`; `csrf().disable()`
     is justified by the stateless JWT resource server. Optional MCP endpoint (`/mcp`, Spring AI,
     disabled by default via `shopstack.mcp.enabled`) must require authentication when enabled.
-12. **BootUI diagnostic rules.** Optional runtime code analysis activated via system properties:
+13. **BootUI diagnostic rules.** Optional runtime code analysis activated via system properties:
     `bootui.enabled=true` + `bootui.rule.duplicated.beans=true` detects duplicate Spring beans,
     `bootui.rule.circular.dependencies=true` finds circular dependencies. Disabled by default
     (`off`) to avoid impacting build/performance; can be enabled during development to improve
@@ -83,6 +89,20 @@ cd apps/backend
 ./mvnw -B -ntp test-compile spotless:check checkstyle:check verify
 ```
 
+## Task routing (index)
+
+| Si la tarea es... | Lee primero |
+| --- | --- |
+| Cambio funcional / nueva feature | `openspec/changes/<active>/proposal.md` + `specs/` + `design.md` + `tasks.md` |
+| Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
+| Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
+| Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
+| Arquitectura de m�dulos/eventos | skill `backend-modular-architecture` (dise�o + ArchUnit/Modulith) |
+| Frontend Angular | `apps/frontend/AGENTS.md` + skill `frontend-angular-feature` |
+| Tests | `backend-testing` / `frontend-unit-testing` / `qa-e2e` (seg�n capa) |
+| CI/verify/build | `scripts/verify-all.mjs` + skill `backend-maven-quality-gate` |
+| Specs ↔ GitHub issues | `docs/engineering/spec-issue-linking.md` |
+
 ## Workflow for an agent
 
 1. Read `AGENTS.md` (this file), the active spec in `openspec/changes/`, and only the files of the
@@ -96,7 +116,7 @@ cd apps/backend
 ## Definition of done
 
 - [ ] Spec scenario implemented and covered by a test (unit, module, integration or E2E).
-- [ ] `pnpm verify` green (Spotless, Checkstyle, Modulith, Testcontainers, lint, typecheck, build).
+- [ ] `pnpm verify` green (Spotless, Checkstyle, Modulith, JaCoCo, SpotBugs/PMD, tests, frontend lint/typecheck/build, OpenAPI drift).
 - [ ] Contract regenerated (`openapi.json` + `schema.d.ts`) if an endpoint changed.
 - [ ] `tasks.md` updated; ADR written for non-trivial decisions.
 - [ ] No secrets, no disabled rules, no skipped tests.
@@ -104,8 +124,34 @@ cd apps/backend
 ## Where to look
 
 - Module details: `apps/backend/AGENTS.md`, `apps/frontend/AGENTS.md`
-- Reusable workflows: `.agents/skills/*/SKILL.md`
-- Active change: `openspec/changes/001-mvp-ecommerce/`
-- Decisions: `docs/adr/`
+- Skills index (use before coding): `.agents/skills/README.md`
 - Agentic config index: `docs/engineering/agentic-config.md`
+- Active changes/specs: `openspec/changes/`
+- Decisions: `docs/adr/`
 - Human onboarding: `README.md`
+
+## Skills routing
+
+Load the nearest skill when the task matches:
+
+| Need | Skill |
+|---|---|
+| Spec/change workflow | `workflow-openspec-sdd` |
+| Architecture diagrams / visual summaries (Modulith/Archify) | `workflow-architecture-diagrams` |
+| TDD/refactor/quality discipline (ub-mode) | `workflow-ub-discipline` |
+| Angular feature/UI | `frontend-angular-feature` |
+| Frontend unit/component tests (Vitest) | `frontend-unit-testing` |
+| E2E tests (Playwright) | `qa-e2e` |
+| Load/performance smoke (Gatling, optional) | `qa-load-gatling` |
+| Spring Boot endpoint/service/config | `backend-spring-boot` |
+| Modular architecture/boundaries/events + ArchUnit | `backend-modular-architecture` |
+| Security/auth/authZ/JWT | `backend-spring-security` |
+| JPA persistence/Specifications | `backend-persistence` |
+| Flyway DB migrations | `backend-db-migrations` |
+| PostgreSQL DBA/ops/EXPLAIN | `infra-database` |
+| Backend tests (JUnit/Mockito/Testcontainers) | `backend-testing` |
+| Maven/verify gate | `backend-maven-quality-gate` |
+| Local Docker/Postgres/Mailpit | `infra-docker-compose` |
+| GitHub Actions CI/CD | `infra-github-actions-ci` |
+| Neon setup | `infra-neon-setup` |
+| Vercel setup | `infra-vercel-setup` |

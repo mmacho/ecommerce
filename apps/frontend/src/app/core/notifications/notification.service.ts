@@ -1,10 +1,11 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Service, inject, signal } from '@angular/core';
+import type { Observable } from 'rxjs';
+import { tap } from 'rxjs';
 import { apiUrl } from '../api/api';
 import type { Notification } from '../api/models';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class NotificationService {
   private readonly http = inject(HttpClient);
   readonly unread = signal(0);
@@ -16,9 +17,13 @@ export class NotificationService {
     });
   }
 
-  markRead(id: string): Observable<Notification> {
+  markRead(id: string, version: number): Observable<Notification> {
     return this.http
-      .patch<Notification>(apiUrl(`/api/notifications/${id}/read`), {})
+      .patch<Notification>(
+        apiUrl(`/api/notifications/${id}/read`),
+        {},
+        { headers: { 'If-Match': `"${version}"` } },
+      )
       .pipe(tap(() => this.refreshUnread()));
   }
 }

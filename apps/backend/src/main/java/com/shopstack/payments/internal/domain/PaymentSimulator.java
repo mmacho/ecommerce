@@ -2,6 +2,7 @@ package com.shopstack.payments.internal.domain;
 
 import com.shopstack.shared.error.ApiException;
 import java.util.Locale;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Deterministic sandbox gateway.
@@ -17,21 +18,32 @@ public final class PaymentSimulator {
 	private PaymentSimulator() {
 	}
 
-	public static PaymentOutcome simulate(String cardNumber, String scenario) {
+	public static PaymentOutcome simulate(String cardNumber, @Nullable String scenario) {
+		String digits = normalizeCardNumber(cardNumber);
+		String outcome = resolveOutcome(digits, scenario);
+		return toPaymentOutcome(digits, outcome);
+	}
+
+	private static String normalizeCardNumber(String cardNumber) {
 		String digits = cardNumber == null ? "" : cardNumber.replaceAll("\\s", "");
 		if (!digits.matches("\\d{13,19}") || !passesLuhn(digits)) {
 			throw new ApiException.BadRequest("Card number is invalid (expected 13-19 digits, Luhn).");
 		}
+		return digits;
+	}
 
-		String outcome = scenario;
-		if (outcome == null || outcome.isBlank()) {
-			outcome = switch (digits.substring(digits.length() - 4)) {
-				case "0002" -> "DECLINED";
-				case "0003" -> "TIMEOUT";
-				default -> "APPROVED";
-			};
+	private static String resolveOutcome(String digits, @Nullable String scenario) {
+		if (scenario != null && !scenario.isBlank()) {
+			return scenario;
 		}
+		return switch (digits.substring(digits.length() - 4)) {
+			case "0002" -> "DECLINED";
+			case "0003" -> "TIMEOUT";
+			default -> "APPROVED";
+		};
+	}
 
+	private static PaymentOutcome toPaymentOutcome(String digits, String outcome) {
 		return switch (outcome.toUpperCase(Locale.ROOT)) {
 			case "APPROVED" -> new PaymentOutcome.Approved("SIM-" + digits.substring(digits.length() - 4));
 			case "DECLINED" -> new PaymentOutcome.Declined("Insufficient funds");

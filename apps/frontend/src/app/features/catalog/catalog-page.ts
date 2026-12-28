@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { apiUrl } from '../../core/api/api';
 import type { Category, ProductPage } from '../../core/api/models';
 import { problemMessage } from '../../core/api/problem';
@@ -11,7 +11,6 @@ import { money } from '../../shared/format';
   selector: 'app-catalog-page',
   templateUrl: './catalog-page.html',
   styleUrl: './catalog-page.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CatalogPage {
   protected readonly auth = inject(AuthService);

@@ -9,12 +9,17 @@ app:
     webhook-secret: test-webhook-secret
 
 spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 0
   jpa:
     properties:
       hibernate:
         show_sql: false
   modulith:
     events:
+      # Schema owned by Flyway (V3__event_publication.sql); single source of truth.
       republish-outstanding-events-on-restart: false
 
 logging:

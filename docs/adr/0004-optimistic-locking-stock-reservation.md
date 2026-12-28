@@ -2,7 +2,7 @@
 
 - Estado: Aceptado
 - Fecha: 2026-12-23
-- Relacionado: `Product#reserve`, `OrderService#placeOrder`, `OrdersFlowTests`
+- Relacionado: `Product#reserve`, `OrderService#placeOrder`, `OrdersFlowIT`
 
 ## Contexto
 

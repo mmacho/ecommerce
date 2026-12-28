@@ -1,19 +1,27 @@
 package com.shopstack.shared.error;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Translates exceptions into RFC 9457 {@code ProblemDetail} responses.
@@ -22,14 +30,14 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  * Every payload includes the correlation id so a user-facing error can be traced back to
  * a log line.
  */
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-	private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-
 	@ExceptionHandler(ApiException.class)
 	public ProblemDetail handleApiException(ApiException ex, HttpServletRequest request) {
-		ProblemDetail problem = problem(ex.status(), ex.title(), ex.getMessage(), request);
+		String detail = ex.getMessage() == null ? ex.title() : ex.getMessage();
+		ProblemDetail problem = problem(ex.status(), ex.title(), detail, request);
 		problem.setProperty("code", ex.code());
 		return problem;
 	}
@@ -49,6 +57,19 @@ public class GlobalExceptionHandler {
 		return problem;
 	}
 
+	@ExceptionHandler(ConstraintViolationException.class)
+	public ProblemDetail handleConstraintViolation(ConstraintViolationException ex, HttpServletRequest request) {
+		List<Map<String, String>> errors = ex.getConstraintViolations()
+			.stream()
+			.map(v -> Map.of("field", String.valueOf(v.getPropertyPath()), "message", v.getMessage()))
+			.toList();
+		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Validation failed",
+				"One or more request parameters are invalid.", request);
+		problem.setProperty("code", "validation-failed");
+		problem.setProperty("errors", errors);
+		return problem;
+	}
+
 	@ExceptionHandler(HttpMessageNotReadableException.class)
 	public ProblemDetail handleUnreadableBody(HttpMessageNotReadableException ex, HttpServletRequest request) {
 		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Malformed request",
@@ -57,11 +78,70 @@ public class GlobalExceptionHandler {
 		return problem;
 	}
 
+	@ExceptionHandler(MissingRequestHeaderException.class)
+	public ProblemDetail handleMissingHeader(MissingRequestHeaderException ex, HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Missing request header",
+				"Required header '%s' is missing.".formatted(ex.getHeaderName()), request);
+		problem.setProperty("code", "missing-request-header");
+		return problem;
+	}
+
+	@ExceptionHandler(MissingServletRequestParameterException.class)
+	public ProblemDetail handleMissingParameter(MissingServletRequestParameterException ex,
+			HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Missing request parameter",
+				"Required parameter '%s' is missing.".formatted(ex.getParameterName()), request);
+		problem.setProperty("code", "missing-request-parameter");
+		return problem;
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ProblemDetail handleTypeMismatch(MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Type mismatch",
+				"Parameter '%s' has an invalid value.".formatted(ex.getName()), request);
+		problem.setProperty("code", "type-mismatch");
+		return problem;
+	}
+
+	@ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+	public ProblemDetail handleMethodNotSupported(HttpRequestMethodNotSupportedException ex,
+			HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.METHOD_NOT_ALLOWED, "Method not allowed",
+				"HTTP method '%s' is not supported for this endpoint.".formatted(ex.getMethod()), request);
+		problem.setProperty("code", "method-not-allowed");
+		return problem;
+	}
+
+	@ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+	public ProblemDetail handleMediaTypeNotSupported(HttpMediaTypeNotSupportedException ex,
+			HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Unsupported media type",
+				"Content type is not supported.", request);
+		problem.setProperty("code", "unsupported-media-type");
+		return problem;
+	}
+
+	@ExceptionHandler(NoResourceFoundException.class)
+	public ProblemDetail handleNoResource(NoResourceFoundException ex, HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.NOT_FOUND, "Not found", "The requested resource was not found.",
+				request);
+		problem.setProperty("code", "not-found");
+		return problem;
+	}
+
+	@ExceptionHandler(AccessDeniedException.class)
+	public ProblemDetail handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.FORBIDDEN, "Forbidden", "You do not have access to this resource.",
+				request);
+		problem.setProperty("code", "forbidden");
+		return problem;
+	}
+
 	@ExceptionHandler(OptimisticLockingFailureException.class)
 	public ProblemDetail handleOptimisticLock(OptimisticLockingFailureException ex, HttpServletRequest request) {
-		ProblemDetail problem = problem(HttpStatus.CONFLICT, "Concurrent modification",
-				"The resource was modified concurrently. Refresh the data and retry.", request);
-		problem.setProperty("code", "optimistic-lock");
+		ProblemDetail problem = problem(HttpStatus.PRECONDITION_FAILED, "Precondition failed",
+				"The resource version is stale. Refresh the resource and retry.", request);
+		problem.setProperty("code", "precondition-failed");
 		return problem;
 	}
 
@@ -74,8 +154,10 @@ public class GlobalExceptionHandler {
 		return problem;
 	}
 
-	private ProblemDetail problem(HttpStatus status, String title, String detail, HttpServletRequest request) {
-		ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
+	private ProblemDetail problem(HttpStatus status, String title, @Nullable String detail,
+			HttpServletRequest request) {
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(status,
+				detail == null ? status.getReasonPhrase() : detail);
 		problem.setTitle(title);
 		problem.setInstance(URI.create(request.getRequestURI()));
 		String correlationId = MDC.get("correlationId");

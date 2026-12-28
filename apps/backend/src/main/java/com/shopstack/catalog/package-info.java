@@ -1,4 +1,4 @@
-@ApplicationModule
+@ApplicationModule(allowedDependencies = { "shared" })
 @NullMarked
 package com.shopstack.catalog;
 

@@ -5,7 +5,7 @@ type Schemas = components['schemas'];
 // Short, intention-revealing aliases over the generated OpenAPI types.
 // Regenerate with: pnpm --filter frontend gen:api
 export type Product = Schemas['ProductResponse'];
-export type ProductPage = Schemas['PageResponseProductResponse'];
+export type ProductPage = Omit<Schemas['PageResponseObject'], 'content'> & { content?: Product[] };
 export type Category = Schemas['CategoryResponse'];
 export type Cart = Schemas['CartResponse'];
 export type CartLine = NonNullable<Cart['items']>[number];

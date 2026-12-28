@@ -1,5 +1,6 @@
 import { httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { apiUrl } from '../../core/api/api';
 import type { NotificationPage } from '../../core/api/models';
 import { NotificationService } from '../../core/notifications/notification.service';
@@ -9,9 +10,8 @@ import { shortDate } from '../../shared/format';
   selector: 'app-notifications-page',
   templateUrl: './notifications-page.html',
   styleUrl: './notifications-page.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotificationsPage {
+export class NotificationsPage implements OnInit {
   private readonly notificationService = inject(NotificationService);
 
   protected readonly page = signal(0);
@@ -27,15 +27,18 @@ export class NotificationsPage {
     apiUrl(`/api/notifications?page=${this.page()}&size=${this.pageSize}&sort=createdAt,desc`),
   );
 
-  constructor() {
+  ngOnInit(): void {
     this.notificationService.refreshUnread();
   }
 
-  protected markRead(id: string | undefined): void {
-    if (!id) {
+  protected markRead(notification: { id?: string; version?: number }): void {
+    if (!notification.id || notification.version === undefined) {
       return;
     }
-    this.notificationService.markRead(id).subscribe(() => this.notifications.reload());
+    this.notificationService.markRead(notification.id, notification.version).subscribe({
+      next: () => this.notifications.reload(),
+      error: () => this.notifications.reload(),
+    });
   }
 
   protected previous(): void {

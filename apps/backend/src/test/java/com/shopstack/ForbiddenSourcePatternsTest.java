@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.Test;
  * same line). These are common low-signal/AI-generated patterns; logging must go through
  * SLF4J and types must be explicit.
  */
+@DisplayName("Forbidden Source Patterns")
 class ForbiddenSourcePatternsTest {
 
 	private static final Pattern VAR_USAGE = Pattern.compile("\\bvar\\s+[A-Za-z_][A-Za-z0-9_]*\\s*=");

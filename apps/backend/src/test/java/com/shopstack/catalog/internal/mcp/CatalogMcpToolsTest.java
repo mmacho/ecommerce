@@ -2,33 +2,42 @@ package com.shopstack.catalog.internal.mcp;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import com.shopstack.catalog.internal.domain.Category;
-import com.shopstack.catalog.internal.domain.Product;
-import com.shopstack.catalog.internal.service.CatalogService;
-import com.shopstack.catalog.internal.service.ProductFilter;
+import com.shopstack.catalog.internal.application.ProductResponse;
+import com.shopstack.catalog.internal.application.find.FindProductQueryHandler;
+import com.shopstack.catalog.internal.application.search.SearchProductsQueryHandler;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
+@ExtendWith(MockitoExtension.class)
+@DisplayName("Catalog Mcp Tools")
 class CatalogMcpToolsTest {
+
+	private static final UUID PRODUCT_ID = UUID.fromString("00000000-0000-0000-0000-000000000010");
+
+	@Mock
+	private SearchProductsQueryHandler searchProducts;
+
+	@Mock
+	private FindProductQueryHandler findProduct;
 
 	@Test
 	void searchProducts_returnsReadOnlySummaries() {
-		CatalogService catalog = mock(CatalogService.class);
-		Category category = new Category("books", "Books");
-		Product product = new Product("Clean Code", "clean-code", "A handbook", new BigDecimal("30.00"), 5, category);
-		when(catalog.search(any(ProductFilter.class), any(PageRequest.class)))
-			.thenReturn(new PageImpl<>(List.of(product), PageRequest.of(0, 10), 1));
 
-		CatalogMcpTools tools = new CatalogMcpTools(catalog);
+		ProductResponse product = productResponse();
+		when(searchProducts.handle(any())).thenReturn(new PageImpl<>(List.of(product), PageRequest.of(0, 10), 1));
+
+		CatalogMcpTools tools = new CatalogMcpTools(searchProducts, findProduct);
 
 		List<CatalogMcpTools.ProductSummary> result = tools.searchProducts("clean", "books", 0, 10);
 
@@ -38,25 +47,28 @@ class CatalogMcpToolsTest {
 		assertThat(summary.slug()).isEqualTo("clean-code");
 		assertThat(summary.categorySlug()).isEqualTo("books");
 		assertThat(summary.price()).isEqualByComparingTo("30.00");
-		verify(catalog).search(any(ProductFilter.class), eq(PageRequest.of(0, 10)));
+		verify(searchProducts).handle(any());
 	}
 
 	@Test
 	void getProductDetails_returnsProductSummary() {
-		CatalogService catalog = mock(CatalogService.class);
-		UUID id = UUID.randomUUID();
-		Category category = new Category("books", "Books");
-		Product product = new Product("Clean Code", "clean-code", "A handbook", new BigDecimal("30.00"), 5, category);
-		when(catalog.getEntity(id)).thenReturn(product);
 
-		CatalogMcpTools tools = new CatalogMcpTools(catalog);
+		when(findProduct.handle(any())).thenReturn(productResponse());
 
-		CatalogMcpTools.ProductSummary result = tools.getProductDetails(id);
+		CatalogMcpTools tools = new CatalogMcpTools(searchProducts, findProduct);
+
+		CatalogMcpTools.ProductSummary result = tools.getProductDetails(PRODUCT_ID);
 
 		assertThat(result.name()).isEqualTo("Clean Code");
 		assertThat(result.slug()).isEqualTo("clean-code");
 		assertThat(result.categoryName()).isEqualTo("Books");
-		verify(catalog).getEntity(id);
+		verify(findProduct).handle(any());
+	}
+
+	private static ProductResponse productResponse() {
+
+		return new ProductResponse(PRODUCT_ID, "Clean Code", "clean-code", "A handbook", new BigDecimal("30.00"), 5,
+				"books", "Books", true, 0L);
 	}
 
 }

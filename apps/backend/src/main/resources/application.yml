@@ -1,14 +1,17 @@
-spring:
+﻿spring:
   application:
     name: shopstack-backend
 
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/shopstack}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shopstack?reWriteBatchedInserts=true}
     username: ${DB_USER:shopstack}
     password: ${DB_PASSWORD:shopstack}
     hikari:
+      pool-name: shopstack-hikari
       # Free-tier databases cap connections: keep the pool small in production.
       maximum-pool-size: ${DB_POOL_SIZE:10}
+      # Session safety guardrails (per-connection init). Override per env if a job needs longer.
+      connection-init-sql: ${DB_CONNECTION_INIT_SQL:SET application_name = 'shopstack-backend'; SET lock_timeout = '5s'; SET statement_timeout = '30s'; SET idle_in_transaction_session_timeout = '30s'}
 
   jpa:
     hibernate:
@@ -18,6 +21,14 @@ spring:
       hibernate:
         jdbc.time_zone: UTC
         default_batch_fetch_size: 25
+        jdbc.batch_size: 25
+        order_inserts: true
+        order_updates: true
+        # Safe for versioned entities (@Version in BaseEntity); allows JDBC batch for updates.
+        jdbc.batch_versioned_data: true
+        # Reuses query plans for IN (...) with variable parameter counts.
+        query.in_clause_parameter_padding: true
+        query.fail_on_pagination_over_collection_fetch: true
 
   flyway:
     enabled: true
@@ -34,8 +45,19 @@ spring:
     virtual:
       enabled: true
 
+  docker:
+    compose:
+      enabled: false
+
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
+
   modulith:
     events:
+      # Event publication schema is owned by Flyway (V3__event_publication.sql); JPA starter does not
+      # auto-create it. Keep a single source of truth (Flyway) and do not enable JDBC schema init.
       # Re-publish events left in the outbox when the process crashed mid-publication.
       republish-outstanding-events-on-restart: true
 
@@ -50,26 +72,39 @@ spring:
         type: SYNC
         annotation-scanner:
           enabled: true
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
+      include-binding-errors: never
 
 server:
   port: ${PORT:8080}
   shutdown: graceful
-  error:
-    include-message: never
-    include-stacktrace: never
-    include-binding-errors: never
-
+  compression:
+    enabled: true
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        # 'modulith' exposes module graph (requires auth; only /actuator/health is public).
+        include: health,info,metrics,modulith
   endpoint:
     health:
       probes:
         enabled: true
       show-details: never
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:1.0}
+    export:
+      enabled: ${TRACING_EXPORT_ENABLED:false}
 
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
 springdoc:
   api-docs:
     path: /v3/api-docs
@@ -95,11 +130,16 @@ app:
     email-enabled: ${EMAIL_ENABLED:true}
     from: ${MAIL_FROM:no-reply@shopstack.dev}
   seed-demo-data: ${SEED_DEMO_DATA:false}
+  bootstrap-admin:
+    enabled: ${BOOTSTRAP_ADMIN_ENABLED:false}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+    display-name: ${BOOTSTRAP_ADMIN_DISPLAY_NAME:Administrator}
   rate-limit:
     requests-per-minute: ${RATE_LIMIT_PER_MINUTE:60}
 
 logging:
   pattern:
-    level: "%5p [%X{correlationId:-no-correlation-id}]"
+    level: "%5p [corr=%X{correlationId:-no-correlation-id} trace=%X{traceId:-} span=%X{spanId:-}]"
   level:
     com.shopstack: INFO

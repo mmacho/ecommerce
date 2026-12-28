@@ -26,3 +26,5 @@ cd apps/backend
 ./mvnw -B -ntp -Plocal-sbom verify
 ./mvnw -B -ntp -Plocal-owasp dependency-check:check
 ```
+
+`local-owasp` uses `apps/backend/owasp-suppressions.xml` only for narrow, justified suppressions (confirmed false positives or no upstream fix yet). Each suppression must include rationale and be reviewed/removed on dependency upgrades.

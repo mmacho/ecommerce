@@ -11,7 +11,7 @@ desincronizan en la primera semana y los errores aparecen en runtime.
 
 ## Decisión
 
-1. El backend exporta el contrato vivo desde un test (`OpenApiSnapshotTests` →
+1. El backend exporta el contrato vivo desde un test (`OpenApiSnapshotIT`, ejecutado por Failsafe en `verify` →
    `target/openapi.json`).
 2. El contrato se versiona en `apps/backend/openapi.json`.
 3. `openapi-typescript` genera `apps/frontend/src/app/core/api/schema.d.ts`.

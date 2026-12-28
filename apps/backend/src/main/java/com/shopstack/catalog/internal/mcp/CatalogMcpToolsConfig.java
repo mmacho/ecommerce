@@ -1,6 +1,7 @@
 package com.shopstack.catalog.internal.mcp;
 
-import com.shopstack.catalog.internal.service.CatalogService;
+import com.shopstack.catalog.internal.application.find.FindProductQueryHandler;
+import com.shopstack.catalog.internal.application.search.SearchProductsQueryHandler;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -13,13 +14,13 @@ import org.springframework.context.annotation.Configuration;
  * <p>
  * Disabled by default to keep the MCP surface fail-closed.
  */
-@Configuration
+@Configuration(proxyBeanMethods = false)
 @ConditionalOnProperty(name = "shopstack.mcp.enabled", havingValue = "true")
 public class CatalogMcpToolsConfig {
 
 	@Bean
-	CatalogMcpTools catalogMcpTools(CatalogService catalogService) {
-		return new CatalogMcpTools(catalogService);
+	CatalogMcpTools catalogMcpTools(SearchProductsQueryHandler searchProducts, FindProductQueryHandler findProduct) {
+		return new CatalogMcpTools(searchProducts, findProduct);
 	}
 
 	@Bean

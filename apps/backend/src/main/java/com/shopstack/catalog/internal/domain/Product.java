@@ -7,36 +7,57 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import com.shopstack.shared.domain.BaseEntity;
+import com.shopstack.shared.util.Uuids;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "products")
-public class Product {
+public class Product extends BaseEntity {
 
 	@Id
+	@NotNull
 	private UUID id;
 
+	@NotBlank
+	@Size(max = 160)
 	@Column(nullable = false, length = 160)
 	private String name;
 
+	@NotBlank
+	@Size(max = 180)
 	@Column(nullable = false, unique = true, length = 180)
 	private String slug;
 
+	@NotBlank
+	@Size(max = 2000)
 	@Column(nullable = false, length = 2000)
 	private String description;
 
+	@NotNull
+	@DecimalMin(value = "0.01")
+	@Digits(integer = 10, fraction = 2)
 	@Column(nullable = false, precision = 12, scale = 2)
 	private BigDecimal price;
 
+	@Min(0)
 	@Column(nullable = false)
 	private int stock;
 
+	@NotNull
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "category_id", nullable = false)
 	private Category category;
@@ -49,21 +70,8 @@ public class Product {
 	 * both commit: the loser gets an {@code OptimisticLockingFailureException} and the
 	 * whole order rolls back.
 	 */
-	@Version
-	private long version;
-
-	@Column(name = "created_at", nullable = false, updatable = false)
-	private Instant createdAt;
-
-	@Column(name = "updated_at", nullable = false)
-	private Instant updatedAt;
-
-	protected Product() {
-		// JPA
-	}
-
 	public Product(String name, String slug, String description, BigDecimal price, int stock, Category category) {
-		this.id = UUID.randomUUID();
+		this.id = Uuids.v7();
 		this.name = name;
 		this.slug = slug;
 		this.description = description;
@@ -73,16 +81,9 @@ public class Product {
 		this.active = true;
 	}
 
-	@PrePersist
-	void onCreate() {
-		Instant now = Instant.now();
-		this.createdAt = now;
-		this.updatedAt = now;
-	}
-
-	@PreUpdate
-	void onUpdate() {
-		this.updatedAt = Instant.now();
+	public static Product create(String name, String slug, String description, BigDecimal price, int stock,
+			Category category) {
+		return new Product(name, slug, description, price, stock, category);
 	}
 
 	/**
@@ -121,46 +122,6 @@ public class Product {
 
 	public void deactivate() {
 		this.active = false;
-	}
-
-	public UUID getId() {
-		return id;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public String getSlug() {
-		return slug;
-	}
-
-	public String getDescription() {
-		return description;
-	}
-
-	public BigDecimal getPrice() {
-		return price;
-	}
-
-	public int getStock() {
-		return stock;
-	}
-
-	public Category getCategory() {
-		return category;
-	}
-
-	public boolean isActive() {
-		return active;
-	}
-
-	public long getVersion() {
-		return version;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
 	}
 
 }

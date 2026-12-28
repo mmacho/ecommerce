@@ -1,0 +1,46 @@
+@startuml
+title <size:24>ShopStack</size>
+
+set separator none
+top to bottom direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Component>
+
+System_Boundary("ShopStack_boundary", "ShopStack", $tags="") {
+  Container_Boundary("ShopStack.ShopStack_boundary", "ShopStack", $tags="") {
+    Component(ShopStack.ShopStack.Shared, "Shared", $techn="Module", $descr="", $tags="", $link="")
+    Component(ShopStack.ShopStack.Catalog, "Catalog", $techn="Module", $descr="", $tags="", $link="")
+    Component(ShopStack.ShopStack.Identity, "Identity", $techn="Module", $descr="", $tags="", $link="")
+    Component(ShopStack.ShopStack.Payments, "Payments", $techn="Module", $descr="", $tags="", $link="")
+    Component(ShopStack.ShopStack.Cart, "Cart", $techn="Module", $descr="", $tags="", $link="")
+    Component(ShopStack.ShopStack.Orders, "Orders", $techn="Module", $descr="", $tags="", $link="")
+    Component(ShopStack.ShopStack.Notifications, "Notifications", $techn="Module", $descr="", $tags="", $link="")
+  }
+
+}
+
+Rel(ShopStack.ShopStack.Catalog, ShopStack.ShopStack.Shared, "depends on", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Identity, ShopStack.ShopStack.Shared, "depends on", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Payments, ShopStack.ShopStack.Shared, "depends on", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Cart, ShopStack.ShopStack.Shared, "depends on", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Cart, ShopStack.ShopStack.Catalog, "uses", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Orders, ShopStack.ShopStack.Payments, "listens to", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Orders, ShopStack.ShopStack.Shared, "depends on", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Orders, ShopStack.ShopStack.Catalog, "uses", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Orders, ShopStack.ShopStack.Payments, "uses", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Notifications, ShopStack.ShopStack.Orders, "listens to", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Notifications, ShopStack.ShopStack.Payments, "listens to", $techn="", $tags="", $link="")
+Rel(ShopStack.ShopStack.Notifications, ShopStack.ShopStack.Shared, "depends on", $techn="", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

@@ -6,63 +6,47 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import jakarta.persistence.Version;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import com.shopstack.shared.domain.BaseEntity;
+import com.shopstack.shared.util.Uuids;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "carts")
-public class Cart {
+public class Cart extends BaseEntity {
 
 	@Id
+	@NotNull
 	private UUID id;
 
+	@NotNull
 	@Column(name = "user_id", nullable = false, unique = true)
 	private UUID userId;
 
+	@Getter(AccessLevel.NONE)
+	@Valid
 	@OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<CartItem> items = new ArrayList<>();
 
-	@Version
-	private long version;
-
-	@Column(name = "created_at", nullable = false, updatable = false)
-	private Instant createdAt;
-
-	@Column(name = "updated_at", nullable = false)
-	private Instant updatedAt;
-
-	protected Cart() {
-		// JPA
-	}
-
 	private Cart(UUID userId) {
-		this.id = UUID.randomUUID();
+		this.id = Uuids.v7();
 		this.userId = userId;
 	}
 
 	public static Cart forUser(UUID userId) {
 		return new Cart(userId);
-	}
-
-	@PrePersist
-	void onCreate() {
-		Instant now = Instant.now();
-		this.createdAt = now;
-		this.updatedAt = now;
-	}
-
-	@PreUpdate
-	void onUpdate() {
-		this.updatedAt = Instant.now();
 	}
 
 	public void addItem(UUID productId, String productName, BigDecimal unitPrice, int quantity) {
@@ -107,14 +91,6 @@ public class Cart {
 			.filter(item -> item.getProductId().equals(productId))
 			.findFirst()
 			.orElseThrow(() -> new ApiException.NotFound("Product %s is not in the cart".formatted(productId)));
-	}
-
-	public UUID getId() {
-		return id;
-	}
-
-	public UUID getUserId() {
-		return userId;
 	}
 
 	public List<CartItem> getItems() {

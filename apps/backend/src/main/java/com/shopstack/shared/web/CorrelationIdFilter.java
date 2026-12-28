@@ -5,13 +5,13 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.UUID;
 import java.util.regex.Pattern;
 import org.slf4j.MDC;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import com.shopstack.shared.util.Uuids;
 
 /**
  * Adds a correlation id to every request, the MDC and the response.
@@ -35,8 +35,8 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 		String incoming = request.getHeader(HEADER);
-		String correlationId = incoming != null && SAFE_ID.matcher(incoming).matches() ? incoming
-				: UUID.randomUUID().toString();
+		String correlationId = (incoming != null && SAFE_ID.matcher(incoming).matches())
+				? incoming.replaceAll("[^A-Za-z0-9-]", "") : Uuids.v7().toString();
 
 		MDC.put(MDC_KEY, correlationId);
 		response.setHeader(HEADER, correlationId);

@@ -26,8 +26,13 @@
     </module>
     <module name="FallThrough"/>
     <module name="FinalClass"/>
+    <!-- JPA entities must not be final (Hibernate proxies). -->
+    <module name="SuppressionXpathSingleFilter">
+      <property name="checks" value="FinalClass"/>
+      <property name="query" value="//CLASS_DEF[.//ANNOTATION/IDENT[@text='Entity' or @text='MappedSuperclass' or @text='Embeddable']]"/>
+    </module>
     <module name="HideUtilityClassConstructor">
-      <property name="ignoreAnnotatedBy" value="SpringBootApplication"/>
+      <property name="ignoreAnnotatedBy" value="SpringBootApplication, UtilityClass"/>
     </module>
     <module name="ArrayTypeStyle"/>
   </module>

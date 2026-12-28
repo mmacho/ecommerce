@@ -1,14 +1,18 @@
 package com.shopstack.identity.internal.config;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import com.shopstack.identity.internal.domain.UserRole;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.List;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -27,9 +31,15 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-@Configuration
+@Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
+@EnableConfigurationProperties({ AdminBootstrapProperties.class, SecurityProperties.class, CorsProperties.class })
 public class SecurityConfig {
+
+	@Bean
+	static RoleHierarchy roleHierarchy() {
+		return RoleHierarchyImpl.fromHierarchy(UserRole.roleHierarchy());
+	}
 
 	@Bean
 	PasswordEncoder passwordEncoder() {
@@ -37,7 +47,11 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	SecretKey jwtSecretKey(@Value("${app.security.jwt-secret}") String secret) {
+	SecretKey jwtSecretKey(SecurityProperties securityProperties) {
+		String secret = securityProperties.jwtSecret();
+		if (secret == null || secret.isBlank()) {
+			throw new IllegalStateException("app.security.jwt-secret must be configured.");
+		}
 		byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
 		if (bytes.length < 32) {
 			throw new IllegalStateException("app.security.jwt-secret must be at least 32 bytes (256 bits) for HS256.");
@@ -82,8 +96,7 @@ public class SecurityConfig {
 				.requestMatchers(HttpMethod.POST, "/api/payments/webhook")
 				.permitAll()
 				// MCP server (optional, disabled by default). When enabled, it must never
-				// be
-				// public.
+				// be public.
 				.requestMatchers("/mcp", "/mcp/**")
 				.authenticated()
 				.anyRequest()
@@ -94,9 +107,8 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	CorsConfigurationSource corsConfigurationSource(
-			@Value("${app.cors.allowed-origins:http://localhost:4200}") String allowedOrigins) {
-		List<String> origins = java.util.Arrays.stream(allowedOrigins.split(","))
+	CorsConfigurationSource corsConfigurationSource(CorsProperties corsProperties) {
+		List<String> origins = Arrays.stream(corsProperties.allowedOrigins().split(","))
 			.map(String::trim)
 			.filter(origin -> !origin.isEmpty())
 			.toList();
@@ -107,9 +119,9 @@ public class SecurityConfig {
 		CorsConfiguration configuration = new CorsConfiguration();
 		configuration.setAllowedOrigins(origins);
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-		configuration.setAllowedHeaders(
-				List.of("Authorization", "Content-Type", "Idempotency-Key", "X-Correlation-Id", "X-Webhook-Secret"));
-		configuration.setExposedHeaders(List.of("X-Correlation-Id"));
+		configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key", "If-Match",
+				"X-Correlation-Id", "X-Webhook-Secret"));
+		configuration.setExposedHeaders(List.of("ETag", "Location", "X-Correlation-Id"));
 		configuration.setAllowCredentials(true);
 		configuration.setMaxAge(3600L);
 

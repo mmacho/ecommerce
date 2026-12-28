@@ -10,7 +10,8 @@ import org.springframework.http.HttpStatus;
  * carries a stable machine-readable {@code code} that clients may branch on.
  */
 public abstract sealed class ApiException extends RuntimeException permits ApiException.NotFound, ApiException.Conflict,
-		ApiException.BadRequest, ApiException.Forbidden, ApiException.TooManyRequests {
+		ApiException.BadRequest, ApiException.Forbidden, ApiException.Unauthorized, ApiException.TooManyRequests,
+		ApiException.PreconditionRequired, ApiException.PreconditionFailed {
 
 	private final HttpStatus status;
 
@@ -69,10 +70,34 @@ public abstract sealed class ApiException extends RuntimeException permits ApiEx
 
 	}
 
+	public static final class Unauthorized extends ApiException {
+
+		public Unauthorized(String detail) {
+			super(HttpStatus.UNAUTHORIZED, "unauthorized", "Unauthorized", detail);
+		}
+
+	}
+
 	public static final class TooManyRequests extends ApiException {
 
 		public TooManyRequests(String detail) {
 			super(HttpStatus.TOO_MANY_REQUESTS, "rate-limited", "Too many requests", detail);
+		}
+
+	}
+
+	public static final class PreconditionRequired extends ApiException {
+
+		public PreconditionRequired(String detail) {
+			super(HttpStatus.PRECONDITION_REQUIRED, "precondition-required", "Precondition required", detail);
+		}
+
+	}
+
+	public static final class PreconditionFailed extends ApiException {
+
+		public PreconditionFailed(String detail) {
+			super(HttpStatus.PRECONDITION_FAILED, "precondition-failed", "Precondition failed", detail);
 		}
 
 	}

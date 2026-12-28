@@ -1,0 +1,36 @@
+﻿# Skills Index (ShopStack)
+
+Source of truth for rules: `../../AGENTS.md`. Skills are reusable workflows (progressive disclosure).
+
+## Workflow / process
+- `workflow-openspec-sdd` — Spec-first OpenSpec flow (proposal/spec/design/tasks/verify/archive).
+
+## Frontend
+- `frontend-angular-feature` — Angular 22 feature work (standalone, signals, httpResource, Signal Forms, OpenAPI types).
+- `frontend-unit-testing` — Vitest unit/component tests for Angular/frontend.
+
+## QA
+- `backend-testing` — Backend test strategy + implementation (JUnit/Mockito/AssertJ/Spring Test/Testcontainers, slice selection).
+- `qa-e2e` — Playwright E2E for critical UI flows.
+- `qa-load-gatling` — Optional Gatling load/performance smoke (not a CI/verify gate).
+
+## Backend
+- `backend-spring-boot` — Spring Boot 4.2/Java 25 conventions (controllers/services/DTOs/errors/config).
+- `backend-modular-architecture` — Modular boundaries, events, verification (Spring Modulith + ArchUnit).
+- `backend-spring-security` — Security/authN/authZ (Spring Security, stateless JWT).
+- `backend-persistence` — JPA/Hibernate entities, repositories, Specifications, locking.
+- `backend-db-migrations` — Flyway SQL migrations and schema evolution.
+- `backend-maven-quality-gate` — Maven verify gate (Spotless/Checkstyle/JaCoCo/SpotBugs/PMD/Surefire/Failsafe).
+
+## Infra / delivery
+- `infra-database` — PostgreSQL DBA/ops (schema/index/EXPLAIN/roles/extensions).
+- `infra-docker-compose` — Local Docker Compose (Postgres/Mailpit), env/volumes/debug.
+- `infra-github-actions-ci` — GitHub Actions workflows/gates/caches/artifacts/security.
+- `infra-neon-setup` — Neon CLI/MCP setup.
+- `infra-vercel-setup` — Vercel CLI/plugin setup.
+
+## Conventions
+- Folder name = `name` in frontmatter.
+- Description states what + **when to use** (trigger keywords).
+- Keep skills short; link to AGENTS/docs, do not duplicate policy.
+- Add a skill only for repeated patterns with real repo examples.

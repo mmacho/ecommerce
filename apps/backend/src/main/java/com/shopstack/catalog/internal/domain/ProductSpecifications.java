@@ -1,5 +1,6 @@
 package com.shopstack.catalog.internal.domain;
 
+import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
 import java.math.BigDecimal;
@@ -25,8 +26,8 @@ public final class ProductSpecifications {
 	public static Specification<Product> search(String term) {
 		return (root, query, cb) -> {
 			String pattern = "%" + term.toLowerCase(Locale.ROOT) + "%";
-			jakarta.persistence.criteria.Expression<String> name = cb.lower(root.get(Product_.name));
-			jakarta.persistence.criteria.Expression<String> description = cb.lower(root.get(Product_.description));
+			Expression<String> name = cb.lower(root.get(Product_.name));
+			Expression<String> description = cb.lower(root.get(Product_.description));
 			return cb.or(cb.like(name, pattern), cb.like(description, pattern));
 		};
 	}

@@ -11,9 +11,1185 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get"];
-        put: operations["update"];
+        /**
+         * Get product
+         * @description Returns a product by id. Supports dynamic field projection via 'fields'.
+         */
+        get: operations["getProduct"];
+        /**
+         * Update product
+         * @description Updates an existing product. Requires If-Match ETag.
+         */
+        put: operations["updateProduct"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/vulnerabilities/triage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["triage"];
+        delete: operations["clearTriage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/vulnerabilities/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/transactions/recording": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["recording"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/transactions/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clear"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/observations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["observe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/observations/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancelObservation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["download"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["captures"];
+        put?: never;
+        post: operations["capture"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["export"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clearCaptures"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/sql-trace/recording": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["recording_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/sql-trace/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clear_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/spring/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/security/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights/resource-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["resourceProfile"];
+        put?: never;
+        post: operations["startResourceProfile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights/resource-profile/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["stopResourceProfile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights/resource-profile/baseline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["pinResourceProfileBaseline"];
+        delete: operations["clearResourceProfileBaseline"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-client-trace/recording": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["recording_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-client-trace/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clear_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-api/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/postgresql/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/targets/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["stopTargets"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/targets/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startTargets"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/targets/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clearTargets"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/retest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["retest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/probe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["probe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/bola": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["bolaReport"];
+        put?: never;
+        post: operations["runBola"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/abort": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["abort"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/otlp/v1/traces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["receiveTraces"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/oracle/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["read_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/mysql/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["read_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/memory/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/mcp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getStream"];
+        put?: never;
+        post: operations["rpc"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/mcp-server/toggle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["toggle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/loggers/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["setLevel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/live-memory/offload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["offload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/live-memory/footprint": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["footprint"];
+        put?: never;
+        post: operations["setFootprint"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/java-agent/sensors/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["switchSensor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/http-sessions/{sessionKey}/invalidate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["invalidate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/http-sessions/{sessionKey}/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clear_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/http-probe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["probe_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/hibernate/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/hibernate-statistics/enable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["enable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/heap-dump/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/heap-dump/capture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["capture_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/heap-dump/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["analyze"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_7"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/scan/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scanCancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["install"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/install/all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installAll"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/dockerfile/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installDockerfile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/flyway/migrate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["migrate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/flyway/clean": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clean"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/exceptions/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["updateStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/dismissed-rules/{ruleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["dismiss"];
+        delete: operations["restore"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/dismissed-findings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post: operations["dismiss_1"];
+        delete: operations["restore_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/devtools/restart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restart"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/dev-services/{id}/restart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restart_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/database-advisor/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_8"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/crac/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_9"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/crac/install/all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installAll_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/crac/entrypoint/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installEntrypoint"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/crac/dockerfile/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installDockerfile_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/config/overrides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["put"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths/probes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["probes"];
+        put?: never;
+        post: operations["startProbe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths/probes/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["stopProbe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths/baseline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["pinBaseline"];
+        delete: operations["clearBaseline"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/cli/tools/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["invoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/cache/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clear_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/architecture/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["scan_10"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/use-existing-datasource": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["useExistingDatasource"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/journal/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["clearJournal"];
         delete?: never;
         options?: never;
         head?: never;
@@ -27,9 +1203,17 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list"];
+        /**
+         * Search products
+         * @description Searches active products. Supports dynamic field projection via 'fields'.
+         */
+        get: operations["searchProducts"];
         put?: never;
-        post: operations["create"];
+        /**
+         * Create product
+         * @description Creates a new catalog product.
+         */
+        post: operations["createProduct"];
         delete?: never;
         options?: never;
         head?: never;
@@ -45,7 +1229,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["simulate"];
+        /**
+         * Simulate payment
+         * @description Simulates payment processing. Requires If-Match ETag.
+         */
+        post: operations["simulatePayment"];
         delete?: never;
         options?: never;
         head?: never;
@@ -61,7 +1249,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["webhook"];
+        /**
+         * Handle payment webhook
+         * @description Handles payment provider webhook callback.
+         */
+        post: operations["handlePaymentWebhook"];
         delete?: never;
         options?: never;
         head?: never;
@@ -75,9 +1267,17 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_1"];
+        /**
+         * List orders
+         * @description Lists orders for the authenticated user.
+         */
+        get: operations["listOrders"];
         put?: never;
-        post: operations["place"];
+        /**
+         * Place order
+         * @description Places a new order.
+         */
+        post: operations["placeOrder"];
         delete?: never;
         options?: never;
         head?: never;
@@ -93,7 +1293,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["cancel"];
+        /**
+         * Cancel order
+         * @description Cancels an order. Requires If-Match ETag.
+         */
+        post: operations["cancelOrder"];
         delete?: never;
         options?: never;
         head?: never;
@@ -109,7 +1313,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["add"];
+        /**
+         * Add cart item
+         * @description Adds an item to the cart.
+         */
+        post: operations["addCartItem"];
         delete?: never;
         options?: never;
         head?: never;
@@ -125,7 +1333,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["register"];
+        /**
+         * Register user
+         * @description Registers a new user account.
+         */
+        post: operations["registerUser"];
         delete?: never;
         options?: never;
         head?: never;
@@ -141,7 +1353,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["login"];
+        /**
+         * Login user
+         * @description Authenticates a user and returns a JWT.
+         */
+        post: operations["loginUser"];
         delete?: never;
         options?: never;
         head?: never;
@@ -161,7 +1377,11 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch: operations["markRead"];
+        /**
+         * Mark notification as read
+         * @description Marks a notification as read. Requires If-Match ETag.
+         */
+        patch: operations["markNotificationRead"];
         trace?: never;
     };
     "/api/cart/items/{productId}": {
@@ -174,10 +1394,2066 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["remove"];
+        /**
+         * Remove cart item
+         * @description Removes an item from the cart. Requires If-Match ETag.
+         */
+        delete: operations["removeCartItem"];
         options?: never;
         head?: never;
-        patch: operations["changeQuantity"];
+        /**
+         * Change cart item quantity
+         * @description Changes quantity for a cart item. Requires If-Match ETag.
+         */
+        patch: operations["changeCartItemQuantity"];
+        trace?: never;
+    };
+    "/bootui/api/vulnerabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["dependencies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["trace"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/transactions/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stream"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/traces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post?: never;
+        delete: operations["clear_5"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/traces/{traceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["threads"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/observations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["observation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures/{id}/threads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["capturedThreads"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures/{id}/threads/{observationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["thread"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures/{id}/locks/{lockId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["lock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["analysis"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/threads/captures/{id}/contention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["analysis_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/startup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["startup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/sql-trace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["trace_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/sql-trace/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stream_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/sql-trace/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["insights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/spring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["spring"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/spring/rules/{ruleId}/violations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["violations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/spring-security": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["security"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/spring-security/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["explain"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/spring-security/endpoints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["endpoints"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/side-effects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/side-effects/sensor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["sensor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/security": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["security_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/security/rules/{ruleId}/violations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["violations_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/security-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["logs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/security-logs/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stream_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/scheduled": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["scheduled"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights/insights/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["insight"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["impact"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights/impact/symbols": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["impactSymbols"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/runtime-insights/comparison": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["comparison"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-client-trace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["trace_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-client-trace/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stream_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-api": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["restApi"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-api/rules/{ruleId}/violations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["violations_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/rest-api/error-contract": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["errorContract"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/profile-diff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["profiles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/postgresql": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["postgresql"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["pentesting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["targets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/surface": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["surface"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/personas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["personas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/pentesting/findings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["findings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/panels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["panels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/oracle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/mysql": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["metrics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/metrics/detail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["metric"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/memory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["memory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/memory/rules/{ruleId}/violations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["violations_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/mcp-server": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["status_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/mappings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["mappings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/mappings/flat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["flatMappings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/loggers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["loggers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/log-tail/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stream_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/log-tail/recent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["recent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/live-memory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["memory_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/jvm-tuning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["jvmTuning"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/jvm-tuning/startup-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["startupCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/jvm-tuning/advisor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["advisor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/java-agent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/http-sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["sessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/http-exchanges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exchanges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/http-exchanges/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["routes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/hibernate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["hibernate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/hibernate/rules/{ruleId}/violations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["violations_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/hibernate-statistics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["statistics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/heap-dump": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/heap-dump/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["download_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["health"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["graalvm"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/scan/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["progress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["metadata"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/graalvm/dockerfile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["dockerfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/flyway/migrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["migrations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/fault-tolerance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["faultTolerance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/exceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_2"];
+        put?: never;
+        post?: never;
+        delete: operations["clear_6"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/exceptions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/exceptions/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stream_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/exceptions/caught": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["caught"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_3"];
+        put?: never;
+        post?: never;
+        delete: operations["clear_7"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/email/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["detail_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/email/{id}/eml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["download_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/dismissed-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/devtools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["status_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/dev-services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/dev-services/{id}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["logs_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/database-connection-pools/sizing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["sizing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/database-connection-pools/pools": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["pools"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/database-connection-pools/pools/{name}/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["snapshot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/database-advisor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["databaseAdvisor"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/database-advisor/rules/{ruleId}/violations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["violations_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/data/repositories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["repositories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/data/repositories/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["repository"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/crac": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["crac"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/crac/entrypoint": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["entrypoint"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/crac/dockerfile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["dockerfile_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/conditions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["conditions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths/route": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["route"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths/requests/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["request"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths/probes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["probe_2"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteProbe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-paths/beans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["beans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-inventory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["report_7"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-inventory/methods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["methods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-inventory/dependencies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["dependencies_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/code-inventory/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["changes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/cli": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["status_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/cache": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["springCache"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/beans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["beans_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/architecture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["architecture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/architecture/rules/{ruleId}/violations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["violations_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/ai/tokens": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["tokens"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/ai/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["overview_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/ai/chats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["chats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/ai/chats/{spanId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["chatDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["activity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["stream_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/service-map": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["serviceMap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/resources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["resources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/request/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["request_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/request/{id}/journal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["requestJournal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/activity/journal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["journal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/payments/{paymentIntentId}": {
@@ -187,7 +3463,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_1"];
+        /**
+         * Get payment intent
+         * @description Returns a payment intent.
+         */
+        get: operations["getPaymentIntent"];
         put?: never;
         post?: never;
         delete?: never;
@@ -203,7 +3483,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_2"];
+        /**
+         * Get order
+         * @description Returns an order by id.
+         */
+        get: operations["getOrder"];
         put?: never;
         post?: never;
         delete?: never;
@@ -219,7 +3503,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        /**
+         * List notifications
+         * @description Lists notifications for the authenticated user.
+         */
+        get: operations["listNotifications"];
         put?: never;
         post?: never;
         delete?: never;
@@ -235,7 +3523,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["unreadCount"];
+        /**
+         * Get unread notifications count
+         * @description Returns unread notification count.
+         */
+        get: operations["getUnreadNotificationsCount"];
         put?: never;
         post?: never;
         delete?: never;
@@ -251,7 +3543,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        /**
+         * List categories
+         * @description Returns all categories.
+         */
+        get: operations["listCategories"];
         put?: never;
         post?: never;
         delete?: never;
@@ -267,10 +3563,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_3"];
+        /**
+         * Get cart
+         * @description Returns the authenticated user's cart.
+         */
+        get: operations["getCart"];
         put?: never;
         post?: never;
-        delete: operations["clear"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -283,10 +3583,30 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["me"];
+        /**
+         * Get current user
+         * @description Returns the authenticated user profile.
+         */
+        get: operations["getCurrentUser"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/bootui/api/config/overrides/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["delete_1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -298,7 +3618,7 @@ export interface components {
     schemas: {
         UpdateProductRequest: {
             name: string;
-            description: string;
+            description?: string;
             price: number;
             /** Format: int32 */
             stock?: number;
@@ -316,11 +3636,2966 @@ export interface components {
             categorySlug?: string;
             categoryName?: string;
             active?: boolean;
+            /** Format: int64 */
+            version?: number;
+        };
+        AdvisorEvidenceDto: {
+            usable?: boolean;
+            coverageComplete?: boolean;
+            limitations?: string[];
+        };
+        DependenciesReport: {
+            scanningEnabled?: boolean;
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            vulnerable?: number;
+            severityCounts?: components["schemas"]["DependencySeverityCountDto"][];
+            scan?: components["schemas"]["DependencyScanStatusDto"];
+            coverage?: components["schemas"]["DependencyCoverageDto"];
+            dependencies?: components["schemas"]["DependencyDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            runtimeReach?: components["schemas"]["RuntimeReachSummaryDto"];
+        };
+        DependencyAssessmentDto: {
+            queryComplete?: boolean;
+            detailAssessmentComplete?: boolean;
+            unassessedAdvisoryIds?: string[];
+            /** Format: int32 */
+            unassessedAdvisoryCount?: number;
+        };
+        DependencyCoverageDto: {
+            status?: string;
+            /** Format: int32 */
+            archivesFound?: number;
+            /** Format: int32 */
+            archivesIdentified?: number;
+            /** Format: int32 */
+            archivesUnidentified?: number;
+            unidentifiedArchives?: string[];
+            unidentifiedArchivesTruncated?: boolean;
+            /** Format: int32 */
+            archivesFirstParty?: number;
+            firstPartyArchives?: string[];
+            firstPartyArchivesTruncated?: boolean;
+        };
+        DependencyDto: {
+            groupId?: string;
+            artifactId?: string;
+            version?: string;
+            packageName?: string;
+            source?: string;
+            /** Format: int32 */
+            vulnerabilityCount?: number;
+            highestSeverity?: string;
+            vulnerabilities?: components["schemas"]["DependencyVulnerabilityDto"][];
+            assessment?: components["schemas"]["DependencyAssessmentDto"];
+            runtimeReach?: components["schemas"]["RuntimeReachDto"];
+            license?: components["schemas"]["DependencyLicensesDto"];
+        };
+        DependencyLicenseDto: {
+            value?: string;
+            spdxId?: string;
+            category?: string;
+            source?: string;
+        };
+        DependencyLicensesDto: {
+            entries?: components["schemas"]["DependencyLicenseDto"][];
+            incomplete?: boolean;
+        };
+        DependencyScanStatusDto: {
+            scanner?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            packagesScanned?: number;
+            /** Format: int32 */
+            packagesSkipped?: number;
+            /** Format: int32 */
+            vulnerabilitiesFound?: number;
+        };
+        DependencySeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        DependencyVulnerabilityDto: {
+            id?: string;
+            summary?: string;
+            details?: string;
+            severity?: string;
+            /** Format: double */
+            score?: number;
+            aliases?: string[];
+            references?: string[];
+            fixedVersions?: string[];
+            fixAvailable?: boolean;
+            /** Format: double */
+            epssScore?: number;
+            /** Format: double */
+            epssPercentile?: number;
+            dismissed?: boolean;
+            advisorySymbols?: string[];
+            advisorySymbolSource?: string;
+            runtimeReach?: components["schemas"]["RuntimeReachDto"];
+            cvssVersion?: string;
+            triage?: components["schemas"]["VulnerabilityTriageDto"];
+        };
+        RuntimeReachDto: {
+            status?: string;
+            reason?: string;
+            /** Format: int64 */
+            classesLoaded?: number;
+            /** Format: int64 */
+            classesLoadedTotal?: number;
+            loadedThisRun?: boolean;
+            firstRoute?: string;
+            loadedClasses?: string[];
+        };
+        RuntimeReachSummaryDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int64 */
+            generation?: number;
+            note?: string;
+            incompleteReason?: string;
+        };
+        VulnerabilityTriageDto: {
+            state?: string;
+            vexState?: string;
+            justification?: string;
+        };
+        TransactionRecordingRequest: {
+            enabled?: boolean;
+        };
+        TransactionEntryDto: {
+            /** Format: int64 */
+            id?: number;
+            methodName?: string;
+            propagation?: string;
+            isolation?: string;
+            status?: string;
+            /** Format: int64 */
+            startTimestamp?: number;
+            /** Format: int64 */
+            endTimestamp?: number;
+            /** Format: int64 */
+            durationMillis?: number;
+            /** Format: int64 */
+            parentId?: number;
+            thread?: string;
+            traceId?: string;
+            /** Format: int32 */
+            sqlStatementCount?: number;
+            /** Format: int32 */
+            connectionCount?: number;
+            readOnly?: boolean;
+            slow?: boolean;
+            connectionHeld?: boolean;
+            errorMessage?: string;
+        };
+        TransactionReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            capturing?: boolean;
+            /** Format: int32 */
+            bufferSize?: number;
+            /** Format: int64 */
+            totalCaptured?: number;
+            /** Format: int64 */
+            slowTransactionThresholdMillis?: number;
+            /** Format: int64 */
+            connectionHoldThresholdMillis?: number;
+            stats?: components["schemas"]["TransactionStatsDto"];
+            entries?: components["schemas"]["TransactionEntryDto"][];
+            warnings?: string[];
+        };
+        TransactionStatsDto: {
+            /** Format: int64 */
+            totalTransactions?: number;
+            /** Format: int64 */
+            totalDurationMillis?: number;
+            /** Format: int64 */
+            maxDurationMillis?: number;
+            /** Format: double */
+            avgDurationMillis?: number;
+            /** Format: int64 */
+            slowTransactions?: number;
+            /** Format: int64 */
+            connectionHeldTransactions?: number;
+            /** Format: int64 */
+            committedCount?: number;
+            /** Format: int64 */
+            rolledBackCount?: number;
+            /** Format: int64 */
+            unknownCount?: number;
+            /** Format: int64 */
+            nestedCount?: number;
+            /** Format: int64 */
+            evicted?: number;
+        };
+        ThreadObservationRequest: {
+            /** Format: int32 */
+            samples?: number;
+            /** Format: int64 */
+            intervalMillis?: number;
+        };
+        PageMetadata: {
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            matched?: number;
+            /** Format: int32 */
+            offset?: number;
+            /** Format: int32 */
+            limit?: number;
+            /** Format: int32 */
+            returned?: number;
+            hasMore?: boolean;
+        };
+        ThreadComparisonDto: {
+            observationId?: string;
+            /** Format: int64 */
+            threadId?: number;
+            name?: string;
+            /** Format: int32 */
+            observedSamples?: number;
+            /** Format: int32 */
+            matchingStackOccurrences?: number;
+            /** Format: int32 */
+            consecutiveStackStreak?: number;
+            /** Format: int32 */
+            stateChanges?: number;
+            /** Format: int64 */
+            firstObservedAt?: number;
+            /** Format: int64 */
+            lastObservedAt?: number;
+            /** Format: int64 */
+            cpuDeltaNanos?: number;
+            /** Format: int64 */
+            elapsedNanos?: number;
+            /** Format: double */
+            singleCoreCpuPercent?: number;
+            cpuUnavailableReason?: string;
+            interpretation?: string;
+        };
+        ThreadObservationReport: {
+            id?: string;
+            status?: string;
+            /** Format: int64 */
+            startedAt?: number;
+            /** Format: int64 */
+            completedAt?: number;
+            /** Format: int32 */
+            requestedSamples?: number;
+            /** Format: int32 */
+            completedSamples?: number;
+            /** Format: int32 */
+            clearedSamples?: number;
+            captureIds?: string[];
+            message?: string;
+            threads?: components["schemas"]["ThreadComparisonDto"][];
+            page?: components["schemas"]["PageMetadata"];
+            /** Format: int32 */
+            hiddenBootUiThreads?: number;
+        };
+        ApplicationRunDto: {
+            instanceId?: string;
+            runId?: string;
+            /** Format: int32 */
+            ordinal?: number;
+            /** Format: int64 */
+            startedAt?: number;
+        };
+        ThreadCaptureQuality: {
+            provider?: string;
+            threadKinds?: string[];
+            /** Format: int32 */
+            enumeratedThreads?: number;
+            /** Format: int32 */
+            capturedThreads?: number;
+            /** Format: int32 */
+            vanishedThreads?: number;
+            /** Format: int32 */
+            omittedThreads?: number;
+            /** Format: int32 */
+            maxStackDepth?: number;
+            populationComplete?: boolean;
+            stacksComplete?: boolean;
+            monitorsRead?: boolean;
+            synchronizersRead?: boolean;
+            limitations?: string[];
+        };
+        ThreadCaptureSummary: {
+            id?: string;
+            run?: components["schemas"]["ApplicationRunDto"];
+            /** Format: int64 */
+            capturedAt?: number;
+            /** Format: int64 */
+            completedAt?: number;
+            /** Format: int64 */
+            expiresAt?: number;
+            /** Format: int64 */
+            durationMillis?: number;
+            /** Format: int64 */
+            retainedBytes?: number;
+            quality?: components["schemas"]["ThreadCaptureQuality"];
+            stateCounts?: components["schemas"]["ThreadStateCountDto"][];
+            deadlockDetected?: boolean;
+            deadlockedThreadIds?: number[];
+        };
+        ThreadStateCountDto: {
+            state?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        CapturedThreadDto: {
+            observationId?: string;
+            thread?: components["schemas"]["ThreadInfoDto"];
+            family?: string;
+            activity?: string;
+            stackTruncated?: boolean;
+            ownershipComplete?: boolean;
+            ownedLocks?: components["schemas"]["ThreadLockDto"][];
+        };
+        ThreadCaptureArtifact: {
+            format?: string;
+            /** Format: int32 */
+            schemaVersion?: number;
+            capture?: components["schemas"]["ThreadCaptureSummary"];
+            threads?: components["schemas"]["CapturedThreadDto"][];
+        };
+        ThreadInfoDto: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            state?: string;
+            /** Format: int32 */
+            priority?: number;
+            daemon?: boolean;
+            virtual?: boolean;
+            /** Format: int64 */
+            cpuTimeMillis?: number;
+            /** Format: int64 */
+            userTimeMillis?: number;
+            /** Format: int64 */
+            blockedCount?: number;
+            /** Format: int64 */
+            waitedCount?: number;
+            inNative?: boolean;
+            suspended?: boolean;
+            deadlocked?: boolean;
+            lockName?: string;
+            /** Format: int64 */
+            lockOwnerId?: number;
+            lockOwnerName?: string;
+            stackTrace?: string[];
+        };
+        ThreadLockDto: {
+            kind?: string;
+            identity?: string;
+            /** Format: int32 */
+            acquisitionDepth?: number;
+        };
+        SqlTraceRecordingRequest: {
+            enabled?: boolean;
+        };
+        CaptureRetentionDto: {
+            applicationManaged?: boolean;
+            /** Format: int32 */
+            capacity?: number;
+            /** Format: int32 */
+            reservedCapacity?: number;
+            /** Format: int32 */
+            retained?: number;
+            /** Format: int32 */
+            reserved?: number;
+            /** Format: int64 */
+            evicted?: number;
+            /** Format: int64 */
+            slowThresholdMillis?: number;
+        };
+        SqlTraceEntryDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            timestamp?: number;
+            sql?: string;
+            statementType?: string;
+            category?: string;
+            /** Format: int64 */
+            durationMicros?: number;
+            /** Format: int64 */
+            durationMillis?: number;
+            success?: boolean;
+            errorMessage?: string;
+            /** Format: int64 */
+            affectedRows?: number;
+            /** Format: int32 */
+            batchSize?: number;
+            connectionId?: string;
+            thread?: string;
+            slow?: boolean;
+            parameters?: string[];
+            traceId?: string;
+            callSite?: string;
+            requestId?: string;
+            executionId?: string;
+            threadKind?: string;
+            requestPhase?: string;
+        };
+        SqlTraceGroupDto: {
+            sql?: string;
+            category?: string;
+            /** Format: int64 */
+            executions?: number;
+            /** Format: double */
+            totalDurationMillis?: number;
+            /** Format: double */
+            maxDurationMillis?: number;
+            potentialNPlusOne?: boolean;
+            callSites?: string[];
+        };
+        SqlTraceReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            capturing?: boolean;
+            captureParameters?: boolean;
+            /** Format: int32 */
+            bufferSize?: number;
+            /** Format: int64 */
+            totalCaptured?: number;
+            /** Format: int64 */
+            slowQueryThresholdMillis?: number;
+            dataSources?: string[];
+            stats?: components["schemas"]["SqlTraceStatsDto"];
+            entries?: components["schemas"]["SqlTraceEntryDto"][];
+            topStatements?: components["schemas"]["SqlTraceGroupDto"][];
+            warnings?: string[];
+            retention?: components["schemas"]["CaptureRetentionDto"];
+        };
+        SqlTraceStatsDto: {
+            /** Format: int64 */
+            totalQueries?: number;
+            /** Format: double */
+            totalDurationMillis?: number;
+            /** Format: double */
+            maxDurationMillis?: number;
+            /** Format: double */
+            avgDurationMillis?: number;
+            /** Format: int64 */
+            slowQueries?: number;
+            /** Format: int64 */
+            failedQueries?: number;
+            /** Format: int64 */
+            batchExecutions?: number;
+            /** Format: int64 */
+            selectCount?: number;
+            /** Format: int64 */
+            insertCount?: number;
+            /** Format: int64 */
+            updateCount?: number;
+            /** Format: int64 */
+            deleteCount?: number;
+            /** Format: int64 */
+            otherCount?: number;
+            /** Format: int64 */
+            evicted?: number;
+        };
+        AdvisorChangesDto: {
+            previousScanId?: string;
+            complete?: boolean;
+            /** Format: int32 */
+            newCount?: number;
+            /** Format: int32 */
+            resolvedCount?: number;
+            /** Format: int32 */
+            unchangedCount?: number;
+            /** Format: int32 */
+            unkeyedCount?: number;
+            resolved?: components["schemas"]["AdvisorResolvedFindingDto"][];
+            notes?: string[];
+            /** Format: int32 */
+            unverifiedCount?: number;
+            rules?: components["schemas"]["AdvisorRuleChangeDto"][];
+        };
+        AdvisorResolvedFindingDto: {
+            ruleId?: string;
+            text?: string;
+        };
+        AdvisorRuleChangeDto: {
+            ruleId?: string;
+            /** Format: int32 */
+            newCount?: number;
+            /** Format: int32 */
+            resolvedCount?: number;
+            /** Format: int32 */
+            unverifiedCount?: number;
+        };
+        AdvisorViolationDetailsDto: {
+            scanId?: string;
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            retained?: number;
+            /** Format: int32 */
+            retentionLimit?: number;
+            truncated?: boolean;
+            locationNotes?: string[];
+            changes?: components["schemas"]["AdvisorChangesDto"];
+        };
+        SpringReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            inspected?: string[];
+            /** Format: int32 */
+            componentsAnalyzed?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            severityCounts?: components["schemas"]["SpringSeverityCountDto"][];
+            scan?: components["schemas"]["SpringScanStatusDto"];
+            results?: components["schemas"]["SpringRuleResultDto"][];
+            analysisErrors?: components["schemas"]["SpringRuleResultDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+        };
+        SpringRuleResultDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            sampleViolations?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+            dismissed?: boolean;
+        };
+        SpringScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            componentsAnalyzed?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+        };
+        SpringSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        SecurityReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            filterChains?: string[];
+            /** Format: int32 */
+            filterChainsAnalyzed?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            severityCounts?: components["schemas"]["SecuritySeverityCountDto"][];
+            scan?: components["schemas"]["SecurityScanStatusDto"];
+            results?: components["schemas"]["SecurityRuleResultDto"][];
+            analysisErrors?: components["schemas"]["SecurityRuleResultDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+        };
+        SecurityRuleResultDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            sampleViolations?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+            dismissed?: boolean;
+        };
+        SecurityScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            filterChainsAnalyzed?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+        };
+        SecuritySeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        RuntimeResourceProfileComparisonDto: {
+            baselineSource?: string;
+            baselineSampler?: string;
+            /** Format: int64 */
+            baselineStartedAt?: number;
+            /** Format: int64 */
+            baselineFinishedAt?: number;
+            /** Format: int64 */
+            baselineCpuSamples?: number;
+            /** Format: int64 */
+            deltaCpuSamples?: number;
+            /** Format: int64 */
+            baselineRequests?: number;
+            /** Format: int64 */
+            deltaRequests?: number;
+            /** Format: int64 */
+            baselinePinnedEvents?: number;
+            /** Format: int64 */
+            deltaPinnedEvents?: number;
+            /** Format: int64 */
+            baselinePinnedDurationMicros?: number;
+            /** Format: int64 */
+            deltaPinnedDurationMicros?: number;
+            routes?: components["schemas"]["RuntimeResourceProfileRouteDiffDto"][];
+            /** Format: int32 */
+            routesOmitted?: number;
+        };
+        RuntimeResourceProfileDto: {
+            state?: string;
+            reason?: string;
+            sampler?: string;
+            /** Format: int64 */
+            startedAt?: number;
+            /** Format: int64 */
+            endsAt?: number;
+            /** Format: int64 */
+            finishedAt?: number;
+            /** Format: int64 */
+            maxDurationSeconds?: number;
+            /** Format: int64 */
+            cpuSamples?: number;
+            /** Format: int64 */
+            outsideSamples?: number;
+            /** Format: int64 */
+            requests?: number;
+            virtualThreadPinningSupported?: boolean;
+            /** Format: int64 */
+            pinnedEvents?: number;
+            /** Format: int64 */
+            outsidePinnedEvents?: number;
+            /** Format: int64 */
+            pinnedDurationMicros?: number;
+            routes?: components["schemas"]["RuntimeResourceProfileRouteDto"][];
+            /** Format: int32 */
+            routesOmitted?: number;
+            limitations?: string[];
+            baselinePinned?: boolean;
+            /** Format: int64 */
+            baselineStartedAt?: number;
+            /** Format: int64 */
+            baselineFinishedAt?: number;
+            comparison?: components["schemas"]["RuntimeResourceProfileComparisonDto"];
+        };
+        RuntimeResourceProfileFrameDiffDto: {
+            frame?: string;
+            status?: string;
+            /** Format: int64 */
+            baselineSamples?: number;
+            /** Format: int64 */
+            currentSamples?: number;
+            /** Format: int64 */
+            deltaSamples?: number;
+            /** Format: double */
+            baselineShare?: number;
+            /** Format: double */
+            currentShare?: number;
+            /** Format: double */
+            deltaShare?: number;
+        };
+        RuntimeResourceProfileFrameDto: {
+            frame?: string;
+            /** Format: int64 */
+            samples?: number;
+        };
+        RuntimeResourceProfileRouteDiffDto: {
+            route?: string;
+            status?: string;
+            /** Format: int64 */
+            baselineRequests?: number;
+            /** Format: int64 */
+            currentRequests?: number;
+            /** Format: int64 */
+            deltaRequests?: number;
+            /** Format: int64 */
+            baselineCpuSamples?: number;
+            /** Format: int64 */
+            currentCpuSamples?: number;
+            /** Format: int64 */
+            deltaCpuSamples?: number;
+            /** Format: double */
+            baselineCpuShare?: number;
+            /** Format: double */
+            currentCpuShare?: number;
+            /** Format: double */
+            deltaCpuShare?: number;
+            /** Format: int64 */
+            baselineAllocatedBytes?: number;
+            /** Format: int64 */
+            currentAllocatedBytes?: number;
+            /** Format: int64 */
+            deltaAllocatedBytes?: number;
+            /** Format: int64 */
+            baselinePinnedEvents?: number;
+            /** Format: int64 */
+            currentPinnedEvents?: number;
+            /** Format: int64 */
+            deltaPinnedEvents?: number;
+            /** Format: int64 */
+            baselinePinnedDurationMicros?: number;
+            /** Format: int64 */
+            currentPinnedDurationMicros?: number;
+            /** Format: int64 */
+            deltaPinnedDurationMicros?: number;
+            frameChanges?: components["schemas"]["RuntimeResourceProfileFrameDiffDto"][];
+        };
+        RuntimeResourceProfileRouteDto: {
+            route?: string;
+            /** Format: int64 */
+            requests?: number;
+            /** Format: int64 */
+            cpuSamples?: number;
+            /** Format: int64 */
+            allocatedBytes?: number;
+            virtualThreads?: boolean;
+            hotFrames?: components["schemas"]["RuntimeResourceProfileFrameDto"][];
+            /** Format: int64 */
+            pinnedEvents?: number;
+            /** Format: int64 */
+            pinnedDurationMicros?: number;
+            pinnedFrames?: components["schemas"]["RuntimeResourceProfileFrameDto"][];
+        };
+        RestClientTraceRecordingRequest: {
+            enabled?: boolean;
+        };
+        RestClientTraceEntryDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            timestamp?: number;
+            method?: string;
+            uri?: string;
+            host?: string;
+            path?: string;
+            /** Format: int32 */
+            status?: number;
+            /** Format: int64 */
+            durationMillis?: number;
+            success?: boolean;
+            errorMessage?: string;
+            slow?: boolean;
+            clientType?: string;
+            requestHeaders?: {
+                [key: string]: string;
+            };
+            traceId?: string;
+            thread?: string;
+            callSite?: string;
+            requestId?: string;
+            executionId?: string;
+            threadKind?: string;
+        };
+        RestClientTraceGroupDto: {
+            method?: string;
+            host?: string;
+            path?: string;
+            /** Format: int64 */
+            executions?: number;
+            /** Format: int64 */
+            totalDurationMillis?: number;
+            /** Format: int64 */
+            maxDurationMillis?: number;
+            chatty?: boolean;
+            callSites?: string[];
+        };
+        RestClientTraceReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            capturing?: boolean;
+            captureHeaders?: boolean;
+            /** Format: int32 */
+            bufferSize?: number;
+            /** Format: int64 */
+            totalCaptured?: number;
+            /** Format: int64 */
+            slowCallThresholdMillis?: number;
+            clientTypes?: string[];
+            stats?: components["schemas"]["RestClientTraceStatsDto"];
+            entries?: components["schemas"]["RestClientTraceEntryDto"][];
+            topCalls?: components["schemas"]["RestClientTraceGroupDto"][];
+            warnings?: string[];
+            retention?: components["schemas"]["CaptureRetentionDto"];
+        };
+        RestClientTraceStatsDto: {
+            /** Format: int64 */
+            totalCalls?: number;
+            /** Format: int64 */
+            totalDurationMillis?: number;
+            /** Format: int64 */
+            maxDurationMillis?: number;
+            /** Format: double */
+            avgDurationMillis?: number;
+            /** Format: int64 */
+            slowCalls?: number;
+            /** Format: int64 */
+            failedCalls?: number;
+            /** Format: int64 */
+            errorStatusCalls?: number;
+            /** Format: int64 */
+            getCount?: number;
+            /** Format: int64 */
+            postCount?: number;
+            /** Format: int64 */
+            putCount?: number;
+            /** Format: int64 */
+            deleteCount?: number;
+            /** Format: int64 */
+            otherCount?: number;
+            /** Format: int64 */
+            evicted?: number;
+        };
+        AdvisorViolationLocationDto: {
+            className?: string;
+            memberName?: string;
+            kind?: string;
+            sourceFile?: string;
+            /** Format: int32 */
+            line?: number;
+            sourcePath?: string;
+            precision?: string;
+        };
+        RestApiExposureDto: {
+            status?: string;
+            source?: string;
+            message?: string;
+            /** Format: int32 */
+            undocumentedCount?: number;
+            /** Format: int32 */
+            unauthenticatedMutationCount?: number;
+            /** Format: int32 */
+            unclassifiedRoutes?: number;
+            truncated?: boolean;
+            endpoints?: components["schemas"]["RestApiExposureEndpointDto"][];
+        };
+        RestApiExposureEndpointDto: {
+            method?: string;
+            path?: string;
+            documentation?: string;
+            authentication?: string;
+            undocumented?: boolean;
+            unauthenticatedMutation?: boolean;
+        };
+        RestApiReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            basePackages?: string[];
+            /** Format: int32 */
+            controllersAnalyzed?: number;
+            /** Format: int32 */
+            handlersAnalyzed?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            severityCounts?: components["schemas"]["RestApiSeverityCountDto"][];
+            scan?: components["schemas"]["RestApiScanStatusDto"];
+            results?: components["schemas"]["RestApiRuleResultDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+            exposure?: components["schemas"]["RestApiExposureDto"];
+        };
+        RestApiRuleResultDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            sampleViolations?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+            dismissed?: boolean;
+            sampleLocations?: components["schemas"]["AdvisorViolationLocationDto"][];
+        };
+        RestApiScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            controllersAnalyzed?: number;
+            /** Format: int32 */
+            handlersAnalyzed?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+        };
+        RestApiSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        PostgresChangeDto: {
+            metric?: string;
+            previous?: string;
+            current?: string;
+            direction?: string;
+        };
+        PostgresDatabaseDto: {
+            name?: string;
+            databaseName?: string;
+            serverVersion?: string;
+            /** Format: int32 */
+            serverMajorVersion?: number;
+            role?: string;
+            monitoringRole?: boolean;
+            status?: string;
+            message?: string;
+            vitalSigns?: components["schemas"]["PostgresVitalSignsDto"];
+            sections?: components["schemas"]["PostgresSectionDto"][];
+            sessions?: components["schemas"]["PostgresSessionDto"][];
+            statements?: components["schemas"]["PostgresStatementDto"][];
+            indexes?: components["schemas"]["PostgresIndexDto"][];
+            tables?: components["schemas"]["PostgresTableDto"][];
+            vacuum?: components["schemas"]["PostgresVacuumDto"][];
+            replication?: components["schemas"]["PostgresReplicationDto"];
+            settings?: components["schemas"]["PostgresSettingDto"][];
+            changes?: components["schemas"]["PostgresChangeDto"][];
+            truncated?: boolean;
+        };
+        PostgresDiagnosticDto: {
+            source?: string;
+            level?: string;
+            message?: string;
+        };
+        PostgresIndexDto: {
+            schema?: string;
+            table?: string;
+            index?: string;
+            /** Format: int64 */
+            scans?: number;
+            /** Format: int64 */
+            tuplesRead?: number;
+            /** Format: int64 */
+            sizeBytes?: number;
+            unique?: boolean;
+            primaryKey?: boolean;
+            constraintBacked?: boolean;
+        };
+        PostgresInsightReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            readAt?: number;
+            /** Format: int32 */
+            databasesRead?: number;
+            truncated?: boolean;
+            databases?: components["schemas"]["PostgresDatabaseDto"][];
+            diagnostics?: components["schemas"]["PostgresDiagnosticDto"][];
+            limitations?: string[];
+        };
+        PostgresReplicaDto: {
+            applicationName?: string;
+            clientAddress?: string;
+            state?: string;
+            syncState?: string;
+            /** Format: int64 */
+            sentLagBytes?: number;
+            /** Format: int64 */
+            flushLagBytes?: number;
+            /** Format: int64 */
+            replayLagBytes?: number;
+        };
+        PostgresReplicationDto: {
+            inRecovery?: boolean;
+            replicas?: components["schemas"]["PostgresReplicaDto"][];
+            /** Format: int64 */
+            checkpointsTimed?: number;
+            /** Format: int64 */
+            checkpointsRequested?: number;
+            /** Format: double */
+            checkpointWriteSeconds?: number;
+            /** Format: int64 */
+            replicationSlots?: number;
+            /** Format: int64 */
+            inactiveReplicationSlots?: number;
+            walLevel?: string;
+            replicasAvailable?: boolean;
+        };
+        PostgresSectionDto: {
+            id?: string;
+            title?: string;
+            status?: string;
+            reason?: string;
+            hint?: string;
+            /** Format: int32 */
+            rowCount?: number;
+            truncated?: boolean;
+        };
+        PostgresSessionDto: {
+            /** Format: int32 */
+            pid?: number;
+            user?: string;
+            applicationName?: string;
+            clientAddress?: string;
+            state?: string;
+            waitEventType?: string;
+            waitEvent?: string;
+            blockedBy?: string;
+            /** Format: double */
+            stateSeconds?: number;
+            /** Format: double */
+            transactionSeconds?: number;
+            /** Format: double */
+            querySeconds?: number;
+            query?: string;
+        };
+        PostgresSettingDto: {
+            name?: string;
+            value?: string;
+            unit?: string;
+            source?: string;
+            note?: string;
+        };
+        PostgresStatementDto: {
+            queryId?: string;
+            query?: string;
+            /** Format: int64 */
+            calls?: number;
+            /** Format: double */
+            totalTimeMs?: number;
+            /** Format: double */
+            meanTimeMs?: number;
+            /** Format: double */
+            maxTimeMs?: number;
+            /** Format: int64 */
+            rows?: number;
+            /** Format: double */
+            cacheHitRatio?: number;
+        };
+        PostgresTableDto: {
+            schema?: string;
+            table?: string;
+            /** Format: int64 */
+            totalSizeBytes?: number;
+            /** Format: int64 */
+            tableSizeBytes?: number;
+            /** Format: int64 */
+            indexSizeBytes?: number;
+            /** Format: int64 */
+            liveTuples?: number;
+            /** Format: int64 */
+            deadTuples?: number;
+            /** Format: int64 */
+            sequentialScans?: number;
+            /** Format: int64 */
+            sequentialTuplesRead?: number;
+            /** Format: int64 */
+            indexScans?: number;
+            /** Format: double */
+            sequentialScanRatio?: number;
+        };
+        PostgresVacuumDto: {
+            schema?: string;
+            table?: string;
+            /** Format: int64 */
+            liveTuples?: number;
+            /** Format: int64 */
+            deadTuples?: number;
+            /** Format: double */
+            deadTupleRatio?: number;
+            /** Format: int64 */
+            vacuumThreshold?: number;
+            vacuumDue?: boolean;
+            autovacuumEnabled?: boolean;
+            /** Format: int64 */
+            lastVacuum?: number;
+            /** Format: int64 */
+            lastAutoVacuum?: number;
+            /** Format: int64 */
+            lastAnalyze?: number;
+            /** Format: int64 */
+            lastAutoAnalyze?: number;
+        };
+        PostgresVitalSignsDto: {
+            databaseName?: string;
+            /** Format: double */
+            cacheHitRatio?: number;
+            /** Format: double */
+            rollbackRatio?: number;
+            /** Format: int64 */
+            transactionsCommitted?: number;
+            /** Format: int64 */
+            transactionsRolledBack?: number;
+            /** Format: int32 */
+            connections?: number;
+            /** Format: int32 */
+            maxConnections?: number;
+            /** Format: double */
+            connectionUsageRatio?: number;
+            /** Format: int32 */
+            activeSessions?: number;
+            /** Format: int32 */
+            idleInTransactionSessions?: number;
+            /** Format: double */
+            longestTransactionSeconds?: number;
+            /** Format: int32 */
+            blockedSessions?: number;
+            /** Format: int64 */
+            transactionIdAge?: number;
+            /** Format: int64 */
+            wraparoundLimit?: number;
+            /** Format: double */
+            wraparoundUsageRatio?: number;
+            /** Format: int64 */
+            databaseSizeBytes?: number;
+            /** Format: int64 */
+            deadlocks?: number;
+            /** Format: int64 */
+            temporaryFiles?: number;
+            /** Format: int64 */
+            temporaryBytes?: number;
+        };
+        PentestTargetCatalogStatusDto: {
+            localOnly?: boolean;
+            available?: boolean;
+            learning?: boolean;
+            captureAvailable?: boolean;
+            /** Format: int32 */
+            learnedTargets?: number;
+            /** Format: int32 */
+            learnedRoutes?: number;
+            /** Format: int32 */
+            maxTargetsPerRoute?: number;
+            /** Format: int32 */
+            maxTotalTargets?: number;
+            /** Format: int32 */
+            excludedWriteRoutes?: number;
+            /** Format: int64 */
+            startedAt?: number;
+            routes?: components["schemas"]["PentestTargetRouteDto"][];
+            limitations?: string[];
+        };
+        PentestTargetRouteDto: {
+            method?: string;
+            routeTemplate?: string;
+            samplePaths?: string[];
+            /** Format: int64 */
+            lastObservedAt?: number;
+        };
+        PentestingCoverageDto: {
+            category?: string;
+            title?: string;
+            status?: string;
+            description?: string;
+        };
+        PentestingFindingDto: {
+            id?: string;
+            title?: string;
+            owaspCategory?: string;
+            severity?: string;
+            confidence?: string;
+            target?: string;
+            evidence?: string;
+            recommendation?: string;
+            learnMoreUrl?: string;
+            heuristic?: boolean;
+            dismissed?: boolean;
+        };
+        PentestingReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            /** Format: int32 */
+            checksRun?: number;
+            /** Format: int32 */
+            findingsFound?: number;
+            severityCounts?: components["schemas"]["PentestingSeverityCountDto"][];
+            scan?: components["schemas"]["PentestingScanStatusDto"];
+            coverage?: components["schemas"]["PentestingCoverageDto"][];
+            findings?: components["schemas"]["PentestingFindingDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+        };
+        PentestingScanStatusDto: {
+            scanner?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            checksRun?: number;
+            /** Format: int32 */
+            findingsFound?: number;
+        };
+        PentestingSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        PentestActiveReport: {
+            localOnly?: boolean;
+            status?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            safetyTier?: string;
+            /** Format: int32 */
+            routesProbed?: number;
+            /** Format: int32 */
+            candidatesEvaluated?: number;
+            /** Format: int32 */
+            discardedUnproven?: number;
+            /** Format: int32 */
+            verifiedCount?: number;
+            findings?: components["schemas"]["PentestVerifiedFindingDto"][];
+            limitations?: string[];
+        };
+        PentestProofStepDto: {
+            /** Format: int32 */
+            step?: number;
+            stage?: string;
+            summary?: string;
+            evidence?: string;
+        };
+        PentestVerifiedFindingDto: {
+            id?: string;
+            category?: string;
+            cwe?: string;
+            owaspCategory?: string;
+            severity?: string;
+            title?: string;
+            method?: string;
+            routePattern?: string;
+            probePath?: string;
+            personaId?: string;
+            handler?: string;
+            retestStatus?: string;
+            recommendation?: string;
+            proofChain?: components["schemas"]["PentestProofStepDto"][];
+        };
+        PentestBolaCellDto: {
+            personaId?: string;
+            /** Format: int32 */
+            statusCode?: number;
+            outcome?: string;
+            handlerReached?: boolean;
+            tablesRead?: string[];
+        };
+        PentestBolaReport: {
+            localOnly?: boolean;
+            status?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            routesTested?: number;
+            /** Format: int32 */
+            personasTested?: number;
+            /** Format: int32 */
+            confirmedViolations?: number;
+            /** Format: int32 */
+            meaningfulCoverageRoutes?: number;
+            /** Format: int32 */
+            observedTargetRoutes?: number;
+            /** Format: int32 */
+            fallbackTargetRoutes?: number;
+            /** Format: int32 */
+            skippedOrInconclusiveRoutes?: number;
+            personas?: components["schemas"]["PentestPersonaDto"][];
+            matrix?: components["schemas"]["PentestBolaRowDto"][];
+            limitations?: string[];
+        };
+        PentestBolaRowDto: {
+            method?: string;
+            pattern?: string;
+            samplePath?: string;
+            declaredAuth?: string;
+            verdict?: string;
+            severity?: string;
+            evidence?: string;
+            targetSource?: string;
+            /** Format: int32 */
+            targetsEvaluated?: number;
+            meaningfulCoverage?: boolean;
+            skipReason?: string;
+            cells?: components["schemas"]["PentestBolaCellDto"][];
+        };
+        PentestPersonaDto: {
+            id?: string;
+            source?: string;
+            roles?: string[];
+            tenant?: string;
+            hasHeaders?: boolean;
+            hasCookies?: boolean;
+            hasTokenEnv?: boolean;
+        };
+        PentestStatusDto: {
+            localOnly?: boolean;
+            mode?: string;
+            safetyTier?: string;
+            activeEnabled?: boolean;
+            personaMintingEnabled?: boolean;
+            agentArmed?: boolean;
+            /** Format: int32 */
+            maxRps?: number;
+            /** Format: int32 */
+            maxRequestsPerRun?: number;
+            /** Format: int32 */
+            requestsUsed?: number;
+            aborted?: boolean;
+            reason?: string;
+            activationSnippet?: string;
+            personasSnippet?: string;
+            running?: boolean;
+            activePhase?: string;
+            activeRoute?: string;
+            /** Format: int32 */
+            routesCompleted?: number;
+            /** Format: int32 */
+            routesTotal?: number;
+            completedRoutes?: string[];
+        };
+        OracleCapabilityDto: {
+            id?: string;
+            source?: string;
+            scope?: string;
+            readability?: string;
+            collection?: string;
+            reason?: string;
+        };
+        OracleChangeDto: {
+            metric?: string;
+            scope?: string;
+            unit?: string;
+            delta?: string;
+            /** Format: int64 */
+            previousReadAt?: number;
+            /** Format: int64 */
+            readAt?: number;
+            qualification?: string;
+        };
+        OracleDataSourceDto: {
+            name?: string;
+            schemaName?: string;
+            sessionUser?: string;
+            containerName?: string;
+            containerId?: string;
+            instanceName?: string;
+            instanceNumber?: string;
+            databaseName?: string;
+            databaseRole?: string;
+            serviceName?: string;
+            serverVersion?: string;
+            serverBanner?: string;
+            statisticsLevel?: string;
+            racCluster?: boolean;
+            probeSid?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            readStartedAt?: number;
+            /** Format: int64 */
+            readAt?: number;
+            capabilities?: components["schemas"]["OracleCapabilityDto"][];
+            sections?: components["schemas"]["OracleSectionDto"][];
+            vitalSigns?: components["schemas"]["OracleMetricDto"][];
+            timeModel?: components["schemas"]["OracleMetricDto"][];
+            sessions?: components["schemas"]["OracleSessionDto"][];
+            lockWaits?: components["schemas"]["OracleLockWaitDto"][];
+            statements?: components["schemas"]["OracleStatementDto"][];
+            waitEvents?: components["schemas"]["OracleWaitEventDto"][];
+            tables?: components["schemas"]["OracleTableDto"][];
+            indexes?: components["schemas"]["OracleIndexDto"][];
+            tablespaces?: components["schemas"]["OracleTablespaceDto"][];
+            undoIntervals?: components["schemas"]["OracleUndoIntervalDto"][];
+            settings?: components["schemas"]["OracleSettingDto"][];
+            changes?: components["schemas"]["OracleChangeDto"][];
+            truncated?: boolean;
+        };
+        OracleDiagnosticDto: {
+            source?: string;
+            level?: string;
+            message?: string;
+        };
+        OracleIndexDto: {
+            schemaName?: string;
+            tableName?: string;
+            indexName?: string;
+            indexType?: string;
+            uniqueness?: string;
+            status?: string;
+            visibility?: string;
+            partitioned?: boolean;
+            /** Format: int32 */
+            unusablePartitions?: number;
+            orphanedEntries?: boolean;
+            supportsForeignKey?: boolean;
+            /** Format: int32 */
+            blevel?: number;
+            leafBlocks?: string;
+            distinctKeys?: string;
+            clusteringFactor?: string;
+            segmentBytes?: string;
+            totalAccessCount?: string;
+            totalExecCount?: string;
+            totalRowsReturned?: string;
+            lastUsed?: string;
+            logicalReads?: string;
+            rowLockWaits?: string;
+        };
+        OracleInsightReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            readStartedAt?: number;
+            /** Format: int64 */
+            readAt?: number;
+            /** Format: int32 */
+            dataSourcesRead?: number;
+            dataSources?: components["schemas"]["OracleDataSourceDto"][];
+            diagnostics?: components["schemas"]["OracleDiagnosticDto"][];
+            limitations?: string[];
+            truncated?: boolean;
+        };
+        OracleLockWaitDto: {
+            sid?: string;
+            lockType?: string;
+            heldMode?: string;
+            requestedMode?: string;
+            blockState?: string;
+            /** Format: int64 */
+            secondsInMode?: number;
+            objectOwner?: string;
+            objectName?: string;
+            id1?: string;
+            id2?: string;
+        };
+        OracleMetricDto: {
+            id?: string;
+            label?: string;
+            value?: string;
+            unit?: string;
+            scope?: string;
+            source?: string;
+        };
+        OracleSectionDto: {
+            id?: string;
+            title?: string;
+            status?: string;
+            reason?: string;
+            hint?: string;
+            scope?: string;
+            /** Format: int32 */
+            rowCount?: number;
+            truncated?: boolean;
+        };
+        OracleSessionDto: {
+            sid?: string;
+            serialNumber?: string;
+            bootUiProbe?: boolean;
+            username?: string;
+            schemaName?: string;
+            status?: string;
+            state?: string;
+            waitClass?: string;
+            event?: string;
+            /** Format: double */
+            waitTimeMs?: number;
+            /** Format: int64 */
+            lastCallSeconds?: number;
+            sqlId?: string;
+            module?: string;
+            action?: string;
+            clientIdentifier?: string;
+            program?: string;
+            machine?: string;
+            serviceName?: string;
+            openCursors?: string;
+            transactionStatus?: string;
+            /** Format: int64 */
+            transactionAgeSeconds?: number;
+            undoBlocks?: string;
+            undoRecords?: string;
+            blockingStatus?: string;
+            blockingInstance?: string;
+            blockingSid?: string;
+            finalBlockingInstance?: string;
+            finalBlockingSid?: string;
+            waitedObjectOwner?: string;
+            waitedObjectName?: string;
+        };
+        OracleSettingDto: {
+            name?: string;
+            value?: string;
+            databaseValue?: string;
+            scope?: string;
+            source?: string;
+            modified?: boolean;
+        };
+        OracleStatementDto: {
+            sqlId?: string;
+            planHashValue?: string;
+            forceMatchingSignature?: string;
+            /** Format: int32 */
+            literalVariantCount?: number;
+            /** Format: int32 */
+            planCount?: number;
+            schemaName?: string;
+            scope?: string;
+            sqlText?: string;
+            executions?: string;
+            parseCalls?: string;
+            fetches?: string;
+            rowsProcessed?: string;
+            /** Format: double */
+            rowsPerFetch?: number;
+            /** Format: double */
+            totalElapsedMs?: number;
+            /** Format: double */
+            averageElapsedMs?: number;
+            /** Format: double */
+            cpuTimeMs?: number;
+            /** Format: double */
+            userIoWaitMs?: number;
+            /** Format: double */
+            concurrencyWaitMs?: number;
+            /** Format: double */
+            applicationWaitMs?: number;
+            bufferGets?: string;
+            diskReads?: string;
+            sorts?: string;
+        };
+        OracleTableDto: {
+            schemaName?: string;
+            tableName?: string;
+            organization?: string;
+            partitioned?: boolean;
+            estimatedRows?: string;
+            blocks?: string;
+            segmentBytes?: string;
+            lobBytes?: string;
+            lastAnalyzed?: string;
+            insertsSinceAnalyze?: string;
+            updatesSinceAnalyze?: string;
+            deletesSinceAnalyze?: string;
+            truncatedSinceAnalyze?: boolean;
+            logicalReads?: string;
+            physicalReads?: string;
+            rowLockWaits?: string;
+        };
+        OracleTablespaceDto: {
+            tablespaceName?: string;
+            contents?: string;
+            scope?: string;
+            status?: string;
+            blockSizeBytes?: string;
+            usedBytes?: string;
+            allocatedBytes?: string;
+            maxBytes?: string;
+            /** Format: double */
+            usedPercentOfMax?: number;
+            quotaMaxBytes?: string;
+            unlimitedQuota?: boolean;
+            autoextensible?: boolean;
+        };
+        OracleUndoIntervalDto: {
+            beginTime?: string;
+            endTime?: string;
+            undoBlocks?: string;
+            txCount?: string;
+            /** Format: int64 */
+            maxQuerySeconds?: number;
+            maxQuerySqlId?: string;
+            snapshotTooOldCount?: string;
+            noSpaceErrorCount?: string;
+            /** Format: int64 */
+            tunedUndoRetentionSeconds?: number;
+        };
+        OracleWaitEventDto: {
+            waitClass?: string;
+            event?: string;
+            scope?: string;
+            totalWaits?: string;
+            totalTimeouts?: string;
+            /** Format: double */
+            timeWaitedMs?: number;
+            /** Format: double */
+            averageWaitMs?: number;
+            deltaWaits?: string;
+            /** Format: double */
+            deltaTimeWaitedMs?: number;
+        };
+        MySqlCapabilityDto: {
+            id?: string;
+            source?: string;
+            scope?: string;
+            readability?: string;
+            collection?: string;
+            timing?: string;
+            reason?: string;
+        };
+        MySqlChangeDto: {
+            metric?: string;
+            scope?: string;
+            unit?: string;
+            delta?: string;
+            /** Format: int64 */
+            previousReadAt?: number;
+            /** Format: int64 */
+            readAt?: number;
+            qualification?: string;
+        };
+        MySqlDataSourceDto: {
+            name?: string;
+            schemaName?: string;
+            serverVersion?: string;
+            serverFlavor?: string;
+            account?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            readStartedAt?: number;
+            /** Format: int64 */
+            readAt?: number;
+            capabilities?: components["schemas"]["MySqlCapabilityDto"][];
+            sections?: components["schemas"]["MySqlSectionDto"][];
+            vitalSigns?: components["schemas"]["MySqlMetricDto"][];
+            sessions?: components["schemas"]["MySqlSessionDto"][];
+            lockWaits?: components["schemas"]["MySqlLockWaitDto"][];
+            statements?: components["schemas"]["MySqlStatementDto"][];
+            indexes?: components["schemas"]["MySqlIndexDto"][];
+            tables?: components["schemas"]["MySqlTableDto"][];
+            innodb?: components["schemas"]["MySqlMetricDto"][];
+            replication?: components["schemas"]["MySqlReplicationChannelDto"][];
+            settings?: components["schemas"]["MySqlSettingDto"][];
+            changes?: components["schemas"]["MySqlChangeDto"][];
+            truncated?: boolean;
+        };
+        MySqlDiagnosticDto: {
+            source?: string;
+            level?: string;
+            message?: string;
+        };
+        MySqlIndexDto: {
+            schemaName?: string;
+            tableName?: string;
+            indexName?: string;
+            readOperations?: string;
+            writeOperations?: string;
+            fetchOperations?: string;
+            insertOperations?: string;
+            updateOperations?: string;
+            deleteOperations?: string;
+            /** Format: double */
+            totalTimeMs?: number;
+        };
+        MySqlInsightReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            readStartedAt?: number;
+            /** Format: int64 */
+            readAt?: number;
+            /** Format: int32 */
+            dataSourcesRead?: number;
+            dataSources?: components["schemas"]["MySqlDataSourceDto"][];
+            diagnostics?: components["schemas"]["MySqlDiagnosticDto"][];
+            limitations?: string[];
+            truncated?: boolean;
+        };
+        MySqlLockWaitDto: {
+            kind?: string;
+            requestingThreadId?: string;
+            blockingThreadId?: string;
+            schemaName?: string;
+            objectName?: string;
+            indexName?: string;
+            requestedMode?: string;
+            blockingMode?: string;
+            status?: string;
+        };
+        MySqlMetricDto: {
+            id?: string;
+            label?: string;
+            value?: string;
+            unit?: string;
+            scope?: string;
+            source?: string;
+        };
+        MySqlReplicationChannelDto: {
+            channel?: string;
+            receiverState?: string;
+            applierState?: string;
+            workerCount?: string;
+            errorCount?: string;
+            /** Format: int32 */
+            lastErrorNumber?: number;
+        };
+        MySqlSectionDto: {
+            id?: string;
+            title?: string;
+            status?: string;
+            reason?: string;
+            hint?: string;
+            scope?: string;
+            /** Format: int32 */
+            rowCount?: number;
+            truncated?: boolean;
+        };
+        MySqlSessionDto: {
+            threadId?: string;
+            connectionId?: string;
+            user?: string;
+            host?: string;
+            database?: string;
+            command?: string;
+            state?: string;
+            /** Format: double */
+            stateSeconds?: number;
+            transactionState?: string;
+            /** Format: double */
+            transactionAgeSeconds?: number;
+            rowsLocked?: string;
+            rowsModified?: string;
+        };
+        MySqlSettingDto: {
+            name?: string;
+            value?: string;
+            scope?: string;
+            source?: string;
+        };
+        MySqlStatementDto: {
+            digest?: string;
+            schemaName?: string;
+            digestText?: string;
+            calls?: string;
+            /** Format: double */
+            totalTimeMs?: number;
+            /** Format: double */
+            averageTimeMs?: number;
+            /** Format: double */
+            maxTimeMs?: number;
+            rowsExamined?: string;
+            rowsSent?: string;
+            errors?: string;
+            temporaryTables?: string;
+            temporaryDiskTables?: string;
+        };
+        MySqlTableDto: {
+            schemaName?: string;
+            tableName?: string;
+            engine?: string;
+            estimatedRows?: string;
+            dataBytes?: string;
+            indexBytes?: string;
+            readOperations?: string;
+            writeOperations?: string;
+            /** Format: double */
+            totalTimeMs?: number;
+        };
+        MultiValueMapStringString: {
+            all?: {
+                [key: string]: string;
+            };
+            empty?: boolean;
+        } & {
+            [key: string]: string[];
+        };
+        MemoryReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            summary?: components["schemas"]["MemorySummaryDto"];
+            severityCounts?: components["schemas"]["MemorySeverityCountDto"][];
+            scan?: components["schemas"]["MemoryScanStatusDto"];
+            results?: components["schemas"]["MemoryRuleResultDto"][];
+            analysisErrors?: components["schemas"]["MemoryRuleResultDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+        };
+        MemoryRuleResultDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            sampleViolations?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+            dismissed?: boolean;
+        };
+        MemoryScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            includeHistogram?: boolean;
+        };
+        MemorySeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        MemorySummaryDto: {
+            /** Format: int64 */
+            heapUsedBytes?: number;
+            /** Format: int64 */
+            heapMaxBytes?: number;
+            /** Format: int32 */
+            heapUsedPercent?: number;
+            /** Format: int32 */
+            liveThreads?: number;
+            /** Format: int32 */
+            peakThreads?: number;
+            deadlockDetected?: boolean;
+            /** Format: int32 */
+            loadedClasses?: number;
+            histogramAvailable?: boolean;
+        };
+        ToggleRequest: {
+            enabled?: boolean;
+        };
+        McpServerStatus: {
+            enabled?: boolean;
+            configuredMode?: string;
+            overridden?: boolean;
+            serverName?: string;
+            serverVersion?: string;
+            transport?: string;
+            endpoint?: string;
+            protocolVersion?: string;
+            supportedProtocolVersions?: string[];
+            /** Format: int32 */
+            maxResults?: number;
+            /** Format: int64 */
+            callCount?: number;
+            /** Format: int64 */
+            totalLatencyMillis?: number;
+            /** Format: int64 */
+            capacityRefusals?: number;
+            /** Format: int64 */
+            timeouts?: number;
+            /** Format: int64 */
+            responseLimitRefusals?: number;
+            /** Format: int64 */
+            cancellations?: number;
+            /** Format: int64 */
+            progressDropped?: number;
+            /** Format: int32 */
+            toolCount?: number;
+            tools?: components["schemas"]["McpToolInfo"][];
+        };
+        McpToolInfo: {
+            name?: string;
+            description?: string;
+            panel?: string;
+            action?: boolean;
+            panelEnabled?: boolean;
+            panelReadOnly?: boolean;
+        };
+        LevelUpdateRequest: {
+            level?: string;
+        };
+        LoggerDto: {
+            name?: string;
+            configuredLevel?: string;
+            effectiveLevel?: string;
+        };
+        MemoryOffloadReport: {
+            /** Format: int64 */
+            heapUsedBeforeBytes?: number;
+            /** Format: int64 */
+            heapUsedAfterBytes?: number;
+            /** Format: int64 */
+            reclaimedBytes?: number;
+            gcRequested?: boolean;
+            explicitGcDisabled?: boolean;
+            /** Format: int64 */
+            entriesCleared?: number;
+            stores?: components["schemas"]["MemoryOffloadStoreDto"][];
+            /** Format: int64 */
+            durationMillis?: number;
+        };
+        MemoryOffloadStoreDto: {
+            id?: string;
+            label?: string;
+            cleared?: boolean;
+            /** Format: int64 */
+            entriesCleared?: number;
+            failure?: string;
+        };
+        LowFootprintRequest: {
+            enabled?: boolean;
+        };
+        LowFootprintStatus: {
+            active?: boolean;
+            /** Format: int64 */
+            sinceEpochMillis?: number;
+            agentAttached?: boolean;
+            components?: components["schemas"]["SuspendedComponentDto"][];
+            warnings?: string[];
+            offload?: components["schemas"]["MemoryOffloadReport"];
+        };
+        SuspendedComponentDto: {
+            id?: string;
+            label?: string;
+            suspended?: boolean;
+            failure?: string;
+        };
+        JavaAgentSensorSwitchRequest: {
+            enabled?: boolean;
+        };
+        JavaAgentClaimDto: {
+            /** Format: int64 */
+            generation?: number;
+            owner?: string;
+            application?: string;
+            mode?: string;
+            /** Format: int64 */
+            armedAt?: number;
+            packages?: string[];
+            armed?: boolean;
+            abandoned?: boolean;
+        };
+        JavaAgentCodePathsCountersDto: {
+            /** Format: int64 */
+            fragmentsFlushed?: number;
+            /** Format: int64 */
+            fragmentsDropped?: number;
+            /** Format: int64 */
+            queueDropped?: number;
+            /** Format: int64 */
+            callsDropped?: number;
+            /** Format: int64 */
+            queueBytes?: number;
+            /** Format: int64 */
+            excludedMethods?: number;
+            /** Format: int64 */
+            errors?: number;
+            disabledReason?: string;
+        };
+        JavaAgentCountersDto: {
+            /** Format: int64 */
+            claims?: number;
+            /** Format: int64 */
+            takeovers?: number;
+            /** Format: int64 */
+            holds?: number;
+            /** Format: int64 */
+            staleTokens?: number;
+            /** Format: int64 */
+            errors?: number;
+        };
+        JavaAgentExecutorCountersDto: {
+            /** Format: int64 */
+            pending?: number;
+            /** Format: int64 */
+            neverApplied?: number;
+            /** Format: int64 */
+            ambiguous?: number;
+            /** Format: int64 */
+            stale?: number;
+            /** Format: int64 */
+            refused?: number;
+            /** Format: int64 */
+            overflow?: number;
+            /** Format: int64 */
+            virtualSkipped?: number;
+            /** Format: int64 */
+            periodicSkipped?: number;
+            /** Format: int64 */
+            skippedTasks?: number;
+            /** Format: int64 */
+            skippedThreads?: number;
+            /** Format: int64 */
+            failures?: number;
+            disabledReason?: string;
+            asyncApplies?: boolean;
+            /** Format: int64 */
+            libraryThreadsSkipped?: number;
+            /** Format: int64 */
+            poolWorkersSkipped?: number;
+        };
+        JavaAgentHookDto: {
+            id?: string;
+            kind?: string;
+            type?: string;
+            present?: boolean;
+            transformed?: boolean;
+            selfTest?: string;
+            /** Format: int64 */
+            fired?: number;
+        };
+        JavaAgentInventoryCountersDto: {
+            /** Format: int64 */
+            methodsTracked?: number;
+            /** Format: int64 */
+            executedThisRun?: number;
+            /** Format: int64 */
+            methodOverflow?: number;
+            /** Format: int64 */
+            transformFailures?: number;
+            /** Format: int64 */
+            codeSources?: number;
+            /** Format: int64 */
+            ringDropped?: number;
+            /** Format: int64 */
+            ringLost?: number;
+            /** Format: int64 */
+            internOverflow?: number;
+            disabledReason?: string;
+        };
+        JavaAgentReport: {
+            state?: string;
+            reason?: string;
+            agentVersion?: string;
+            bootUiVersion?: string;
+            /** Format: int32 */
+            protocol?: number;
+            /** Format: int32 */
+            expectedProtocol?: number;
+            jdk?: string;
+            loadMode?: string;
+            jarPath?: string;
+            /** Format: int64 */
+            startupMicros?: number;
+            claim?: components["schemas"]["JavaAgentClaimDto"];
+            heldBy?: string;
+            sensors?: components["schemas"]["JavaAgentSensorDto"][];
+            toggles?: components["schemas"]["JavaAgentSensorToggleDto"][];
+            retransformation?: components["schemas"]["JavaAgentRetransformationDto"];
+            counters?: components["schemas"]["JavaAgentCountersDto"];
+            messages?: string[];
+            warnings?: string[];
+            setup?: components["schemas"]["JavaAgentSetupDto"];
+        };
+        JavaAgentRetransformationDto: {
+            state?: string;
+            /** Format: int32 */
+            transformed?: number;
+            /** Format: int32 */
+            retransformed?: number;
+            /** Format: int32 */
+            failed?: number;
+            /** Format: int32 */
+            skipped?: number;
+            /** Format: int64 */
+            durationMillis?: number;
+            running?: boolean;
+        };
+        JavaAgentSensorDto: {
+            id?: string;
+            state?: string;
+            active?: boolean;
+            /** Format: int32 */
+            instrumentedTypes?: number;
+            failures?: string[];
+            /** Format: int64 */
+            durationMillis?: number;
+            /** Format: int64 */
+            installMillis?: number;
+            /** Format: int64 */
+            selfTestMillis?: number;
+            /** Format: int64 */
+            retransformMillis?: number;
+            selfTestPassed?: boolean;
+            selfTestError?: string;
+            selfTestSteps?: {
+                [key: string]: string;
+            };
+            hooks?: components["schemas"]["JavaAgentHookDto"][];
+            /** Format: int32 */
+            failedTypes?: number;
+            /** Format: int32 */
+            skippedTypes?: number;
+            /** Format: int32 */
+            transformedTypes?: number;
+            /** Format: int32 */
+            retransformedTypes?: number;
+            executors?: components["schemas"]["JavaAgentExecutorCountersDto"];
+            inventory?: components["schemas"]["JavaAgentInventoryCountersDto"];
+            codePaths?: components["schemas"]["JavaAgentCodePathsCountersDto"];
+        };
+        JavaAgentSensorToggleDto: {
+            id?: string;
+            configured?: boolean;
+            enabled?: boolean;
+            overridden?: boolean;
+            state?: string;
+            optInReason?: string;
+            available?: boolean;
+            unavailableReason?: string;
+            failure?: string;
+        };
+        JavaAgentSetupDto: {
+            jarPath?: string;
+            jarFound?: boolean;
+            buildTool?: string;
+            snippets?: components["schemas"]["JavaAgentSnippetDto"][];
+        };
+        JavaAgentSnippetDto: {
+            id?: string;
+            label?: string;
+            language?: string;
+            text?: string;
+        };
+        HttpSessionActionRequest: {
+            confirm?: boolean;
+        };
+        HttpSessionActionResult: {
+            status?: string;
+            message?: string;
+            sessionKey?: string;
+            /** Format: int32 */
+            affectedAttributes?: number;
+        };
+        HttpProbeRequest: {
+            method?: string;
+            path?: string;
+            body?: string;
+            headers?: {
+                [key: string]: string;
+            };
+        };
+        HttpProbeResponse: {
+            /** Format: int32 */
+            status?: number;
+            statusText?: string;
+            headers?: {
+                [key: string]: string;
+            };
+            body?: string;
+            /** Format: int64 */
+            durationMs?: number;
+            error?: string;
+            truncated?: boolean;
+        };
+        AdvisorSuppressedFindingDto: {
+            ruleId?: string;
+            identity?: string;
+            state?: string;
+        };
+        AdvisorSuppressionDto: {
+            /** Format: int32 */
+            suppressedFindings?: number;
+            incompleteRules?: string[];
+            findings?: components["schemas"]["AdvisorSuppressedFindingDto"][];
+            /** Format: int32 */
+            omitted?: number;
+            /** Format: int32 */
+            withoutNote?: number;
+            noteRequired?: boolean;
+        };
+        HibernateDiagnosticDto: {
+            source?: string;
+            unit?: string;
+            level?: string;
+            message?: string;
+        };
+        HibernateReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            entityPackages?: string[];
+            /** Format: int32 */
+            entitiesAnalyzed?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            severityCounts?: components["schemas"]["HibernateSeverityCountDto"][];
+            scan?: components["schemas"]["HibernateScanStatusDto"];
+            results?: components["schemas"]["HibernateRuleResultDto"][];
+            diagnostics?: components["schemas"]["HibernateDiagnosticDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+            suppression?: components["schemas"]["AdvisorSuppressionDto"];
+        };
+        HibernateRuleResultDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            sampleViolations?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+            dismissed?: boolean;
+            coverageNote?: string;
+            sampleLocations?: components["schemas"]["AdvisorViolationLocationDto"][];
+            /** Format: int32 */
+            suppressedCount?: number;
+        };
+        HibernateScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            entitiesAnalyzed?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+        };
+        HibernateSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        HibernateCacheRegionStatisticsDto: {
+            regionName?: string;
+            /** Format: int64 */
+            hitCount?: number;
+            /** Format: int64 */
+            missCount?: number;
+            /** Format: int64 */
+            putCount?: number;
+        };
+        HibernateStatisticsDto: {
+            /** Format: int64 */
+            sessionOpenCount?: number;
+            /** Format: int64 */
+            sessionCloseCount?: number;
+            /** Format: int64 */
+            flushCount?: number;
+            /** Format: int64 */
+            connectCount?: number;
+            /** Format: int64 */
+            transactionCount?: number;
+            /** Format: int64 */
+            successfulTransactionCount?: number;
+            /** Format: int64 */
+            entityLoadCount?: number;
+            /** Format: int64 */
+            entityFetchCount?: number;
+            /** Format: int64 */
+            entityInsertCount?: number;
+            /** Format: int64 */
+            entityUpdateCount?: number;
+            /** Format: int64 */
+            entityDeleteCount?: number;
+            /** Format: int64 */
+            collectionLoadCount?: number;
+            /** Format: int64 */
+            collectionFetchCount?: number;
+            /** Format: int64 */
+            collectionRecreateCount?: number;
+            /** Format: int64 */
+            collectionUpdateCount?: number;
+            /** Format: int64 */
+            collectionRemoveCount?: number;
+            /** Format: int64 */
+            queryExecutionCount?: number;
+            /** Format: int64 */
+            queryExecutionMaxTime?: number;
+            queryExecutionMaxTimeQueryString?: string;
+            queryCacheEnabled?: boolean;
+            /** Format: int64 */
+            queryCacheHitCount?: number;
+            /** Format: int64 */
+            queryCacheMissCount?: number;
+            /** Format: int64 */
+            queryCachePutCount?: number;
+            secondLevelCacheEnabled?: boolean;
+            /** Format: int64 */
+            secondLevelCacheHitCount?: number;
+            /** Format: int64 */
+            secondLevelCacheMissCount?: number;
+            /** Format: int64 */
+            secondLevelCachePutCount?: number;
+            secondLevelCacheRegions?: components["schemas"]["HibernateCacheRegionStatisticsDto"][];
+        };
+        HibernateStatisticsReport: {
+            available?: boolean;
+            enableAvailable?: boolean;
+            unavailableReason?: string;
+            statistics?: components["schemas"]["HibernateStatisticsDto"];
+        };
+        HeapClassHistogramEntryDto: {
+            /** Format: int32 */
+            rank?: number;
+            className?: string;
+            /** Format: int64 */
+            instances?: number;
+            /** Format: int64 */
+            bytes?: number;
+        };
+        HeapDumpCaptureStatusDto: {
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            capturedAtEpochMs?: number;
+        };
+        HeapDumpFileDto: {
+            name?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+            /** Format: int64 */
+            createdAtEpochMs?: number;
+            live?: boolean;
+        };
+        HeapDumpReport: {
+            hotspotAvailable?: boolean;
+            captureEnabled?: boolean;
+            rawDownloadEnabled?: boolean;
+            outputDirectory?: string;
+            /** Format: int32 */
+            maxDumps?: number;
+            /** Format: int32 */
+            dumpCount?: number;
+            /** Format: int64 */
+            liveHeapUsedBytes?: number;
+            /** Format: int64 */
+            freeDiskBytes?: number;
+            capture?: components["schemas"]["HeapDumpCaptureStatusDto"];
+            dumps?: components["schemas"]["HeapDumpFileDto"][];
+            /** Format: int64 */
+            histogramTotalInstances?: number;
+            /** Format: int64 */
+            histogramTotalBytes?: number;
+            topClasses?: components["schemas"]["HeapClassHistogramEntryDto"][];
+        };
+        HeapDumpCaptureRequest: {
+            confirm?: boolean;
+        };
+        GraalVmDependencyDto: {
+            name?: string;
+            shipsMetadata?: boolean;
+            note?: string;
+            coordinates?: string;
+            repositoryMetadata?: boolean;
+            repositoryMetadataVersion?: string;
+            repositoryTestedVersions?: string;
+            repositoryUrl?: string;
+            repositoryMetadataUrl?: string;
+            shipsSpringAotFactories?: boolean;
+        };
+        GraalVmDockerfileDto: {
+            content?: string;
+            installable?: boolean;
+            installPath?: string;
+        };
+        GraalVmFindingDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            occurrenceCount?: number;
+            sampleOccurrences?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+        };
+        GraalVmMetadataSummaryDto: {
+            /** Format: int32 */
+            reflectionEntries?: number;
+            /** Format: int32 */
+            serializationEntries?: number;
+            /** Format: int32 */
+            resourceEntries?: number;
+        };
+        GraalVmReadinessReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            basePackages?: string[];
+            includeDependencies?: boolean;
+            /** Format: int32 */
+            classesAnalyzed?: number;
+            /** Format: int32 */
+            checksRun?: number;
+            /** Format: int32 */
+            findingsFound?: number;
+            severityCounts?: components["schemas"]["GraalVmSeverityCountDto"][];
+            scan?: components["schemas"]["GraalVmScanStatusDto"];
+            findings?: components["schemas"]["GraalVmFindingDto"][];
+            /** Format: int32 */
+            dependenciesAnalyzed?: number;
+            /** Format: int32 */
+            dependenciesWithoutMetadata?: number;
+            dependencies?: components["schemas"]["GraalVmDependencyDto"][];
+            warnings?: string[];
+            metadata?: components["schemas"]["GraalVmMetadataSummaryDto"];
+            installable?: boolean;
+            installPath?: string;
+            metadataDirectory?: string;
+            dockerfile?: components["schemas"]["GraalVmDockerfileDto"];
+        };
+        GraalVmScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            checksRun?: number;
+            /** Format: int32 */
+            classesAnalyzed?: number;
+            /** Format: int32 */
+            findingsFound?: number;
+        };
+        GraalVmSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        GraalVmScanProgressDto: {
+            running?: boolean;
+            phase?: string;
+            message?: string;
+            /** Format: int32 */
+            dependenciesScanned?: number;
+            /** Format: int32 */
+            dependenciesTotal?: number;
+        };
+        GraalVmInstallResultDto: {
+            installed?: boolean;
+            status?: string;
+            message?: string;
+            path?: string;
+        };
+        GraalVmInstallAllResultDto: {
+            installed?: boolean;
+            status?: string;
+            message?: string;
+            metadata?: components["schemas"]["GraalVmInstallResultDto"];
+            dockerfile?: components["schemas"]["GraalVmInstallResultDto"];
+        };
+        FlywayActionRequest: {
+            beanName?: string;
+            confirm?: boolean;
+        };
+        FlywayActionResult: {
+            status?: string;
+            message?: string;
+            beanName?: string;
+            /** Format: int32 */
+            migrationsExecuted?: number;
+            schemasCleaned?: string[];
+            schemasDropped?: string[];
+            migrationPath?: string;
+            warnings?: string[];
+        };
+        ExceptionStatusUpdateRequest: {
+            status?: string;
+        };
+        ErrorContractLinkDto: {
+            entryId?: string;
+            component?: string;
+            componentSimpleName?: string;
+            method?: string;
+            scope?: string;
+            status?: string;
+            bodyCategory?: string;
+        };
+        ExceptionGroupDto: {
+            id?: string;
+            exceptionClassName?: string;
+            message?: string;
+            /** Format: int64 */
+            count?: number;
+            /** Format: int64 */
+            firstSeen?: number;
+            /** Format: int64 */
+            lastSeen?: number;
+            location?: string;
+            applicationException?: boolean;
+            lastThread?: string;
+            lastRequestMethod?: string;
+            lastRequestPath?: string;
+            lastHandler?: string;
+            lastSource?: string;
+            lastTraceId?: string;
+            status?: string;
+            /** Format: int64 */
+            regressionCount?: number;
+            errorContract?: components["schemas"]["ErrorContractLinkDto"];
+            lastRequestId?: string;
+            lastExecutionId?: string;
+        };
+        DismissedRulesDto: {
+            dismissed?: string[];
+        };
+        DismissedFindingDto: {
+            ruleId?: string;
+            identity?: string;
+            note?: string;
+        };
+        DismissedFindingsDto: {
+            dismissed?: components["schemas"]["DismissedFindingDto"][];
+            /** Format: int32 */
+            ignored?: number;
+            /** Format: int32 */
+            withoutNote?: number;
+            noteRequired?: boolean;
+        };
+        DevToolsRestartRequest: {
+            confirm?: boolean;
+        };
+        DevToolsActionResult: {
+            action?: string;
+            status?: string;
+            message?: string;
+        };
+        DevServiceRestartResult: {
+            id?: string;
+            status?: string;
+            message?: string;
+        };
+        DatabaseAdvisorDataSourceDto: {
+            name?: string;
+            product?: string;
+            dialect?: string;
+            identifierCase?: string;
+            status?: string;
+            message?: string;
+            /** Format: int32 */
+            tablesAnalyzed?: number;
+            truncated?: boolean;
+        };
+        DatabaseAdvisorDiagnosticDto: {
+            source?: string;
+            level?: string;
+            message?: string;
+        };
+        DatabaseAdvisorReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            dataSourceNames?: string[];
+            dataSources?: components["schemas"]["DatabaseAdvisorDataSourceDto"][];
+            /** Format: int32 */
+            tablesAnalyzed?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            /** Format: int32 */
+            rulesSkipped?: number;
+            /** Format: int32 */
+            rulesErrored?: number;
+            truncated?: boolean;
+            severityCounts?: components["schemas"]["DatabaseAdvisorSeverityCountDto"][];
+            scan?: components["schemas"]["DatabaseAdvisorScanStatusDto"];
+            results?: components["schemas"]["DatabaseAdvisorRuleResultDto"][];
+            diagnostics?: components["schemas"]["DatabaseAdvisorDiagnosticDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+            suppression?: components["schemas"]["AdvisorSuppressionDto"];
+        };
+        DatabaseAdvisorRuleResultDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            sampleViolations?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+            dismissed?: boolean;
+            /** Format: int32 */
+            suppressedCount?: number;
+        };
+        DatabaseAdvisorScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            tablesAnalyzed?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+        };
+        DatabaseAdvisorSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        CracFindingDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            occurrenceCount?: number;
+            sampleOccurrences?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+        };
+        CracGeneratedFileDto: {
+            name?: string;
+            content?: string;
+            installable?: boolean;
+            installPath?: string;
+        };
+        CracReadinessReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            runtime?: components["schemas"]["CracRuntimeStatusDto"];
+            basePackages?: string[];
+            /** Format: int32 */
+            classesAnalyzed?: number;
+            /** Format: int32 */
+            checksRun?: number;
+            /** Format: int32 */
+            findingsFound?: number;
+            severityCounts?: components["schemas"]["CracSeverityCountDto"][];
+            scan?: components["schemas"]["CracScanStatusDto"];
+            findings?: components["schemas"]["CracFindingDto"][];
+            warnings?: string[];
+            generatedFiles?: components["schemas"]["CracGeneratedFileDto"][];
+        };
+        CracRuntimeStatusDto: {
+            cracApiPresent?: boolean;
+            cracCapableJvm?: boolean;
+            jvmName?: string;
+            checkpointOnRefresh?: boolean;
+            checkpointTo?: string;
+            restoreFrom?: string;
+            cracJvmArgs?: string[];
+            summary?: string;
+            restoreCaveats?: string[];
+        };
+        CracScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            checksRun?: number;
+            /** Format: int32 */
+            classesAnalyzed?: number;
+            /** Format: int32 */
+            findingsFound?: number;
+        };
+        CracSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        CracInstallAllResultDto: {
+            installed?: boolean;
+            status?: string;
+            message?: string;
+            dockerfile?: components["schemas"]["CracInstallResultDto"];
+            entrypoint?: components["schemas"]["CracInstallResultDto"];
+        };
+        CracInstallResultDto: {
+            installed?: boolean;
+            status?: string;
+            message?: string;
+            path?: string;
+        };
+        ConfigOverrideRequest: {
+            name?: string;
+            value?: string;
+            persist?: boolean;
+        };
+        ConfigOverrideResult: {
+            name?: string;
+            value?: string;
+            previousValue?: string;
+            persisted?: boolean;
+            message?: string;
+        };
+        CodePathsProbeRequest: {
+            method?: string;
+            recordShapes?: boolean;
+        };
+        CodePathsProbeDto: {
+            id?: string;
+            method?: string;
+            className?: string;
+            methodName?: string;
+            descriptor?: string;
+            state?: string;
+            endReason?: string;
+            failure?: string;
+            removal?: string;
+            waitingForClass?: boolean;
+            async?: boolean;
+            /** Format: int32 */
+            maxInvocations?: number;
+            /** Format: int64 */
+            windowSeconds?: number;
+            requestedAt?: string;
+            endsAt?: string;
+            endedAt?: string;
+            /** Format: int32 */
+            invocations?: number;
+            /** Format: int32 */
+            recorded?: number;
+            /** Format: int32 */
+            dropped?: number;
+            hits?: components["schemas"]["CodePathsProbeHitDto"][];
+            recordShapes?: boolean;
+            shapesHiddenReason?: string;
+            /** Format: int32 */
+            shapesDropped?: number;
+        };
+        CodePathsProbeHitDto: {
+            time?: string;
+            /** Format: double */
+            durationMicros?: number;
+            threadKind?: string;
+            requestId?: string;
+            outcome?: string;
+            exceptionType?: string;
+            caller?: string;
+            arguments?: components["schemas"]["CodePathsValueShapeDto"][];
+            /** Format: int32 */
+            argumentsNotRecorded?: number;
+            returned?: components["schemas"]["CodePathsValueShapeDto"];
+            shapesIncomplete?: boolean;
+        };
+        CodePathsValueShapeDto: {
+            kind?: string;
+            declaredType?: string;
+            type?: string;
+            /** Format: int32 */
+            size?: number;
+            present?: boolean;
+            constant?: string;
+            withheld?: boolean;
+        };
+        CodePathsBaselineDto: {
+            source?: string;
+            /** Format: int64 */
+            capturedAt?: number;
+            /** Format: int64 */
+            generation?: number;
+            /** Format: int32 */
+            routes?: number;
+            /** Format: int64 */
+            settledTrees?: number;
+            postPinWindowActive?: boolean;
+            /** Format: int64 */
+            postPinWarmRequests?: number;
+            truncated?: boolean;
+        };
+        CodePathsExcludedMethodDto: {
+            method?: string;
+            reason?: string;
+        };
+        CodePathsMethodTimeDto: {
+            method?: string;
+            className?: string;
+            methodName?: string;
+            /** Format: double */
+            selfMillis?: number;
+            /** Format: double */
+            share?: number;
+        };
+        CodePathsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            status?: components["schemas"]["CodePathsStatusDto"];
+            routes?: components["schemas"]["CodePathsRouteDto"][];
+            excludedMethods?: components["schemas"]["CodePathsExcludedMethodDto"][];
+            limitations?: string[];
+            baseline?: components["schemas"]["CodePathsBaselineDto"];
+        };
+        CodePathsRouteDiffDto: {
+            status?: string;
+            /** Format: int64 */
+            baselineWarmRequests?: number;
+            /** Format: double */
+            baselineP50Millis?: number;
+            /** Format: double */
+            deltaP50Millis?: number;
+            /** Format: double */
+            deltaP50Percent?: number;
+            /** Format: double */
+            baselineMeanMillis?: number;
+            /** Format: double */
+            deltaMeanMillis?: number;
+            /** Format: double */
+            deltaMeanPercent?: number;
+            /** Format: double */
+            baselineP95Millis?: number;
+            /** Format: double */
+            deltaP95Millis?: number;
+        };
+        CodePathsRouteDto: {
+            route?: string;
+            /** Format: int64 */
+            warmRequests?: number;
+            /** Format: double */
+            firstRequestMillis?: number;
+            /** Format: double */
+            p50Millis?: number;
+            /** Format: double */
+            p95Millis?: number;
+            /** Format: double */
+            meanMillis?: number;
+            /** Format: double */
+            asyncMillis?: number;
+            assemblyOnly?: boolean;
+            /** Format: int32 */
+            nodes?: number;
+            topMethods?: components["schemas"]["CodePathsMethodTimeDto"][];
+            diff?: components["schemas"]["CodePathsRouteDiffDto"];
+        };
+        CodePathsStatusDto: {
+            /** Format: int64 */
+            generation?: number;
+            /** Format: int64 */
+            fragments?: number;
+            /** Format: int64 */
+            staleFragments?: number;
+            /** Format: int64 */
+            malformedFragments?: number;
+            /** Format: int64 */
+            settledTrees?: number;
+            /** Format: int64 */
+            routedTrees?: number;
+            /** Format: int64 */
+            unroutedTrees?: number;
+            /** Format: int32 */
+            routes?: number;
+            /** Format: int32 */
+            routeNodes?: number;
+            /** Format: int32 */
+            routeNodeBudget?: number;
+            /** Format: int64 */
+            foldedCalls?: number;
+        };
+        CacheClearRequest: {
+            managerName?: string;
+            cacheName?: string;
+            all?: boolean;
+            confirm?: boolean;
+        };
+        CacheClearResult: {
+            status?: string;
+            message?: string;
+            /** Format: int32 */
+            clearedCaches?: number;
+            caches?: string[];
+        };
+        ArchitectureReport: {
+            localOnly?: boolean;
+            disclaimer?: string;
+            basePackages?: string[];
+            /** Format: int32 */
+            classesAnalyzed?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+            severityCounts?: components["schemas"]["ArchitectureSeverityCountDto"][];
+            scan?: components["schemas"]["ArchitectureScanStatusDto"];
+            results?: components["schemas"]["ArchitectureRuleResultDto"][];
+            analysisErrors?: components["schemas"]["ArchitectureRuleResultDto"][];
+            evidence?: components["schemas"]["AdvisorEvidenceDto"];
+            violationDetails?: components["schemas"]["AdvisorViolationDetailsDto"];
+        };
+        ArchitectureRuleResultDto: {
+            id?: string;
+            name?: string;
+            category?: string;
+            severity?: string;
+            description?: string;
+            status?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            sampleViolations?: string[];
+            recommendation?: string;
+            learnMoreUrl?: string;
+            dismissed?: boolean;
+            sampleLocations?: components["schemas"]["AdvisorViolationLocationDto"][];
+        };
+        ArchitectureScanStatusDto: {
+            analyzer?: string;
+            status?: string;
+            message?: string;
+            /** Format: int64 */
+            scannedAt?: number;
+            /** Format: int32 */
+            rulesEvaluated?: number;
+            /** Format: int32 */
+            classesAnalyzed?: number;
+            /** Format: int32 */
+            violationsFound?: number;
+        };
+        ArchitectureSeverityCountDto: {
+            severity?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        ActivitySwitchRequest: {
+            confirm?: boolean;
+        };
+        ActivitySwitchResult: {
+            status?: string;
+            message?: string;
+            tableName?: string;
+        };
+        RuntimeJournalClearRequest: {
+            confirm?: boolean;
+        };
+        RuntimeJournalClearResult: {
+            status?: string;
+            message?: string;
+            /** Format: int32 */
+            clearedEvents?: number;
         };
         CreateProductRequest: {
             name: string;
             slug: string;
-            description: string;
+            description?: string;
             price: number;
             /** Format: int32 */
             stock?: number;
@@ -341,6 +6616,8 @@ export interface components {
             failureReason?: string;
             /** Format: date-time */
             createdAt?: string;
+            /** Format: int64 */
+            version?: number;
         };
         WebhookRequest: {
             /** Format: uuid */
@@ -377,6 +6654,8 @@ export interface components {
             /** Format: date-time */
             createdAt?: string;
             items?: components["schemas"]["Line"][];
+            /** Format: int64 */
+            version?: number;
         };
         AddCartItemRequest: {
             /** Format: uuid */
@@ -389,6 +6668,8 @@ export interface components {
             /** Format: int32 */
             itemCount?: number;
             total?: number;
+            /** Format: int64 */
+            version?: number;
         };
         RegisterRequest: {
             /** Format: email */
@@ -426,20 +6707,3221 @@ export interface components {
             read?: boolean;
             /** Format: date-time */
             createdAt?: string;
+            /** Format: int64 */
+            version?: number;
         };
         UpdateCartItemRequest: {
             /** Format: int32 */
             quantity?: number;
         };
-        Pageable: {
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            sort?: string[];
+        SseEmitter: {
+            /** Format: int64 */
+            timeout?: number;
         };
-        PageResponseProductResponse: {
-            content?: components["schemas"]["ProductResponse"][];
+        TraceSummaryDto: {
+            traceId?: string;
+            rootSpanName?: string;
+            httpPath?: string;
+            services?: string[];
+            /** Format: int64 */
+            startEpochNanos?: number;
+            /** Format: int64 */
+            endEpochNanos?: number;
+            /** Format: int64 */
+            durationNanos?: number;
+            /** Format: int32 */
+            spanCount?: number;
+            hasError?: boolean;
+            hasAi?: boolean;
+        };
+        TracesReport: {
+            enabled?: boolean;
+            /** Format: int32 */
+            retained?: number;
+            /** Format: int32 */
+            capacity?: number;
+            traces?: components["schemas"]["TraceSummaryDto"][];
+        };
+        SpanAttributeDto: {
+            key?: string;
+            type?: string;
+            value?: unknown;
+        };
+        SpanDto: {
+            traceId?: string;
+            spanId?: string;
+            parentSpanId?: string;
+            name?: string;
+            kind?: string;
+            serviceName?: string;
+            scope?: string;
+            /** Format: int64 */
+            startEpochNanos?: number;
+            /** Format: int64 */
+            endEpochNanos?: number;
+            /** Format: int64 */
+            durationNanos?: number;
+            statusCode?: string;
+            statusMessage?: string;
+            attributes?: components["schemas"]["SpanAttributeDto"][];
+            events?: components["schemas"]["SpanEventDto"][];
+        };
+        SpanEventDto: {
+            name?: string;
+            /** Format: int64 */
+            timeOffsetNanos?: number;
+            attributes?: components["schemas"]["SpanAttributeDto"][];
+        };
+        TraceDetailDto: {
+            traceId?: string;
+            spans?: components["schemas"]["SpanDto"][];
+        };
+        ThreadDumpReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int64 */
+            capturedAt?: number;
+            /** Format: int32 */
+            totalThreads?: number;
+            /** Format: int32 */
+            daemonThreads?: number;
+            /** Format: int32 */
+            peakThreads?: number;
+            /** Format: int64 */
+            startedThreadCount?: number;
+            virtualThreadsSupported?: boolean;
+            cpuTimeSupported?: boolean;
+            deadlockDetected?: boolean;
+            deadlockedThreadIds?: number[];
+            stateCounts?: components["schemas"]["ThreadStateCountDto"][];
+            threads?: components["schemas"]["ThreadInfoDto"][];
+            page?: components["schemas"]["PageMetadata"];
+            quality?: components["schemas"]["ThreadCaptureQuality"];
+            /** Format: int32 */
+            hiddenBootUiThreads?: number;
+        };
+        ThreadCaptureList: {
+            available?: boolean;
+            lowFootprint?: boolean;
+            /** Format: int64 */
+            retainedBytes?: number;
+            /** Format: int32 */
+            captureLimit?: number;
+            /** Format: int64 */
+            retainedByteLimit?: number;
+            /** Format: int32 */
+            observationSamples?: number;
+            /** Format: int32 */
+            maxObservationSamples?: number;
+            /** Format: int64 */
+            observationIntervalMillis?: number;
+            /** Format: int64 */
+            captureDeadlineMillis?: number;
+            observationId?: string;
+            captures?: components["schemas"]["ThreadCaptureSummary"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        ThreadCapturePage: {
+            captureId?: string;
+            threads?: components["schemas"]["CapturedThreadDto"][];
+            page?: components["schemas"]["PageMetadata"];
+            /** Format: int32 */
+            hiddenBootUiThreads?: number;
+        };
+        ThreadLockReport: {
+            captureId?: string;
+            id?: string;
+            identity?: string;
+            kind?: string;
+            owner?: components["schemas"]["CapturedThreadDto"];
+            waiters?: components["schemas"]["ThreadWaitDto"][];
+            page?: components["schemas"]["PageMetadata"];
+            limitations?: string[];
+        };
+        ThreadWaitDto: {
+            waiterId?: string;
+            ownerId?: string;
+            lockId?: string;
+            kind?: string;
+            identity?: string;
+            explanation?: string;
+        };
+        ThreadAnalysisReport: {
+            capture?: components["schemas"]["ThreadCaptureSummary"];
+            rootBlockers?: components["schemas"]["ThreadBlockerDto"][];
+            blockerPage?: components["schemas"]["PageMetadata"];
+            cycles?: components["schemas"]["ThreadCycleDto"][];
+            cyclePage?: components["schemas"]["PageMetadata"];
+            unresolvedWaits?: components["schemas"]["ThreadWaitDto"][];
+            unresolvedPage?: components["schemas"]["PageMetadata"];
+            stackGroups?: components["schemas"]["ThreadStackGroupDto"][];
+            groupPage?: components["schemas"]["PageMetadata"];
+        };
+        ThreadBlockerDto: {
+            observationId?: string;
+            /** Format: int64 */
+            threadId?: number;
+            name?: string;
+            /** Format: int32 */
+            directBlocked?: number;
+            /** Format: int32 */
+            transitiveBlocked?: number;
+            /** Format: int32 */
+            maxDepth?: number;
+            representativeFrame?: string;
+            partial?: boolean;
+            blockedObservationIds?: string[];
+            blockedListTruncated?: boolean;
+        };
+        ThreadCycleDto: {
+            source?: string;
+            /** Format: int32 */
+            participantCount?: number;
+            participantIds?: string[];
+            participantListTruncated?: boolean;
+            /** Format: int32 */
+            affectedCount?: number;
+            affectedObservationIds?: string[];
+            affectedListTruncated?: boolean;
+        };
+        ThreadStackGroupDto: {
+            id?: string;
+            representativeId?: string;
+            /** Format: int32 */
+            count?: number;
+            completeStacks?: boolean;
+            memberIds?: string[];
+            memberListTruncated?: boolean;
+            states?: components["schemas"]["ThreadStateCountDto"][];
+        };
+        StartupReport: {
+            steps?: components["schemas"]["StartupStepDto"][];
+        };
+        StartupStepDto: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            parentId?: number;
+            name?: string;
+            /** Format: int64 */
+            durationMs?: number;
+            tags?: components["schemas"]["TagDto"][];
+        };
+        TagDto: {
+            key?: string;
+            value?: string;
+        };
+        SqlAttributionBucketDto: {
+            /** Format: int64 */
+            executions?: number;
+            /** Format: double */
+            totalDurationMillis?: number;
+            /** Format: int64 */
+            errorCount?: number;
+            /** Format: double */
+            shareOfRetainedTimePercent?: number;
+            reason?: string;
+        };
+        SqlRouteAttributionDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            supportedCorrelations?: string[];
+            /** Format: int32 */
+            requestsConsidered?: number;
+            routes?: components["schemas"]["SqlRouteRankingDto"][];
+            routesTruncated?: boolean;
+            /** Format: int32 */
+            distinctRoutes?: number;
+            /** Format: int64 */
+            attributedExecutions?: number;
+            unattributed?: components["schemas"]["SqlAttributionBucketDto"];
+            ambiguous?: components["schemas"]["SqlAttributionBucketDto"];
+            notes?: string[];
+        };
+        SqlRouteRankingDto: {
+            id?: string;
+            method?: string;
+            route?: string;
+            routeSource?: string;
+            /** Format: int64 */
+            requests?: number;
+            /** Format: int64 */
+            executions?: number;
+            /** Format: double */
+            totalDurationMillis?: number;
+            /** Format: double */
+            maxDurationMillis?: number;
+            /** Format: double */
+            avgDurationMillis?: number;
+            /** Format: int64 */
+            errorCount?: number;
+            /** Format: int32 */
+            distinctStatements?: number;
+            /** Format: double */
+            shareOfRetainedTimePercent?: number;
+            /** Format: int64 */
+            traceCorrelated?: number;
+            /** Format: int64 */
+            threadCorrelated?: number;
+            /** Format: int64 */
+            timeWindowCorrelated?: number;
+            topStatements?: components["schemas"]["SqlRouteStatementDto"][];
+            topStatementsTruncated?: boolean;
+            entryIds?: number[];
+        };
+        SqlRouteStatementDto: {
+            statementId?: string;
+            sql?: string;
+            category?: string;
+            /** Format: int64 */
+            executions?: number;
+            /** Format: double */
+            totalDurationMillis?: number;
+            /** Format: double */
+            maxDurationMillis?: number;
+            /** Format: int64 */
+            errorCount?: number;
+        };
+        SqlStatementRankingDto: {
+            id?: string;
+            sql?: string;
+            category?: string;
+            /** Format: int64 */
+            executions?: number;
+            /** Format: double */
+            totalDurationMillis?: number;
+            /** Format: double */
+            maxDurationMillis?: number;
+            /** Format: double */
+            avgDurationMillis?: number;
+            /** Format: int64 */
+            errorCount?: number;
+            /** Format: double */
+            p50DurationMillis?: number;
+            /** Format: double */
+            p95DurationMillis?: number;
+            /** Format: double */
+            p99DurationMillis?: number;
+            /** Format: double */
+            shareOfRetainedTimePercent?: number;
+            topFor?: string[];
+            potentialNPlusOne?: boolean;
+            callSites?: string[];
+            entryIds?: number[];
+            entryIdsTruncated?: boolean;
+        };
+        SqlTraceInsightsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            capturing?: boolean;
+            window?: components["schemas"]["SqlTraceWindowDto"];
+            statements?: components["schemas"]["SqlStatementRankingDto"][];
+            /** Format: int32 */
+            topPerCriterion?: number;
+            statementsTruncated?: boolean;
+            /** Format: int32 */
+            distinctStatements?: number;
+            attribution?: components["schemas"]["SqlRouteAttributionDto"];
+            notes?: string[];
+        };
+        SqlTraceWindowDto: {
+            /** Format: int32 */
+            retainedStatements?: number;
+            /** Format: int32 */
+            bufferSize?: number;
+            /** Format: int64 */
+            evicted?: number;
+            /** Format: int64 */
+            totalCaptured?: number;
+            /** Format: int64 */
+            oldestTimestamp?: number;
+            /** Format: int64 */
+            newestTimestamp?: number;
+            /** Format: double */
+            totalDurationMillis?: number;
+        };
+        AdvisorRuleViolationsDto: {
+            scanId?: string;
+            ruleId?: string;
+            /** Format: int32 */
+            violationCount?: number;
+            /** Format: int32 */
+            retainedCount?: number;
+            truncated?: boolean;
+            violations?: string[];
+            page?: components["schemas"]["PageMetadata"];
+            locations?: components["schemas"]["AdvisorViolationLocationDto"][];
+            identities?: string[];
+            changes?: string[];
+            suppressed?: boolean[];
+            /** Format: int32 */
+            suppressedCount?: number;
+        };
+        SpringSecurityAuthDto: {
+            authenticationProviderTypes?: string[];
+            userDetailsServiceTypes?: string[];
+            configuredUsername?: string;
+        };
+        SpringSecurityFilterChainDto: {
+            /** Format: int32 */
+            order?: number;
+            requestMatcher?: string;
+            requestMatcherType?: string;
+            filters?: string[];
+            csrfEnabled?: boolean;
+            corsEnabled?: boolean;
+            sessionManagementPresent?: boolean;
+        };
+        SpringSecurityReport: {
+            springSecurityPresent?: boolean;
+            chains?: components["schemas"]["SpringSecurityFilterChainDto"][];
+            auth?: components["schemas"]["SpringSecurityAuthDto"];
+        };
+        SpringSecurityExplainDto: {
+            matched?: boolean;
+            bestEffort?: boolean;
+            /** Format: int32 */
+            chainIndex?: number;
+            matcherDescription?: string;
+            filters?: string[];
+        };
+        SpringSecurityEndpointDto: {
+            method?: string;
+            pattern?: string;
+            handler?: string;
+            secured?: boolean;
+            rule?: string;
+            roles?: string[];
+            /** Format: int32 */
+            chainIndex?: number;
+            matcherDescription?: string;
+            description?: string;
+            bestEffort?: boolean;
+        };
+        SpringSecurityEndpointsReport: {
+            springSecurityPresent?: boolean;
+            handlerMappingAvailable?: boolean;
+            /** Format: int32 */
+            total?: number;
+            endpoints?: components["schemas"]["SpringSecurityEndpointDto"][];
+        };
+        SideEffectsHookDto: {
+            id?: string;
+            type?: string;
+            present?: boolean;
+            transformed?: boolean;
+            selfTest?: string;
+            /** Format: int64 */
+            recorded?: number;
+        };
+        SideEffectsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            sensors?: components["schemas"]["SideEffectsSensorDto"][];
+            limitations?: string[];
+        };
+        SideEffectsSensorDto: {
+            id?: string;
+            group?: string;
+            label?: string;
+            state?: string;
+            reason?: string;
+            /** Format: int64 */
+            rows?: number;
+            /** Format: int64 */
+            occurrences?: number;
+            /** Format: int64 */
+            dropped?: number;
+            hooks?: components["schemas"]["SideEffectsHookDto"][];
+            toggle?: components["schemas"]["JavaAgentSensorToggleDto"];
+        };
+        SideEffectsRowDto: {
+            scope?: string;
+            attribution?: string;
+            sensor?: string;
+            kind?: string;
+            target?: string;
+            callSite?: string;
+            insideMethod?: string;
+            origin?: string;
+            location?: string;
+            /** Format: int64 */
+            count?: number;
+            /** Format: int64 */
+            failed?: number;
+            /** Format: int64 */
+            completed?: number;
+            /** Format: int64 */
+            nonZeroExits?: number;
+            /** Format: int32 */
+            lastExitStatus?: number;
+            /** Format: int64 */
+            totalMillis?: number;
+            /** Format: int64 */
+            maxMillis?: number;
+            /** Format: int64 */
+            firstSeen?: number;
+            /** Format: int64 */
+            lastSeen?: number;
+            exemplarRequestIds?: string[];
+            client?: string;
+            capture?: string;
+            capturedBy?: string;
+            /** Format: int64 */
+            leftRunning?: number;
+            /** Format: int64 */
+            requests?: number;
+            parameter?: string;
+            detail?: string;
+        };
+        SideEffectsSensorReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            sensor?: components["schemas"]["SideEffectsSensorDto"];
+            rows?: components["schemas"]["SideEffectsRowDto"][];
+            page?: components["schemas"]["PageMetadata"];
+            limitations?: string[];
+        };
+        SecurityLogDataDto: {
+            name?: string;
+            value?: string;
+            masked?: boolean;
+            truncated?: boolean;
+        };
+        SecurityLogEventDto: {
+            timestamp?: string;
+            principal?: string;
+            type?: string;
+            data?: components["schemas"]["SecurityLogDataDto"][];
+            traceId?: string;
+            requestId?: string;
+        };
+        SecurityLogTypeSummaryDto: {
+            type?: string;
+            /** Format: int32 */
+            count?: number;
+        };
+        SecurityLogsReport: {
+            auditEventsPresent?: boolean;
+            unavailableReason?: string;
+            /** Format: int32 */
+            maxLogs?: number;
+            typeSummaries?: components["schemas"]["SecurityLogTypeSummaryDto"][];
+            events?: components["schemas"]["SecurityLogEventDto"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        ScheduledReport: {
+            schedulingPresent?: boolean;
+            /** Format: int32 */
+            total?: number;
+            tasks?: components["schemas"]["ScheduledTaskDto"][];
+        };
+        ScheduledTaskDto: {
+            runnable?: string;
+            triggerType?: string;
+            expression?: string;
+            /** Format: int64 */
+            initialDelayMs?: number;
+            timeUnit?: string;
+        };
+        RuntimeInsightCheckDto: {
+            kind?: string;
+            title?: string;
+            status?: string;
+            /** Format: int64 */
+            eligibleRequests?: number;
+            /** Format: int32 */
+            findings?: number;
+            reason?: string;
+        };
+        RuntimeInsightCoverageDto: {
+            source?: string;
+            /** Format: int64 */
+            events?: number;
+            /** Format: int64 */
+            byRequestId?: number;
+            /** Format: int64 */
+            byExecutionId?: number;
+            /** Format: int64 */
+            byTraceId?: number;
+            /** Format: int64 */
+            unlinked?: number;
+            /** Format: int64 */
+            dropped?: number;
+        };
+        RuntimeInsightsReportDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            window?: components["schemas"]["RuntimeInsightsWindowDto"];
+            coverage?: components["schemas"]["RuntimeInsightCoverageDto"][];
+            checks?: components["schemas"]["RuntimeInsightCheckDto"][];
+            observations?: components["schemas"]["RuntimeObservationDto"][];
+            limitations?: string[];
+            notExercised?: string[];
+            /** Format: int32 */
+            notExercisedOmitted?: number;
+            exercisedOwnerCounts?: {
+                [key: string]: number;
+            };
+        };
+        RuntimeInsightsWindowDto: {
+            runId?: string;
+            /** Format: int64 */
+            firstEventAt?: number;
+            /** Format: int64 */
+            lastEventAt?: number;
+            /** Format: int32 */
+            retainedEvents?: number;
+            /** Format: int32 */
+            requests?: number;
+            /** Format: int64 */
+            evictedEvents?: number;
+            /** Format: int64 */
+            droppedEvents?: number;
+            /** Format: int64 */
+            recordingClears?: number;
+            captureInterrupted?: boolean;
+            /** Format: int64 */
+            unsampledRequests?: number;
+        };
+        RuntimeObservationDto: {
+            id?: string;
+            kind?: string;
+            subject?: string;
+            status?: string;
+            sentence?: string;
+            /** Format: int64 */
+            eligible?: number;
+            /** Format: int64 */
+            affected?: number;
+            minimumTier?: string;
+            whatToCheck?: string[];
+            exemplarRequestIds?: string[];
+            /** Format: int32 */
+            evidenceRows?: number;
+            limitations?: string[];
+            listed?: boolean;
+            unlistedReason?: string;
+        };
+        RuntimeObservationDetailDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            observation?: components["schemas"]["RuntimeObservationDto"];
+            columns?: string[];
+            rows?: components["schemas"]["RuntimeObservationRowDto"][];
+            /** Format: int64 */
+            truncated?: number;
+        };
+        RuntimeObservationRowDto: {
+            cells?: string[];
+        };
+        RuntimeChangeImpactDto: {
+            status?: string;
+            reason?: string;
+            symbol?: string;
+            node?: string;
+            candidates?: string[];
+            /** Format: int64 */
+            structuralReach?: number;
+            observed?: components["schemas"]["RuntimeImpactRouteDto"][];
+            /** Format: int32 */
+            observedTotal?: number;
+            notExercised?: components["schemas"]["RuntimeImpactRouteDto"][];
+            /** Format: int32 */
+            notExercisedTotal?: number;
+            sharedResources?: components["schemas"]["RuntimeImpactRouteDto"][];
+            /** Format: int32 */
+            sharedResourcesTotal?: number;
+            limitations?: string[];
+            notExercisedUndetermined?: boolean;
+            observedFrom?: string;
+            methods?: string[];
+            methodStatus?: string;
+            notObserved?: components["schemas"]["RuntimeImpactRouteDto"][];
+            /** Format: int32 */
+            notObservedTotal?: number;
+            next?: components["schemas"]["RuntimeNextStepDto"][];
+        };
+        RuntimeImpactRouteDto: {
+            route?: string;
+            /** Format: int64 */
+            requests?: number;
+            /** Format: int64 */
+            anonymous?: number;
+            /** Format: int64 */
+            errors?: number;
+            exemplarRequestIds?: string[];
+            reads?: string[];
+            writes?: string[];
+            shared?: string[];
+            check?: string;
+            /** Format: int64 */
+            executedRequests?: number;
+            partial?: boolean;
+        };
+        RuntimeNextStepDto: {
+            command?: string;
+            tool?: string;
+            arguments?: {
+                [key: string]: unknown;
+            };
+            why?: string;
+        };
+        RuntimeImpactSymbolDto: {
+            kind?: string;
+            name?: string;
+            type?: string;
+        };
+        RuntimeImpactSymbolsDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            query?: string;
+            symbols?: components["schemas"]["RuntimeImpactSymbolDto"][];
+            /** Format: int32 */
+            total?: number;
+        };
+        CodeInventoryChangeCountsDto: {
+            previousRun?: boolean;
+            note?: string;
+            /** Format: int32 */
+            changed?: number;
+            /** Format: int32 */
+            added?: number;
+            /** Format: int32 */
+            removed?: number;
+            /** Format: int32 */
+            executed?: number;
+            /** Format: int32 */
+            notExecuted?: number;
+            partial?: boolean;
+            scanStatus?: string;
+        };
+        RuntimeCodeChangeDto: {
+            key?: string;
+            className?: string;
+            name?: string;
+            descriptor?: string;
+            change?: string;
+            status?: string;
+            notTrackedReason?: string;
+            routes?: string[];
+            /** Format: int32 */
+            routesTotal?: number;
+            routesNote?: string;
+        };
+        RuntimeCodeChangesDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            counts?: components["schemas"]["CodeInventoryChangeCountsDto"];
+            methods?: components["schemas"]["RuntimeCodeChangeDto"][];
+            /** Format: int32 */
+            methodsTotal?: number;
+            limitations?: string[];
+        };
+        RuntimeRestartCostDto: {
+            status?: string;
+            reason?: string;
+            /** Format: double */
+            readyMsBefore?: number;
+            /** Format: double */
+            readyMsAfter?: number;
+            beans?: components["schemas"]["RuntimeRunChangeDto"][];
+        };
+        RuntimeRunChangeDto: {
+            kind?: string;
+            subject?: string;
+            detail?: string;
+            change?: string;
+            /** Format: double */
+            before?: number;
+            /** Format: double */
+            after?: number;
+            /** Format: int64 */
+            beforeSamples?: number;
+            /** Format: int64 */
+            afterSamples?: number;
+            sentence?: string;
+        };
+        RuntimeRunComparisonDto: {
+            status?: string;
+            reason?: string;
+            current?: components["schemas"]["RuntimeRunRefDto"];
+            previous?: components["schemas"]["RuntimeRunRefDto"];
+            runs?: components["schemas"]["RuntimeRunRefDto"][];
+            notComparableReasons?: string[];
+            behavior?: components["schemas"]["RuntimeRunChangeDto"][];
+            edges?: components["schemas"]["RuntimeRunChangeDto"][];
+            restartCost?: components["schemas"]["RuntimeRestartCostDto"];
+            latency?: components["schemas"]["RuntimeRunChangeDto"][];
+            limitations?: string[];
+            codeChanges?: components["schemas"]["RuntimeCodeChangesDto"];
+            sideEffects?: components["schemas"]["RuntimeSideEffectChangesDto"];
+        };
+        RuntimeRunRefDto: {
+            runId?: string;
+            /** Format: int32 */
+            ordinal?: number;
+            /** Format: int64 */
+            startedAt?: number;
+            /** Format: int64 */
+            endedAt?: number;
+            /** Format: int64 */
+            requests?: number;
+            source?: string;
+        };
+        RuntimeSideEffectChangeDto: {
+            sensor?: string;
+            kind?: string;
+            target?: string;
+            scope?: string;
+            owner?: string;
+            change?: string;
+            client?: string;
+            /** Format: int64 */
+            count?: number;
+            sentence?: string;
+        };
+        RuntimeSideEffectChangesDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            partial?: boolean;
+            sensors?: components["schemas"]["RuntimeSideEffectSensorDto"][];
+            changes?: components["schemas"]["RuntimeSideEffectChangeDto"][];
+            /** Format: int32 */
+            changesTotal?: number;
+            limitations?: string[];
+        };
+        RuntimeSideEffectSensorDto: {
+            sensor?: string;
+            status?: string;
+            reason?: string;
+            /** Format: int32 */
+            added?: number;
+            /** Format: int32 */
+            removed?: number;
+            /** Format: int32 */
+            notExercised?: number;
+        };
+        ErrorContractEntryDto: {
+            id?: string;
+            exceptionType?: string;
+            exceptionSimpleName?: string;
+            component?: string;
+            componentSimpleName?: string;
+            method?: string;
+            source?: string;
+            scope?: string;
+            scopeTarget?: string;
+            /** Format: int32 */
+            precedence?: number;
+            precedenceSource?: string;
+            status?: string;
+            statusSource?: string;
+            bodyCategory?: string;
+            bodyType?: string;
+            produces?: string[];
+        };
+        ErrorContractReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            handlerCount?: number;
+            /** Format: int32 */
+            componentCount?: number;
+            /** Format: int32 */
+            exceptionTypeCount?: number;
+            truncated?: boolean;
+            /** Format: int32 */
+            maxEntries?: number;
+            entries?: components["schemas"]["ErrorContractEntryDto"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        ConfigPropertyDto: {
+            name?: string;
+            value?: unknown;
+            source?: string;
+            origin?: string;
+            masked?: boolean;
+            override?: boolean;
+            description?: string;
+            defaultValue?: unknown;
+        };
+        ProfileSourceDto: {
+            sourceName?: string;
+            profile?: string;
+            properties?: components["schemas"]["ConfigPropertyDto"][];
+        };
+        ProfilesReport: {
+            activeProfiles?: string[];
+            profileSources?: components["schemas"]["ProfileSourceDto"][];
+        };
+        PentestSurfaceReport: {
+            localOnly?: boolean;
+            mode?: string;
+            safetyTier?: string;
+            /** Format: int32 */
+            totalRoutes?: number;
+            /** Format: int32 */
+            publicRoutes?: number;
+            /** Format: int32 */
+            restrictedRoutes?: number;
+            /** Format: int32 */
+            unknownAuthRoutes?: number;
+            /** Format: int32 */
+            unexercisedRoutes?: number;
+            truncated?: boolean;
+            routes?: components["schemas"]["PentestSurfaceRouteDto"][];
+            aiTools?: components["schemas"]["PentestSurfaceToolDto"][];
+            limitations?: string[];
+        };
+        PentestSurfaceRouteDto: {
+            method?: string;
+            pattern?: string;
+            handler?: string;
+            authentication?: string;
+            exercised?: boolean;
+            aiOrMcpSurface?: boolean;
+            tablesTouched?: string[];
+            outboundHosts?: string[];
+        };
+        PentestSurfaceToolDto: {
+            signature?: string;
+            methodAuthorized?: boolean;
+            sideEffects?: string;
+        };
+        PentestPersonasReport: {
+            localOnly?: boolean;
+            mode?: string;
+            personaMintingEnabled?: boolean;
+            personasFile?: string;
+            personasFilePresent?: boolean;
+            personas?: components["schemas"]["PentestPersonaDto"][];
+            limitations?: string[];
+        };
+        PanelDto: {
+            id?: string;
+            title?: string;
+            available?: boolean;
+            unavailableReason?: string;
+            enabled?: boolean;
+            readOnly?: boolean;
+            readOnlyReason?: string;
+        };
+        PanelsReport: {
+            platform?: string;
+            panels?: components["schemas"]["PanelDto"][];
+        };
+        ActivationStatus: {
+            enabled?: boolean;
+            localhostOnly?: boolean;
+            reason?: string;
+            warnings?: string[];
+        };
+        OverviewDto: {
+            bootUiVersion?: string;
+            applicationName?: string;
+            frameworkName?: string;
+            frameworkVersion?: string;
+            javaVersion?: string;
+            javaVendor?: string;
+            activeProfiles?: string[];
+            defaultProfiles?: string[];
+            webApplicationType?: string;
+            /** Format: int32 */
+            serverPort?: number;
+            /** Format: int32 */
+            managementPort?: number;
+            contextPath?: string;
+            /** Format: int64 */
+            startupTimeMillis?: number;
+            activation?: components["schemas"]["ActivationStatus"];
+            openApiUrl?: string;
+            run?: components["schemas"]["ApplicationRunDto"];
+        };
+        MetricAvailableTagDto: {
+            key?: string;
+            values?: string[];
+            truncated?: boolean;
+        };
+        MetricGroupDto: {
+            id?: string;
+            label?: string;
+            contributor?: string;
+            summary?: string;
+            interpretation?: string;
+            /** Format: int32 */
+            meterCount?: number;
+            /** Format: int32 */
+            describedMeterCount?: number;
+            families?: string[];
+            commonTagKeys?: string[];
+            baseUnits?: string[];
+        };
+        MetricMeterDto: {
+            name?: string;
+            description?: string;
+            baseUnit?: string;
+            type?: string;
+            availableTags?: components["schemas"]["MetricAvailableTagDto"][];
+            provenance?: components["schemas"]["MetricProvenanceDto"];
+        };
+        MetricProvenanceDto: {
+            groupId?: string;
+            groupLabel?: string;
+            contributor?: string;
+            familyId?: string;
+            familyLabel?: string;
+            classified?: boolean;
+            explanation?: string;
+            explanationSource?: string;
+            interpretation?: string;
+        };
+        MetricsReport: {
+            metricsAvailable?: boolean;
+            /** Format: int32 */
+            total?: number;
+            meters?: components["schemas"]["MetricMeterDto"][];
+            availableTypes?: string[];
+            page?: components["schemas"]["PageMetadata"];
+            groups?: components["schemas"]["MetricGroupDto"][];
+            catalogueVersion?: string;
+        };
+        MetricDetailDto: {
+            metricsAvailable?: boolean;
+            name?: string;
+            description?: string;
+            baseUnit?: string;
+            type?: string;
+            measurements?: components["schemas"]["MetricMeasurementDto"][];
+            availableTags?: components["schemas"]["MetricAvailableTagDto"][];
+            samples?: components["schemas"]["MetricSampleDto"][];
+            /** Format: int32 */
+            totalSamples?: number;
+            samplePage?: components["schemas"]["PageMetadata"];
+            samplesTruncated?: boolean;
+            provenance?: components["schemas"]["MetricProvenanceDto"];
+        };
+        MetricMeasurementDto: {
+            statistic?: string;
+            /** Format: double */
+            value?: number;
+        };
+        MetricSampleDto: {
+            tags?: components["schemas"]["MetricTagDto"][];
+            measurements?: components["schemas"]["MetricMeasurementDto"][];
+        };
+        MetricTagDto: {
+            key?: string;
+            value?: string;
+        };
+        ApplicationMappingsDescriptor: {
+            contexts?: {
+                [key: string]: components["schemas"]["ContextMappingsDescriptor"];
+            };
+        };
+        ContextMappingsDescriptor: {
+            mappings?: {
+                [key: string]: unknown;
+            };
+            parentId?: string;
+        };
+        MappingDto: {
+            method?: string;
+            pattern?: string;
+            handler?: string;
+            produces?: string;
+            consumes?: string;
+        };
+        MappingsReport: {
+            /** Format: int32 */
+            total?: number;
+            basePath?: string;
+            mappings?: components["schemas"]["MappingDto"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        LoggersReport: {
+            availableLevels?: string[];
+            loggers?: components["schemas"]["LoggerDto"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        LogLineDto: {
+            /** Format: int64 */
+            timestamp?: number;
+            level?: string;
+            logger?: string;
+            message?: string;
+            thread?: string;
+            messageOmitted?: boolean;
+        };
+        KubernetesMemoryRecommendationDto: {
+            /** Format: int64 */
+            requestMemoryBytes?: number;
+            /** Format: int64 */
+            limitMemoryBytes?: number;
+            /** Format: int64 */
+            burstableRequestMemoryBytes?: number;
+            /** Format: int64 */
+            currentSnapshotBytes?: number;
+            /** Format: int64 */
+            detectedContainerLimitBytes?: number;
+            requestMemory?: string;
+            limitMemory?: string;
+            burstableRequestMemory?: string;
+            currentSnapshotMemory?: string;
+            detectedContainerLimitMemory?: string;
+            qosClass?: string;
+            confidence?: string;
+            warnings?: string[];
+            yaml?: string;
+            /** Format: double */
+            maxRamPercentage?: number;
+            /** Format: double */
+            initialRamPercentage?: number;
+            javaToolOptions?: string;
+            burstableEnabled?: boolean;
+            healthProbesEnabled?: boolean;
+        };
+        LiveMemoryReport: {
+            heap?: components["schemas"]["MemoryPoolDto"];
+            nonHeap?: components["schemas"]["MemoryPoolDto"];
+            pools?: components["schemas"]["MemoryPoolDto"][];
+            jvmInputArguments?: string[];
+            suggestedJvmOptions?: string;
+            calculation?: components["schemas"]["MemoryCalculationDto"];
+            kubernetes?: components["schemas"]["KubernetesMemoryRecommendationDto"];
+        };
+        MemoryCalculationDto: {
+            /** Format: int64 */
+            totalMemoryBytes?: number;
+            /** Format: int64 */
+            heapBytes?: number;
+            /** Format: int64 */
+            metaspaceBytes?: number;
+            /** Format: int64 */
+            codeCacheBytes?: number;
+            /** Format: int64 */
+            directMemoryBytes?: number;
+            /** Format: int64 */
+            stackBytesPerThread?: number;
+            /** Format: int64 */
+            stackBytesTotal?: number;
+            /** Format: int64 */
+            headRoomBytes?: number;
+            /** Format: int64 */
+            fixedRegionsBytes?: number;
+            /** Format: int32 */
+            threadCount?: number;
+            /** Format: int32 */
+            loadedClasses?: number;
+            /** Format: int32 */
+            liveThreadCount?: number;
+            /** Format: int32 */
+            liveLoadedClassCount?: number;
+            /** Format: int32 */
+            headRoomPercent?: number;
+            virtualThreadsEnabled?: boolean;
+            virtualThreadsProperty?: string;
+            jvmOptions?: string;
+            valid?: boolean;
+            error?: string;
+        };
+        MemoryPoolDto: {
+            name?: string;
+            /** Format: int64 */
+            usedBytes?: number;
+            /** Format: int64 */
+            committedBytes?: number;
+            /** Format: int64 */
+            maxBytes?: number;
+            /** Format: int32 */
+            usedPercent?: number;
+        };
+        StartupCheckReport: {
+            applicable?: boolean;
+            notApplicableReason?: string;
+            signals?: components["schemas"]["StartupSignalsDto"];
+            findings?: components["schemas"]["StartupFindingDto"][];
+        };
+        StartupFindingDto: {
+            id?: string;
+            severity?: string;
+            title?: string;
+            evidence?: string;
+            suggestion?: string;
+            verification?: string;
+        };
+        StartupSignalsDto: {
+            /** Format: int32 */
+            jdkFeatureVersion?: number;
+            javaVendor?: string;
+            launchKind?: string;
+            nestedJarClassLoader?: boolean;
+            aotCacheRequested?: boolean;
+            sharedArchiveMapped?: boolean;
+            bootUiAgentAttached?: boolean;
+            garbageCollectors?: string[];
+            /** Format: int32 */
+            availableProcessors?: number;
+            /** Format: int64 */
+            maxHeapMb?: number;
+            /** Format: int64 */
+            jvmStartTime?: number;
+            /** Format: int64 */
+            uptimeMs?: number;
+            lazyInitialization?: boolean;
+            jspEngine?: boolean;
+            tldSkipPatternsConfigured?: boolean;
+            /** Format: int64 */
+            startupDurationMs?: number;
+        };
+        GcCandidateDto: {
+            id?: string;
+            name?: string;
+            status?: string;
+            currentCollector?: boolean;
+            requiresRestart?: boolean;
+            confidence?: string;
+            jvmFlags?: string[];
+            summary?: string;
+            tradeoffs?: string[];
+            evidence?: string[];
+            compatibilityNotes?: string[];
+        };
+        JvmDevelopmentAdviceDto: {
+            id?: string;
+            title?: string;
+            detail?: string;
+            jvmFlags?: string[];
+            applied?: boolean;
+        };
+        JvmMemoryPlanningNotesDto: {
+            budgetFeasible?: boolean;
+            infeasibilityReason?: string;
+            /** Format: int64 */
+            targetBudgetBytes?: number;
+            /** Format: int64 */
+            modeledReservedBytes?: number;
+            /** Format: int64 */
+            observedHeapUsedBytes?: number;
+            /** Format: int64 */
+            observedHeapCommittedBytes?: number;
+            /** Format: int64 */
+            observedHeapMaxBytes?: number;
+            /** Format: int64 */
+            observedMetaspaceUsedBytes?: number;
+            /** Format: int64 */
+            observedMetaspaceCommittedBytes?: number;
+            /** Format: int64 */
+            observedCodeCacheCommittedBytes?: number;
+            /** Format: int64 */
+            observedDirectBufferUsedBytes?: number;
+            /** Format: int64 */
+            cgroupLimitBytes?: number;
+            /** Format: int64 */
+            cgroupCurrentBytes?: number;
+            /** Format: int64 */
+            recommendedMinHeapBytes?: number;
+            /** Format: int64 */
+            recommendedMaxHeapBytes?: number;
+            heapRangeBasis?: string;
+            initialMaxHeapNote?: string;
+            metaspaceCapNote?: string;
+            kubernetesRequestsVsLimitsNote?: string;
+            accountingNotes?: string[];
+            warnings?: string[];
+        };
+        JvmRunComparisonDto: {
+            status?: string;
+            comparable?: boolean;
+            recommendedWinner?: string;
+            summary?: string;
+            baselineSource?: string;
+            baselineNote?: string;
+            previousRunId?: string;
+            currentRunId?: string;
+            previousCollector?: string;
+            currentCollector?: string;
+            /** Format: int64 */
+            previousMaxHeapBytes?: number;
+            /** Format: int64 */
+            currentMaxHeapBytes?: number;
+            /** Format: int64 */
+            previousUnits?: number;
+            /** Format: int64 */
+            currentUnits?: number;
+            /** Format: double */
+            routeMixDistance?: number;
+            metrics?: components["schemas"]["JvmRunMetricDeltaDto"][];
+            incomparabilityReasons?: string[];
+            limitations?: string[];
+        };
+        JvmRunMetricDeltaDto: {
+            metric?: string;
+            label?: string;
+            previousValue?: string;
+            currentValue?: string;
+            delta?: string;
+            assessment?: string;
+        };
+        JvmTuningAdvisorReport: {
+            status?: string;
+            unavailableReason?: string;
+            /** Format: int32 */
+            observedJavaFeatureVersion?: number;
+            observedJvmVendor?: string;
+            observedVmName?: string;
+            /** Format: int32 */
+            observedAvailableProcessors?: number;
+            /** Format: int32 */
+            targetJavaVersion?: number;
+            targetJvmVendor?: string;
+            /** Format: int32 */
+            targetCpuCores?: number;
+            /** Format: int64 */
+            targetMemoryBudgetMb?: number;
+            objective?: string;
+            /** Format: int64 */
+            latencySloMs?: number;
+            maskedJvmInputArguments?: string[];
+            memoryPlanning?: components["schemas"]["JvmMemoryPlanningNotesDto"];
+            workloadEvidence?: components["schemas"]["JvmWorkloadEvidenceDto"];
+            candidates?: components["schemas"]["GcCandidateDto"][];
+            runComparison?: components["schemas"]["JvmRunComparisonDto"];
+            guidance?: string[];
+            developmentAdvice?: components["schemas"]["JvmDevelopmentAdviceDto"][];
+        };
+        JvmWorkloadEvidenceDto: {
+            journalEnabled?: boolean;
+            runId?: string;
+            /** Format: int64 */
+            windowStartEpochMillis?: number;
+            /** Format: int64 */
+            windowEndEpochMillis?: number;
+            /** Format: int64 */
+            warmupMillis?: number;
+            steadyStateReached?: boolean;
+            windowQualificationNote?: string;
+            collectorFamily?: string;
+            collectorBeanNames?: string[];
+            generationalCollector?: boolean;
+            /** Format: int64 */
+            organicStwGcCount?: number;
+            /** Format: int64 */
+            organicStwGcTotalMillis?: number;
+            /** Format: int64 */
+            organicStwGcMaxMillis?: number;
+            /** Format: int64 */
+            organicStwGcP95Millis?: number;
+            /** Format: int64 */
+            concurrentCycleCount?: number;
+            /** Format: int64 */
+            concurrentCycleTotalMillis?: number;
+            /** Format: int64 */
+            diagnosticGcExcludedCount?: number;
+            /** Format: int64 */
+            unknownOriginGcCount?: number;
+            /** Format: int64 */
+            allocationStallCount?: number;
+            pauseQuantizationApplies?: boolean;
+            /** Format: int64 */
+            liveSetEstimateBytes?: number;
+            liveSetBasis?: string;
+            /** Format: int64 */
+            allocationRateBytesPerSec?: number;
+            /** Format: int64 */
+            steadyStateRequestCount?: number;
+            /** Format: int64 */
+            steadyStateErrorCount?: number;
+            /** Format: double */
+            requestThroughputPerSec?: number;
+            /** Format: int64 */
+            requestLatencyP50Micros?: number;
+            /** Format: int64 */
+            requestLatencyP95Micros?: number;
+            /** Format: int64 */
+            requestLatencyP99Micros?: number;
+            /** Format: int64 */
+            gcOverlappingRequestCount?: number;
+            /** Format: int32 */
+            livePlatformThreads?: number;
+            /** Format: int32 */
+            peakPlatformThreads?: number;
+            /** Format: double */
+            cgroupCpuQuotaCores?: number;
+            /** Format: int64 */
+            cgroupCpuPeriods?: number;
+            /** Format: int64 */
+            cgroupCpuThrottledPeriods?: number;
+            /** Format: int64 */
+            cgroupCpuThrottledMillis?: number;
+            /** Format: int64 */
+            cgroupMemoryOomEvents?: number;
+            jfrSessionAvailable?: boolean;
+            /** Format: int64 */
+            jfrCpuSamples?: number;
+            /** Format: int64 */
+            jfrAllocatedBytes?: number;
+            /** Format: int64 */
+            jfrPinnedEvents?: number;
+            unavailableSignals?: string[];
+            limitations?: string[];
+        };
+        HttpSessionAttributeDto: {
+            name?: string;
+            type?: string;
+            value?: string;
+            masked?: boolean;
+            truncated?: boolean;
+        };
+        HttpSessionDto: {
+            sessionKey?: string;
+            id?: string;
+            idMasked?: boolean;
+            current?: boolean;
+            /** Format: date-time */
+            creationTime?: string;
+            /** Format: date-time */
+            lastAccessedTime?: string;
+            /** Format: int64 */
+            idleSeconds?: number;
+            /** Format: int32 */
+            maxInactiveIntervalSeconds?: number;
+            /** Format: int32 */
+            attributeCount?: number;
+            attributes?: components["schemas"]["HttpSessionAttributeDto"][];
+        };
+        HttpSessionsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int32 */
+            totalSessions?: number;
+            /** Format: int32 */
+            returnedSessions?: number;
+            /** Format: int32 */
+            limit?: number;
+            limited?: boolean;
+            actionEnabled?: boolean;
+            valueExposure?: string;
+            sessions?: components["schemas"]["HttpSessionDto"][];
+        };
+        HttpExchangeDto: {
+            id?: string;
+            /** Format: date-time */
+            timestamp?: string;
+            method?: string;
+            path?: string;
+            query?: string;
+            uri?: string;
+            /** Format: int32 */
+            status?: number;
+            statusFamily?: string;
+            /** Format: int64 */
+            durationMs?: number;
+            /** Format: int64 */
+            responseSizeBytes?: number;
+            remoteAddress?: string;
+            principal?: string;
+            sessionId?: string;
+            traceId?: string;
+            requestHeaders?: components["schemas"]["HttpHeaderDto"][];
+            responseHeaders?: components["schemas"]["HttpHeaderDto"][];
+            route?: string;
+            routeSource?: string;
+            requestId?: string;
+        };
+        HttpExchangesReport: {
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            recorded?: number;
+            /** Format: int32 */
+            hiddenSelf?: number;
+            exchanges?: components["schemas"]["HttpExchangeDto"][];
+            page?: components["schemas"]["PageMetadata"];
+            unavailableReason?: string;
+            retention?: components["schemas"]["CaptureRetentionDto"];
+        };
+        HttpHeaderDto: {
+            name?: string;
+            values?: string[];
+            masked?: boolean;
+        };
+        HttpRouteDto: {
+            id?: string;
+            method?: string;
+            route?: string;
+            routeSource?: string;
+            /** Format: int64 */
+            requests?: number;
+            /** Format: int64 */
+            status2xx?: number;
+            /** Format: int64 */
+            status3xx?: number;
+            /** Format: int64 */
+            status4xx?: number;
+            /** Format: int64 */
+            status5xx?: number;
+            /** Format: int64 */
+            statusOther?: number;
+            /** Format: int64 */
+            errorCount?: number;
+            /** Format: int64 */
+            timedRequests?: number;
+            /** Format: int64 */
+            totalDurationMs?: number;
+            /** Format: double */
+            avgDurationMs?: number;
+            /** Format: int64 */
+            p50DurationMs?: number;
+            /** Format: int64 */
+            p95DurationMs?: number;
+            /** Format: int64 */
+            p99DurationMs?: number;
+            /** Format: int64 */
+            maxDurationMs?: number;
+            /** Format: double */
+            shareOfRetainedTimePercent?: number;
+            topFor?: string[];
+        };
+        HttpRouteWindowDto: {
+            /** Format: int32 */
+            retainedExchanges?: number;
+            /** Format: int32 */
+            bufferSize?: number;
+            /** Format: int64 */
+            evicted?: number;
+            /** Format: int32 */
+            hiddenSelfExchanges?: number;
+            /** Format: int32 */
+            summarizedExchanges?: number;
+            /** Format: int32 */
+            timedExchanges?: number;
+            /** Format: int64 */
+            oldestTimestamp?: number;
+            /** Format: int64 */
+            newestTimestamp?: number;
+            /** Format: int64 */
+            totalDurationMs?: number;
+        };
+        HttpRoutesReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            window?: components["schemas"]["HttpRouteWindowDto"];
+            routes?: components["schemas"]["HttpRouteDto"][];
+            /** Format: int32 */
+            topPerCriterion?: number;
+            routesTruncated?: boolean;
+            /** Format: int32 */
+            distinctRoutes?: number;
+            notes?: string[];
+        };
+        HealthNodeDto: {
+            name?: string;
+            status?: string;
+            details?: unknown;
+            components?: components["schemas"]["HealthNodeDto"][];
+            available?: boolean;
+            unavailableReason?: string;
+            guidanceReason?: string;
+            setup?: components["schemas"]["HealthSetupStepDto"][];
+        };
+        HealthSetupStepDto: {
+            title?: string;
+            description?: string;
+            snippets?: string[];
+        };
+        FlywayDatabaseDto: {
+            name?: string;
+            currentVersion?: string;
+            /** Format: int32 */
+            applied?: number;
+            /** Format: int32 */
+            pending?: number;
+            /** Format: int32 */
+            total?: number;
+            migrations?: components["schemas"]["FlywayMigrationDto"][];
+            migrateEnabled?: boolean;
+            migrateDisabledReason?: string;
+            cleanEnabled?: boolean;
+            cleanDisabledReason?: string;
+        };
+        FlywayMigrationDto: {
+            type?: string;
+            version?: string;
+            description?: string;
+            script?: string;
+            state?: string;
+            installedBy?: string;
+            installedOn?: string;
+            /** Format: int32 */
+            installedRank?: number;
+            /** Format: int32 */
+            executionTime?: number;
+            /** Format: int32 */
+            checksum?: number;
+        };
+        FlywayReport: {
+            flywayPresent?: boolean;
+            /** Format: int32 */
+            total?: number;
+            databases?: components["schemas"]["FlywayDatabaseDto"][];
+        };
+        FaultToleranceEventDto: {
+            id?: string;
+            /** Format: int64 */
+            timestamp?: number;
+            policyName?: string;
+            policyType?: string;
+            provider?: string;
+            target?: string;
+            outcome?: string;
+            /** Format: int32 */
+            attempt?: number;
+            /** Format: int64 */
+            durationMillis?: number;
+            failureCategory?: string;
+            state?: string;
+            traceId?: string;
+        };
+        FaultTolerancePolicyDto: {
+            name?: string;
+            type?: string;
+            provider?: string;
+            source?: string;
+            target?: string;
+            state?: string;
+            settings?: components["schemas"]["FaultTolerancePolicySettingDto"][];
+            metrics?: components["schemas"]["FaultTolerancePolicyMetricsDto"];
+        };
+        FaultTolerancePolicyMetricsDto: {
+            /** Format: int64 */
+            successfulCalls?: number;
+            /** Format: int64 */
+            failedCalls?: number;
+            /** Format: int64 */
+            retriedCalls?: number;
+            /** Format: int64 */
+            rejectedCalls?: number;
+            /** Format: int64 */
+            timeoutCalls?: number;
+            /** Format: int64 */
+            shortCircuitedCalls?: number;
+            /** Format: double */
+            failureRatePercent?: number;
+            /** Format: int64 */
+            bufferedCalls?: number;
+        };
+        FaultTolerancePolicySettingDto: {
+            name?: string;
+            value?: string;
+            provenance?: string;
+        };
+        FaultToleranceReport: {
+            faultTolerancePresent?: boolean;
+            unavailableReason?: string;
+            captureEnabled?: boolean;
+            providers?: string[];
+            /** Format: int32 */
+            totalPolicies?: number;
+            policies?: components["schemas"]["FaultTolerancePolicyDto"][];
+            policyCountsByType?: {
+                [key: string]: number;
+            };
+            events?: components["schemas"]["FaultToleranceEventDto"][];
+            /** Format: int32 */
+            maxEvents?: number;
+            warnings?: string[];
+        };
+        CaughtExceptionRowDto: {
+            id?: string;
+            route?: string;
+            ownerKind?: string;
+            siteClass?: string;
+            method?: string;
+            /** Format: int32 */
+            line?: number;
+            declaredTypes?: string[];
+            exceptionClass?: string;
+            family?: string;
+            /** Format: int64 */
+            occurrences?: number;
+            /** Format: int32 */
+            requests?: number;
+            /** Format: int64 */
+            rethrown?: number;
+            /** Format: int64 */
+            replaced?: number;
+            /** Format: int64 */
+            reported?: number;
+            /** Format: int64 */
+            logged?: number;
+            /** Format: int64 */
+            handedOn?: number;
+            /** Format: int64 */
+            reinterrupted?: number;
+            /** Format: int64 */
+            retried?: number;
+            /** Format: int64 */
+            notRethrownOrLogged?: number;
+            /** Format: int64 */
+            unknown?: number;
+            /** Format: int64 */
+            pending?: number;
+            /** Format: int64 */
+            counted?: number;
+            unknownReason?: string;
+            shapes?: string[];
+            finding?: boolean;
+            status?: string;
+            /** Format: int32 */
+            notRethrownOrLoggedRequests?: number;
+            /** Format: int32 */
+            minimumRequests?: number;
+            exemplarRequestId?: string;
+            /** Format: int64 */
+            firstSeen?: number;
+            /** Format: int64 */
+            lastSeen?: number;
+        };
+        CaughtExceptionsSummaryDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int64 */
+            occurrences?: number;
+            /** Format: int32 */
+            findings?: number;
+            /** Format: int32 */
+            insufficient?: number;
+            /** Format: int32 */
+            partial?: number;
+            /** Format: int64 */
+            settling?: number;
+            topFindings?: components["schemas"]["CaughtExceptionRowDto"][];
+        };
+        ExceptionsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int32 */
+            maxGroups?: number;
+            /** Format: int64 */
+            totalExceptions?: number;
+            groups?: components["schemas"]["ExceptionGroupDto"][];
+            caughtInCode?: components["schemas"]["CaughtExceptionsSummaryDto"];
+        };
+        BindingDiagnosticDto: {
+            targetType?: string;
+            fieldPath?: string;
+            reason?: string;
+        };
+        ExceptionCauseDto: {
+            exceptionClassName?: string;
+            message?: string;
+            frames?: components["schemas"]["ExceptionFrameDto"][];
+            /** Format: int32 */
+            commonFrames?: number;
+        };
+        ExceptionDetailDto: {
+            group?: components["schemas"]["ExceptionGroupDto"];
+            frames?: components["schemas"]["ExceptionFrameDto"][];
+            causes?: components["schemas"]["ExceptionCauseDto"][];
+            occurrences?: components["schemas"]["ExceptionOccurrenceDto"][];
+        };
+        ExceptionFrameDto: {
+            declaringClass?: string;
+            methodName?: string;
+            fileName?: string;
+            /** Format: int32 */
+            lineNumber?: number;
+            applicationFrame?: boolean;
+        };
+        ExceptionOccurrenceDto: {
+            /** Format: int64 */
+            timestamp?: number;
+            thread?: string;
+            requestMethod?: string;
+            requestPath?: string;
+            handler?: string;
+            source?: string;
+            traceId?: string;
+            requestId?: string;
+            executionId?: string;
+            bindingDiagnostics?: components["schemas"]["BindingDiagnosticDto"][];
+            bindingDiagnosticsTruncated?: boolean;
+        };
+        CaughtExceptionsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            limitations?: string[];
+            /** Format: int64 */
+            settling?: number;
+            /** Format: int64 */
+            occurrences?: number;
+            /** Format: int32 */
+            findings?: number;
+            /** Format: int32 */
+            insufficient?: number;
+            /** Format: int32 */
+            partial?: number;
+            rows?: components["schemas"]["CaughtExceptionRowDto"][];
+        };
+        EmailAttachmentDto: {
+            filename?: string;
+            contentType?: string;
+            /** Format: int64 */
+            sizeBytes?: number;
+        };
+        EmailMessageDto: {
+            id?: string;
+            /** Format: int64 */
+            timestamp?: number;
+            from?: string;
+            to?: string[];
+            cc?: string[];
+            bcc?: string[];
+            subject?: string;
+            textBody?: string;
+            htmlBody?: string;
+            attachments?: components["schemas"]["EmailAttachmentDto"][];
+            sent?: boolean;
+            traceId?: string;
+            thread?: string;
+            requestId?: string;
+        };
+        EmailsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            devTrapEnabled?: boolean;
+            /** Format: int32 */
+            maxEntries?: number;
+            /** Format: int32 */
+            total?: number;
+            messages?: components["schemas"]["EmailMessageDto"][];
+        };
+        DevToolsPropertyDefaultDto: {
+            name?: string;
+            value?: string;
+            masked?: boolean;
+            effective?: boolean;
+        };
+        DevToolsStatus: {
+            devToolsPresent?: boolean;
+            restartAvailable?: boolean;
+            restartUnavailableReason?: string;
+            restartPending?: boolean;
+            automaticRestartEnabled?: boolean;
+            automaticRestartReason?: string;
+            /** Format: int32 */
+            watchedClasspathEntries?: number;
+            /** Format: int64 */
+            pollIntervalMillis?: number;
+            /** Format: int64 */
+            quietPeriodMillis?: number;
+            triggerFile?: string;
+            triggerFileOmitted?: boolean;
+            logConditionEvaluationDelta?: boolean;
+            propertyDefaultsActive?: boolean;
+            propertyDefaultsReason?: string;
+            valuesOmitted?: boolean;
+            propertyDefaults?: components["schemas"]["DevToolsPropertyDefaultDto"][];
+        };
+        DevServiceDto: {
+            id?: string;
+            name?: string;
+            type?: string;
+            source?: string;
+            image?: string;
+            status?: string;
+            host?: string;
+            ports?: components["schemas"]["DevServicePortDto"][];
+            connectionDetails?: {
+                [key: string]: unknown;
+            };
+            restartable?: boolean;
+            logsAvailable?: boolean;
+            note?: string;
+        };
+        DevServicePortDto: {
+            /** Format: int32 */
+            containerPort?: number;
+            /** Format: int32 */
+            hostPort?: number;
+            protocol?: string;
+        };
+        DevServicesReport: {
+            dockerComposePresent?: boolean;
+            testcontainersPresent?: boolean;
+            /** Format: int64 */
+            snapshotTimestamp?: number;
+            /** Format: int32 */
+            total?: number;
+            services?: components["schemas"]["DevServiceDto"][];
+            warnings?: string[];
+        };
+        DevServiceLogReport: {
+            id?: string;
+            logs?: string;
+            truncated?: boolean;
+            /** Format: int32 */
+            maxBytes?: number;
+            logsOmitted?: boolean;
+        };
+        PoolSizingConfigurationDto: {
+            framework?: string;
+            mappingVerified?: boolean;
+            propertyKey?: string;
+            snippet?: string;
+            mappingNote?: string;
+            reloadRequirement?: string;
+        };
+        PoolSizingObservedDto: {
+            captureActive?: boolean;
+            staleOrIncomplete?: boolean;
+            /** Format: int64 */
+            completedCheckouts?: number;
+            /** Format: int32 */
+            inFlightCheckouts?: number;
+            /** Format: int32 */
+            poolTimeoutFailures?: number;
+            /** Format: int32 */
+            connectionErrors?: number;
+            /** Format: int32 */
+            unclassifiedFailures?: number;
+            /** Format: int32 */
+            peakActiveConnections?: number;
+            /** Format: int32 */
+            p99ActiveConnections?: number;
+            /** Format: double */
+            meanActiveConnections?: number;
+            /** Format: int32 */
+            peakQueuedWaiters?: number;
+            /** Format: int64 */
+            p99QueueWaitMs?: number;
+            /** Format: int64 */
+            maxTimeoutWaitMs?: number;
+            /** Format: int32 */
+            nonSqlHoldPercent?: number;
+            /** Format: int32 */
+            outboundCallHoldPercent?: number;
+            /** Format: int32 */
+            maxConcurrentConnectionsPerRequest?: number;
+        };
+        PoolSizingRecommendationDto: {
+            beanName?: string;
+            poolName?: string;
+            canonicalDataSource?: string;
+            implementation?: string;
+            /** Format: int32 */
+            currentMaximumPoolSize?: number;
+            /** Format: int32 */
+            currentMinimumIdle?: number;
+            /** Format: int64 */
+            connectionTimeoutMs?: number;
+            status?: string;
+            /** Format: int32 */
+            candidateMaximumPoolSize?: number;
+            candidateIsLowerBound?: boolean;
+            headline?: string;
+            explanation?: string;
+            runtimeInsightsObservationId?: string;
+            observed?: components["schemas"]["PoolSizingObservedDto"];
+            simulated?: components["schemas"]["PoolSizingSimulatedDto"];
+            configuration?: components["schemas"]["PoolSizingConfigurationDto"];
+            limitations?: string[];
+            validationSteps?: string[];
+        };
+        PoolSizingReportDto: {
+            poolLibraryPresent?: boolean;
+            framework?: string;
+            runtimeInsightsAvailable?: boolean;
+            /** Format: int32 */
+            total?: number;
+            pools?: components["schemas"]["PoolSizingRecommendationDto"][];
+        };
+        PoolSizingSimulatedDto: {
+            model?: string;
+            /** Format: int64 */
+            targetQueueWaitP99Ms?: number;
+            /** Format: int32 */
+            estimatedConnectionsForTarget?: number;
+            targetMet?: boolean;
+            lowerBound?: boolean;
+        };
+        HikariPoolDto: {
+            beanName?: string;
+            poolName?: string;
+            implementation?: string;
+            jdbcUrl?: string;
+            username?: string;
+            driverClassName?: string;
+            /** Format: int32 */
+            minimumIdle?: number;
+            /** Format: int32 */
+            maximumPoolSize?: number;
+            /** Format: int64 */
+            connectionTimeoutMs?: number;
+            /** Format: int64 */
+            idleTimeoutMs?: number;
+            /** Format: int64 */
+            maxLifetimeMs?: number;
+            /** Format: int64 */
+            validationTimeoutMs?: number;
+            /** Format: int64 */
+            keepaliveTimeMs?: number;
+            readOnly?: boolean;
+            autoCommit?: boolean;
+            available?: boolean;
+            unavailableReason?: string;
+            snapshot?: components["schemas"]["HikariPoolSnapshotDto"];
+        };
+        HikariPoolSnapshotDto: {
+            /** Format: int64 */
+            timestamp?: number;
+            /** Format: int32 */
+            active?: number;
+            /** Format: int32 */
+            idle?: number;
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            pending?: number;
+        };
+        HikariPoolsReport: {
+            poolLibraryPresent?: boolean;
+            /** Format: int32 */
+            total?: number;
+            pools?: components["schemas"]["HikariPoolDto"][];
+        };
+        RepositoriesReport: {
+            springDataPresent?: boolean;
+            /** Format: int32 */
+            total?: number;
+            repositories?: components["schemas"]["RepositoryDto"][];
+        };
+        RepositoryDto: {
+            beanName?: string;
+            repositoryInterface?: string;
+            domainType?: string;
+            idType?: string;
+            storeModule?: string;
+            customImplementation?: string;
+            /** Format: int32 */
+            queryMethodCount?: number;
+            /** Format: int32 */
+            fragmentCount?: number;
+        };
+        RepositoryDetailDto: {
+            beanName?: string;
+            repositoryInterface?: string;
+            domainType?: string;
+            idType?: string;
+            storeModule?: string;
+            customImplementation?: string;
+            methods?: components["schemas"]["RepositoryMethodDto"][];
+            fragments?: string[];
+        };
+        RepositoryMethodDto: {
+            name?: string;
+            signature?: string;
+            origin?: string;
+            query?: string;
+            nativeQuery?: boolean;
+            namedQuery?: string;
+        };
+        ConfigPropertySuggestionDto: {
+            name?: string;
+            type?: string;
+            description?: string;
+            defaultValue?: unknown;
+        };
+        ConfigReport: {
+            activeProfiles?: string[];
+            sources?: string[];
+            properties?: components["schemas"]["ConfigPropertyDto"][];
+            propertySuggestions?: components["schemas"]["ConfigPropertySuggestionDto"][];
+            page?: components["schemas"]["PageMetadata"];
+            /** Format: int32 */
+            overrideCount?: number;
+        };
+        ConditionCounts: {
+            /** Format: int32 */
+            positiveTotal?: number;
+            /** Format: int32 */
+            positiveMatched?: number;
+            /** Format: int32 */
+            negativeTotal?: number;
+            /** Format: int32 */
+            negativeMatched?: number;
+            /** Format: int32 */
+            unconditionalTotal?: number;
+            /** Format: int32 */
+            exclusionsTotal?: number;
+        };
+        ConditionEntry: {
+            autoConfigurationClass?: string;
+            condition?: string;
+            message?: string;
+            outcome?: string;
+        };
+        ConditionsReport: {
+            positiveMatches?: components["schemas"]["ConditionEntry"][];
+            negativeMatches?: components["schemas"]["ConditionEntry"][];
+            unconditionalClasses?: string[];
+            exclusions?: string[];
+            page?: components["schemas"]["PageMetadata"];
+            counts?: components["schemas"]["ConditionCounts"];
+        };
+        CodePathsCallsDto: {
+            kind?: string;
+            /** Format: double */
+            callsPerRequest?: number;
+            /** Format: double */
+            totalMillis?: number;
+        };
+        CodePathsMethodDto: {
+            method?: string;
+            callers?: string[];
+            routes?: string[];
+        };
+        CodePathsNodeDiffDto: {
+            status?: string;
+            /** Format: double */
+            baselineCallsPerRequest?: number;
+            /** Format: double */
+            deltaCallsPerRequest?: number;
+            /** Format: double */
+            baselineTotalMillis?: number;
+            /** Format: double */
+            deltaTotalMillis?: number;
+            /** Format: double */
+            deltaTotalPercent?: number;
+            /** Format: double */
+            baselineOwnMillis?: number;
+            /** Format: double */
+            deltaOwnMillis?: number;
+            /** Format: double */
+            deltaOwnPercent?: number;
+            /** Format: double */
+            baselineSelfMillis?: number;
+            /** Format: double */
+            deltaSelfMillis?: number;
+            /** Format: double */
+            deltaSelfPercent?: number;
+        };
+        CodePathsNodeDto: {
+            /** Format: int32 */
+            id?: number;
+            /** Format: int32 */
+            parent?: number;
+            /** Format: int32 */
+            depth?: number;
+            kind?: string;
+            method?: string;
+            className?: string;
+            methodName?: string;
+            phase?: string;
+            async?: boolean;
+            /** Format: int64 */
+            requests?: number;
+            /** Format: double */
+            callsPerRequest?: number;
+            /** Format: double */
+            totalMillis?: number;
+            /** Format: double */
+            selfMillis?: number;
+            /** Format: double */
+            share?: number;
+            /** Format: double */
+            p50Millis?: number;
+            /** Format: double */
+            p95Millis?: number;
+            /** Format: int32 */
+            children?: number;
+            calls?: components["schemas"]["CodePathsCallsDto"][];
+            /** Format: double */
+            ownMillis?: number;
+            diff?: components["schemas"]["CodePathsNodeDiffDto"];
+        };
+        CodePathsRouteTreeReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            route?: string;
+            found?: boolean;
+            assemblyOnly?: boolean;
+            /** Format: int64 */
+            warmRequests?: number;
+            /** Format: double */
+            firstRequestMillis?: number;
+            firstRequestId?: string;
+            /** Format: double */
+            ownMillis?: number;
+            /** Format: double */
+            handlerMillis?: number;
+            shareOf?: string;
+            /** Format: int32 */
+            depth?: number;
+            nodes?: components["schemas"]["CodePathsNodeDto"][];
+            methods?: components["schemas"]["CodePathsMethodDto"][];
+            exemplarRequestIds?: string[];
+            page?: components["schemas"]["PageMetadata"];
+            limitations?: string[];
+            baseline?: components["schemas"]["CodePathsBaselineDto"];
+            routeDiff?: components["schemas"]["CodePathsRouteDiffDto"];
+        };
+        CodePathsRequestTreeReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            requestId?: string;
+            found?: boolean;
+            route?: string;
+            assemblyOnly?: boolean;
+            /** Format: double */
+            ownMillis?: number;
+            /** Format: double */
+            asyncMillis?: number;
+            cut?: boolean;
+            /** Format: int64 */
+            droppedCalls?: number;
+            nodes?: components["schemas"]["CodePathsNodeDto"][];
+            topMethods?: components["schemas"]["CodePathsMethodTimeDto"][];
+            limitations?: string[];
+        };
+        CodePathsProbesReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int32 */
+            maxActive?: number;
+            /** Format: int32 */
+            maxInvocations?: number;
+            /** Format: int64 */
+            windowSeconds?: number;
+            probes?: components["schemas"]["CodePathsProbeDto"][];
+            limitations?: string[];
+            shapesAvailable?: boolean;
+            shapesUnavailableReason?: string;
+        };
+        CodePathsBeanEdgeDto: {
+            from?: string;
+            fromType?: string;
+            to?: string;
+            toType?: string;
+            declared?: boolean;
+            observed?: boolean;
+            /** Format: int64 */
+            calls?: number;
+            observable?: boolean;
+            unobservableReason?: string;
+        };
+        CodePathsBeansReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            beansAvailable?: boolean;
+            edges?: components["schemas"]["CodePathsBeanEdgeDto"][];
+            /** Format: int32 */
+            observedEdges?: number;
+            /** Format: int32 */
+            declaredEdges?: number;
+            /** Format: int32 */
+            notCalled?: number;
+            /** Format: int32 */
+            omitted?: number;
+            limitations?: string[];
+        };
+        CodeInventoryDependencyCountsDto: {
+            /** Format: int32 */
+            declared?: number;
+            /** Format: int32 */
+            loaded?: number;
+            /** Format: int32 */
+            loadedEarlier?: number;
+            /** Format: int32 */
+            notLoaded?: number;
+            /** Format: int32 */
+            undeclared?: number;
+            declaredReason?: string;
+        };
+        CodeInventoryMethodCountsDto: {
+            /** Format: int32 */
+            packages?: number;
+            /** Format: int32 */
+            classes?: number;
+            /** Format: int32 */
+            methods?: number;
+            /** Format: int32 */
+            tracked?: number;
+            /** Format: int32 */
+            executed?: number;
+            /** Format: int32 */
+            neverExecuted?: number;
+            /** Format: int32 */
+            notTracked?: number;
+            /** Format: int32 */
+            generated?: number;
+        };
+        CodeInventoryReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            run?: components["schemas"]["CodeInventoryRunDto"];
+            scan?: components["schemas"]["CodeInventoryScanDto"];
+            methods?: components["schemas"]["CodeInventoryMethodCountsDto"];
+            changes?: components["schemas"]["CodeInventoryChangeCountsDto"];
+            dependencies?: components["schemas"]["CodeInventoryDependencyCountsDto"];
+            limitations?: string[];
+            /** Format: int64 */
+            recordingClearedAt?: number;
+        };
+        CodeInventoryRunDto: {
+            /** Format: int64 */
+            generation?: number;
+            application?: string;
+            mode?: string;
+            /** Format: int64 */
+            claimedAtEpochMillis?: number;
+            /** Format: int64 */
+            readyAtEpochMillis?: number;
+            packages?: string[];
+        };
+        CodeInventoryScanDto: {
+            status?: string;
+            reason?: string;
+            /** Format: int32 */
+            roots?: number;
+            /** Format: int32 */
+            classes?: number;
+            /** Format: int32 */
+            reused?: number;
+            /** Format: int32 */
+            skipped?: number;
+            /** Format: int64 */
+            durationMillis?: number;
+        };
+        CodeInventoryClassDto: {
+            packageName?: string;
+            className?: string;
+            /** Format: int32 */
+            methods?: number;
+            /** Format: int32 */
+            executed?: number;
+            /** Format: int32 */
+            neverExecuted?: number;
+            /** Format: int32 */
+            notTracked?: number;
+            /** Format: int32 */
+            changed?: number;
+        };
+        CodeInventoryMethodDto: {
+            key?: string;
+            packageName?: string;
+            className?: string;
+            name?: string;
+            descriptor?: string;
+            status?: string;
+            notTrackedReason?: string;
+            change?: string;
+            firstRequestId?: string;
+            firstRoute?: string;
+            /** Format: int64 */
+            firstHitEpochMillis?: number;
+        };
+        CodeInventoryMethodsReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            packages?: components["schemas"]["CodeInventoryPackageDto"][];
+            classes?: components["schemas"]["CodeInventoryClassDto"][];
+            methods?: components["schemas"]["CodeInventoryMethodDto"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        CodeInventoryPackageDto: {
+            name?: string;
+            /** Format: int32 */
+            classes?: number;
+            /** Format: int32 */
+            methods?: number;
+            /** Format: int32 */
+            executed?: number;
+            /** Format: int32 */
+            neverExecuted?: number;
+            /** Format: int32 */
+            notTracked?: number;
+        };
+        CodeInventoryDependenciesReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            counts?: components["schemas"]["CodeInventoryDependencyCountsDto"];
+            dependencies?: components["schemas"]["CodeInventoryDependencyDto"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        CodeInventoryDependencyDto: {
+            jar?: string;
+            groupId?: string;
+            artifactId?: string;
+            version?: string;
+            declared?: boolean;
+            status?: string;
+            /** Format: int64 */
+            classesLoaded?: number;
+            /** Format: int64 */
+            classesLoadedTotal?: number;
+            loadedAt?: string;
+            /** Format: int64 */
+            firstLoadEpochMillis?: number;
+            firstRoute?: string;
+            firstRequestId?: string;
+        };
+        CodeInventoryChangesReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            counts?: components["schemas"]["CodeInventoryChangeCountsDto"];
+            changes?: components["schemas"]["CodeInventoryMethodDto"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        CliServerStatus: {
+            enabled?: boolean;
+            serverName?: string;
+            serverVersion?: string;
+            endpoint?: string;
+            /** Format: int32 */
+            maxResults?: number;
+            /** Format: int64 */
+            callCount?: number;
+            /** Format: int64 */
+            totalLatencyMillis?: number;
+            /** Format: int64 */
+            capacityRefusals?: number;
+            /** Format: int64 */
+            timeouts?: number;
+            /** Format: int32 */
+            toolCount?: number;
+            tools?: components["schemas"]["CliToolInfo"][];
+        };
+        CliToolInfo: {
+            name?: string;
+            command?: string;
+            description?: string;
+            panel?: string;
+            action?: boolean;
+            schema?: string;
+            arguments?: string[];
+            panelEnabled?: boolean;
+            panelReadOnly?: boolean;
+        };
+        CacheDto: {
+            managerName?: string;
+            name?: string;
+            nativeType?: string;
+            /** Format: int64 */
+            size?: number;
+            metrics?: components["schemas"]["CacheMetricsDto"];
+            opaque?: boolean;
+            opaqueReason?: string;
+            tiers?: components["schemas"]["CacheTierDto"][];
+            statistics?: components["schemas"]["CacheStatisticsDto"];
+        };
+        CacheManagerDto: {
+            name?: string;
+            type?: string;
+            noOp?: boolean;
+            composition?: string;
+            dynamicCaches?: string;
+            delegateTypes?: string[];
+            caches?: components["schemas"]["CacheDto"][];
+        };
+        CacheMetricsDto: {
+            available?: boolean;
+            /** Format: double */
+            hits?: number;
+            /** Format: double */
+            misses?: number;
+            /** Format: double */
+            hitRatio?: number;
+            /** Format: double */
+            puts?: number;
+            /** Format: double */
+            evictions?: number;
+            /** Format: double */
+            removals?: number;
+            /** Format: double */
+            size?: number;
+        };
+        CacheOperationDto: {
+            beanName?: string;
+            targetType?: string;
+            method?: string;
+            operation?: string;
+            caches?: string[];
+            key?: string;
+            condition?: string;
+            unless?: string;
+            allEntries?: boolean;
+            beforeInvocation?: boolean;
+        };
+        CacheReport: {
+            cacheAvailable?: boolean;
+            clearEnabled?: boolean;
+            /** Format: int32 */
+            managerCount?: number;
+            /** Format: int32 */
+            cacheCount?: number;
+            /** Format: int32 */
+            operationCount?: number;
+            /** Format: int32 */
+            tierCount?: number;
+            truncated?: boolean;
+            managers?: components["schemas"]["CacheManagerDto"][];
+            operations?: components["schemas"]["CacheOperationDto"][];
+            warnings?: string[];
+        };
+        CacheStatisticsDto: {
+            available?: boolean;
+            source?: string;
+            provider?: string;
+            scope?: string;
+            window?: string;
+            since?: string;
+            unavailableReason?: string;
+            /** Format: double */
+            requests?: number;
+            /** Format: double */
+            hits?: number;
+            /** Format: double */
+            misses?: number;
+            /** Format: double */
+            hitRatio?: number;
+            /** Format: double */
+            missRatio?: number;
+            /** Format: double */
+            puts?: number;
+            /** Format: double */
+            evictions?: number;
+            /** Format: double */
+            removals?: number;
+            /** Format: double */
+            loadSuccesses?: number;
+            /** Format: double */
+            loadFailures?: number;
+            /** Format: double */
+            size?: number;
+            ratioUnavailableReason?: string;
+        };
+        CacheTierDto: {
+            id?: string;
+            name?: string;
+            /** Format: int32 */
+            level?: number;
+            implementationType?: string;
+            locality?: string;
+            /** Format: int64 */
+            maximumSize?: number;
+            expiryPolicy?: string;
+            policyNote?: string;
+            statistics?: components["schemas"]["CacheStatisticsDto"];
+        };
+        BeanList: {
+            /** Format: int32 */
+            total?: number;
+            beans?: components["schemas"]["BeanSummary"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
+        BeanSummary: {
+            name?: string;
+            type?: string;
+            scope?: string;
+            resource?: string;
+            dependencies?: string[];
+            aliases?: string[];
+            classification?: string;
+        };
+        AiTokenBucketDto: {
+            /** Format: int64 */
+            epochMinute?: number;
+            /** Format: int64 */
+            inputTokens?: number;
+            /** Format: int64 */
+            outputTokens?: number;
+            /** Format: int32 */
+            callCount?: number;
+        };
+        AiTokenSeriesDto: {
+            /** Format: int32 */
+            minutes?: number;
+            buckets?: components["schemas"]["AiTokenBucketDto"][];
+        };
+        AiChatSummaryDto: {
+            traceId?: string;
+            spanId?: string;
+            /** Format: int64 */
+            startEpochNanos?: number;
+            /** Format: int64 */
+            durationNanos?: number;
+            provider?: string;
+            requestModel?: string;
+            responseModel?: string;
+            /** Format: int64 */
+            inputTokens?: number;
+            /** Format: int64 */
+            outputTokens?: number;
+            /** Format: int64 */
+            totalTokens?: number;
+            finishReason?: string;
+            statusCode?: string;
+            operation?: string;
+            /** Format: int32 */
+            toolCallCount?: number;
+            /** Format: int32 */
+            vectorOperationCount?: number;
+        };
+        AiOverviewDto: {
+            enabled?: boolean;
+            springAiDetected?: boolean;
+            langChain4jDetected?: boolean;
+            aiFrameworkDetected?: boolean;
+            /** Format: int32 */
+            totalChats?: number;
+            /** Format: int64 */
+            totalInputTokens?: number;
+            /** Format: int64 */
+            totalOutputTokens?: number;
+            tokensByModel?: {
+                [key: string]: number;
+            };
+            callsByModel?: {
+                [key: string]: number;
+            };
+            /** Format: int32 */
+            errorCount?: number;
+            /** Format: int64 */
+            averageDurationNanos?: number;
+            /** Format: int32 */
+            toolCallCount?: number;
+            /** Format: int32 */
+            vectorOperationCount?: number;
+            /** Format: int32 */
+            embeddingCount?: number;
+            recent?: components["schemas"]["AiChatSummaryDto"][];
+            contentBanner?: string;
+        };
+        AiChatDetailDto: {
+            summary?: components["schemas"]["AiChatSummaryDto"];
+            toolCalls?: components["schemas"]["AiToolCallDto"][];
+            vectorOperations?: components["schemas"]["AiVectorOpDto"][];
+            attributes?: components["schemas"]["SpanAttributeDto"][];
+            events?: components["schemas"]["SpanEventDto"][];
+            contentCaptured?: boolean;
+            contentBanner?: string;
+        };
+        AiToolCallDto: {
+            spanId?: string;
+            name?: string;
+            /** Format: int64 */
+            startEpochNanos?: number;
+            /** Format: int64 */
+            durationNanos?: number;
+            statusCode?: string;
+        };
+        AiVectorOpDto: {
+            spanId?: string;
+            operation?: string;
+            collectionName?: string;
+            /** Format: int64 */
+            startEpochNanos?: number;
+            /** Format: int64 */
+            durationNanos?: number;
+            statusCode?: string;
+        };
+        ActivityEntryDto: {
+            id?: string;
+            type?: string;
+            /** Format: int64 */
+            timestamp?: number;
+            severity?: string;
+            summary?: string;
+            detail?: string;
+            /** Format: int64 */
+            durationMs?: number;
+            correlationId?: string;
+            method?: string;
+            path?: string;
+            /** Format: int32 */
+            status?: number;
+            thread?: string;
+            profileable?: boolean;
+            parentId?: string;
+            securedPrincipal?: string;
+            sqlNPlusOneSuspected?: boolean;
+            badges?: string[];
+            exceptionGroupId?: string;
+        };
+        ActivityEntryOriginDto: {
+            entryId?: string;
+            namespace?: string;
+            application?: string;
+            run?: string;
+            instanceId?: string;
+            source?: string;
+            /** Format: int64 */
+            journalSequence?: number;
+            /** Format: int64 */
+            globalSequence?: number;
+        };
+        ActivityKpiDto: {
+            /** Format: double */
+            requestsPerMinute?: number;
+            /** Format: double */
+            errorRatePercent?: number;
+            /** Format: int64 */
+            p50LatencyMs?: number;
+            /** Format: int64 */
+            p95LatencyMs?: number;
+            slowestEndpoint?: string;
+            /** Format: int64 */
+            slowestEndpointMs?: number;
+            /** Format: int32 */
+            activeExceptionCount?: number;
+            /** Format: double */
+            sqlPerMinute?: number;
+            /** Format: int64 */
+            slowestQueryMs?: number;
+            healthStatus?: string;
+            /** Format: int64 */
+            heapUsedBytes?: number;
+            /** Format: int64 */
+            heapMaxBytes?: number;
+            /** Format: double */
+            cacheHitRatioPercent?: number;
+            /** Format: int32 */
+            scheduledTaskFailureCount?: number;
+            /** Format: double */
+            restCallErrorRatePercent?: number;
+            /** Format: int64 */
+            restCallP95LatencyMs?: number;
+            /** Format: int32 */
+            latencySampleCount?: number;
+            slowestEndpointRoute?: string;
+            slowestEndpointRouteId?: string;
+            slowestEndpointRouteSource?: string;
+        };
+        ActivityPageInfo: {
+            persistent?: boolean;
+            nextCursor?: string;
+            hasMore?: boolean;
+        };
+        ActivityPersistenceOptionDto: {
+            active?: boolean;
+            dataSourceAvailable?: boolean;
+            tableName?: string;
+        };
+        LiveActivityReport: {
+            available?: boolean;
+            entries?: components["schemas"]["ActivityEntryDto"][];
+            typeCounts?: {
+                [key: string]: number;
+            };
+            kpis?: components["schemas"]["ActivityKpiDto"];
+            sources?: string[];
+            warnings?: string[];
+            pageInfo?: components["schemas"]["ActivityPageInfo"];
+            persistenceOption?: components["schemas"]["ActivityPersistenceOptionDto"];
+            origins?: components["schemas"]["ActivityEntryOriginDto"][];
+        };
+        ServiceMapEdgeDto: {
+            id?: string;
+            fromId?: string;
+            toId?: string;
+            protocol?: string;
+            direction?: string;
+            /** Format: int32 */
+            interactions?: number;
+            /** Format: int32 */
+            failures?: number;
+            /** Format: int64 */
+            lastSeen?: number;
+            outcome?: string;
+            recentInteractions?: components["schemas"]["ServiceMapInteractionDto"][];
+        };
+        ServiceMapInteractionDto: {
+            id?: string;
+            /** Format: int64 */
+            timestamp?: number;
+            operation?: string;
+            outcome?: string;
+            /** Format: int64 */
+            durationMs?: number;
+            flowId?: string;
+        };
+        ServiceMapNodeDto: {
+            id?: string;
+            kind?: string;
+            protocol?: string;
+            label?: string;
+            detail?: string;
+            configured?: boolean;
+            observed?: boolean;
+            /** Format: int32 */
+            interactions?: number;
+            /** Format: int32 */
+            failures?: number;
+            /** Format: int32 */
+            distinctOperations?: number;
+            /** Format: int64 */
+            lastSeen?: number;
+            outcome?: string;
+            sourcePanelId?: string;
+            sourceRoute?: string;
+            sourceLabel?: string;
+            note?: string;
+        };
+        ServiceMapReport: {
+            available?: boolean;
+            unavailableReason?: string;
+            /** Format: int64 */
+            generatedAt?: number;
+            application?: components["schemas"]["ServiceMapNodeDto"];
+            nodes?: components["schemas"]["ServiceMapNodeDto"][];
+            edges?: components["schemas"]["ServiceMapEdgeDto"][];
+            truncation?: components["schemas"]["ServiceMapTruncationDto"];
+            sources?: string[];
+            warnings?: string[];
+        };
+        ServiceMapTruncationDto: {
+            truncated?: boolean;
+            /** Format: int32 */
+            dependencyLimit?: number;
+            /** Format: int32 */
+            dependenciesShown?: number;
+            /** Format: int32 */
+            dependenciesOmitted?: number;
+            /** Format: int32 */
+            interactionLimit?: number;
+        };
+        RuntimeResourcePointDto: {
+            /** Format: int64 */
+            epochMillis?: number;
+            /** Format: int64 */
+            sequence?: number;
+            /** Format: int64 */
+            intervalNanos?: number;
+            /** Format: int64 */
+            processCpuNanos?: number;
+            /** Format: int64 */
+            requestCpuNanos?: number;
+            /** Format: int64 */
+            internalCpuNanos?: number;
+            familyCpuNanos?: number[];
+            /** Format: int32 */
+            unreadThreads?: number;
+            /** Format: int64 */
+            heapUsedBytes?: number;
+            /** Format: int64 */
+            heapCommittedBytes?: number;
+            /** Format: int64 */
+            heapAfterGcBytes?: number;
+            /** Format: int64 */
+            allocatedBytes?: number;
+            /** Format: int32 */
+            liveThreads?: number;
+            /** Format: int32 */
+            daemonThreads?: number;
+        };
+        RuntimeResourceTotalsDto: {
+            /** Format: int64 */
+            sweeps?: number;
+            /** Format: int64 */
+            processCpuNanos?: number;
+            /** Format: int64 */
+            requestCpuNanos?: number;
+            /** Format: int64 */
+            internalCpuNanos?: number;
+            familyCpuNanos?: {
+                [key: string]: number;
+            };
+        };
+        RuntimeResourcesDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            families?: string[];
+            points?: components["schemas"]["RuntimeResourcePointDto"][];
+            totals?: components["schemas"]["RuntimeResourceTotalsDto"];
+        };
+        RequestProfileCacheAccessDto: {
+            /** Format: int64 */
+            timestamp?: number;
+            managerName?: string;
+            cacheName?: string;
+            operation?: string;
+            keyHash?: string;
+            thread?: string;
+        };
+        RequestProfileDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            request?: components["schemas"]["HttpExchangeDto"];
+            sql?: components["schemas"]["SqlTraceEntryDto"][];
+            sqlGroups?: components["schemas"]["SqlTraceGroupDto"][];
+            sqlCorrelationApproximate?: boolean;
+            exceptions?: components["schemas"]["RequestProfileExceptionDto"][];
+            security?: components["schemas"]["RequestProfileSecurityDto"][];
+            trace?: components["schemas"]["TraceDetailDto"];
+            timing?: components["schemas"]["RequestProfileTimingDto"];
+            notes?: string[];
+            restCalls?: components["schemas"]["RestClientTraceEntryDto"][];
+            cacheAccesses?: components["schemas"]["RequestProfileCacheAccessDto"][];
+            sections?: components["schemas"]["RequestProfileSectionDto"][];
+            correlationTiers?: components["schemas"]["RequestProfileTierDto"][];
+            approximate?: boolean;
+        };
+        RequestProfileExceptionDto: {
+            exceptionClassName?: string;
+            message?: string;
+            location?: string;
+            /** Format: int64 */
+            timestamp?: number;
+            thread?: string;
+            handler?: string;
+            source?: string;
+            exceptionGroupId?: string;
+            bindingDiagnostics?: components["schemas"]["BindingDiagnosticDto"][];
+            bindingDiagnosticsTruncated?: boolean;
+        };
+        RequestProfileSectionDto: {
+            type?: string;
+            available?: boolean;
+            unavailableReason?: string;
+            tier?: string;
+            childTiers?: string[];
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            truncated?: number;
+            /** Format: int32 */
+            ambiguous?: number;
+        };
+        RequestProfileSecurityDto: {
+            type?: string;
+            principal?: string;
+            /** Format: int64 */
+            timestamp?: number;
+            principalMatched?: boolean;
+            threadMatched?: boolean;
+        };
+        RequestProfileTierDto: {
+            tier?: string;
+            available?: boolean;
+            unavailableReason?: string;
+        };
+        RequestProfileTimingDto: {
+            /** Format: int64 */
+            totalMs?: number;
+            /** Format: double */
+            sqlMs?: number;
+            /** Format: int32 */
+            sqlCount?: number;
+            /** Format: double */
+            sqlPercent?: number;
+            /** Format: int32 */
+            restCallCount?: number;
+            /** Format: int64 */
+            restCallMs?: number;
+        };
+        RequestAuthorizationDto: {
+            target?: string;
+            subject?: string;
+            rule?: string;
+            authentication?: string;
+            granted?: boolean;
+            /** Format: int32 */
+            authorities?: number;
+            /** Format: int64 */
+            offsetMillis?: number;
+            /** Format: int64 */
+            durationMicros?: number;
+        };
+        RequestBaselineCandidateDto: {
+            requestId?: string;
+            /** Format: int64 */
+            startedAt?: number;
+            /** Format: int64 */
+            durationMicros?: number;
+            /** Format: int32 */
+            status?: number;
+        };
+        RequestBaselineDiffDto: {
+            baselineRequestId?: string;
+            /** Format: int64 */
+            baselineDurationMicros?: number;
+            /** Format: int64 */
+            routeP50Micros?: number;
+            /** Format: int64 */
+            durationDeltaMicros?: number;
+            /** Format: int32 */
+            sqlExecutionsDelta?: number;
+            /** Format: int64 */
+            sqlDurationMicrosDelta?: number;
+            /** Format: int64 */
+            connectionWaitMicrosDelta?: number;
+            /** Format: int32 */
+            cacheHitsDelta?: number;
+            /** Format: int32 */
+            cacheMissesDelta?: number;
+            /** Format: int32 */
+            restClientCallsDelta?: number;
+            /** Format: int64 */
+            restClientDurationMicrosDelta?: number;
+            /** Format: int32 */
+            ormFlushesDelta?: number;
+            /** Format: int32 */
+            ormAutoFlushesDelta?: number;
+            /** Format: int32 */
+            ormMaxEntitiesDelta?: number;
+            /** Format: int64 */
+            gcPausesTarget?: number;
+            /** Format: int64 */
+            gcPausesBaseline?: number;
+            distinctSqlShapesOnlyInTarget?: string[];
+            candidates?: components["schemas"]["RequestBaselineCandidateDto"][];
+        };
+        RequestGcPauseDto: {
+            collector?: string;
+            /** Format: int64 */
+            gcId?: number;
+            retained?: boolean;
+            /** Format: int64 */
+            offsetMillis?: number;
+            /** Format: int64 */
+            pauseMillis?: number;
+            cause?: string;
+        };
+        RequestHandoffDto: {
+            executionId?: string;
+            parentExecutionId?: string;
+            thread?: string;
+            /** Format: int64 */
+            startOffsetMicros?: number;
+            /** Format: int64 */
+            durationMicros?: number;
+            /** Format: int64 */
+            queuedMicros?: number;
+            taskClass?: string;
+            hook?: string;
+            failed?: boolean;
+            exceptionClass?: string;
+            afterResponse?: boolean;
+            /** Format: int64 */
+            afterResponseMicros?: number;
+            capped?: boolean;
+            /** Format: int32 */
+            sqlCount?: number;
+            /** Format: int32 */
+            restClientCount?: number;
+            /** Format: int32 */
+            messagingCount?: number;
+            /** Format: int64 */
+            allocatedBytes?: number;
+        };
+        RequestJournalProfileDto: {
+            available?: boolean;
+            unavailableReason?: string;
+            requestId?: string;
+            route?: string;
+            /** Format: int64 */
+            startedAt?: number;
+            /** Format: int64 */
+            durationMicros?: number;
+            /** Format: int32 */
+            status?: number;
+            resources?: components["schemas"]["RequestResourcesDto"];
+            timeline?: components["schemas"]["RequestTimelineItemDto"][];
+            gcPauses?: components["schemas"]["RequestGcPauseDto"][];
+            routeComparison?: components["schemas"]["RouteComparisonDto"];
+            touched?: components["schemas"]["TouchedResourcesDto"];
+            notes?: string[];
+            orm?: components["schemas"]["RequestOrmDto"];
+            handoffs?: components["schemas"]["RequestHandoffDto"][];
+            /** Format: int32 */
+            lateHandoffs?: number;
+            authorizations?: components["schemas"]["RequestAuthorizationDto"][];
+            baselineComparison?: components["schemas"]["RequestBaselineDiffDto"];
+        };
+        RequestOrmDto: {
+            /** Format: int32 */
+            sessions?: number;
+            /** Format: int32 */
+            statements?: number;
+            /** Format: int64 */
+            statementMicros?: number;
+            /** Format: int32 */
+            connectionAcquisitions?: number;
+            /** Format: int32 */
+            flushes?: number;
+            /** Format: int32 */
+            autoFlushes?: number;
+            /** Format: int64 */
+            flushMicros?: number;
+            /** Format: int64 */
+            autoFlushMicros?: number;
+            /** Format: int32 */
+            dirtyEntities?: number;
+            /** Format: int32 */
+            entitiesInContext?: number;
+            /** Format: int32 */
+            l2Hits?: number;
+            /** Format: int32 */
+            l2Misses?: number;
+            /** Format: int32 */
+            l2Puts?: number;
+        };
+        RequestResourcesDto: {
+            availability?: string;
+            unmeasuredReason?: string;
+            /** Format: int64 */
+            cpuNanos?: number;
+            /** Format: int64 */
+            allocatedBytes?: number;
+            /** Format: int32 */
+            segments?: number;
+            /** Format: int32 */
+            unmeasuredSegments?: number;
+            /** Format: int64 */
+            gcPauses?: number;
+            gcPausesTruncated?: boolean;
+        };
+        RequestTimelineItemDto: {
+            source?: string;
+            label?: string;
+            detail?: string;
+            /** Format: int64 */
+            offsetMillis?: number;
+            /** Format: int64 */
+            durationMicros?: number;
+            severity?: string;
+            thread?: string;
+            threadKind?: string;
+        };
+        RouteComparisonDto: {
+            route?: string;
+            /** Format: int64 */
+            requests?: number;
+            /** Format: int64 */
+            p50Micros?: number;
+            /** Format: int64 */
+            p95Micros?: number;
+            /** Format: int64 */
+            durationMicros?: number;
+            standing?: string;
+            /** Format: int32 */
+            minimumRequests?: number;
+        };
+        TouchedResourcesDto: {
+            tables?: string[];
+            dataSources?: string[];
+            transactions?: string[];
+            caches?: string[];
+            messages?: string[];
+            restCalls?: string[];
+            logTemplates?: string[];
+            models?: string[];
+        };
+        RuntimeAgentEvidenceDto: {
+            /** Format: int64 */
+            retainedBytes?: number;
+            /** Format: int64 */
+            maxBytes?: number;
+            stores?: components["schemas"]["RuntimeAgentEvidenceStoreDto"][];
+        };
+        RuntimeAgentEvidenceStoreDto: {
+            store?: string;
+            panel?: string;
+            visible?: boolean;
+            note?: string;
+            /** Format: int64 */
+            retainedBytes?: number;
+            /** Format: int64 */
+            maxBytes?: number;
+            counts?: {
+                [key: string]: number;
+            };
+        };
+        RuntimeJournalStatusDto: {
+            enabled?: boolean;
+            runId?: string;
+            /** Format: int32 */
+            retainedEvents?: number;
+            /** Format: int64 */
+            retainedBytes?: number;
+            /** Format: int32 */
+            maxEvents?: number;
+            /** Format: int64 */
+            maxBytes?: number;
+            /** Format: int32 */
+            reservedEvents?: number;
+            /** Format: int32 */
+            reservedCapacity?: number;
+            /** Format: int64 */
+            evictedEvents?: number;
+            bindingBound?: string;
+            /** Format: int64 */
+            oldestRetainedAt?: number;
+            /** Format: int32 */
+            queueDepth?: number;
+            /** Format: int32 */
+            queueCapacity?: number;
+            recorded?: {
+                [key: string]: number;
+            };
+            dropped?: {
+                [key: string]: number;
+            };
+            /** Format: int64 */
+            droppedEvents?: number;
+            previousRuns?: components["schemas"]["RuntimeRunSummaryDto"][];
+            previousRunsUnavailable?: string;
+            agentEvidence?: components["schemas"]["RuntimeAgentEvidenceDto"];
+            /** Format: int64 */
+            offloadedEvents?: number;
+            /** Format: int64 */
+            durableOffloadedThrough?: number;
+            durableCaptureActive?: boolean;
+            /** Format: int64 */
+            durableCaptureAccepted?: number;
+            /** Format: int32 */
+            durableCapturePending?: number;
+            /** Format: int64 */
+            durableCapturePendingBytes?: number;
+            /** Format: int64 */
+            durableCaptureDropped?: number;
+            /** Format: int64 */
+            durableCaptureQuarantined?: number;
+            /** Format: int64 */
+            durableCaptureWatermark?: number;
+            adaptiveSamplingActive?: boolean;
+            /** Format: int32 */
+            samplingThresholdPerSecond?: number;
+            /** Format: int64 */
+            sampledRequests?: number;
+            /** Format: int64 */
+            unsampledRequests?: number;
+        };
+        RuntimeRunSummaryDto: {
+            runId?: string;
+            /** Format: int32 */
+            ordinal?: number;
+            /** Format: int64 */
+            startedAt?: number;
+            /** Format: int64 */
+            endedAt?: number;
+            /** Format: int64 */
+            requests?: number;
+            /** Format: int64 */
+            failedRequests?: number;
+            /** Format: int64 */
+            events?: number;
+            /** Format: int32 */
+            summaryBytes?: number;
+            /** Format: int32 */
+            omittedEntries?: number;
+        };
+        PageResponseObject: {
+            content?: unknown[];
             /** Format: int32 */
             page?: number;
             /** Format: int32 */
@@ -484,9 +9966,285 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    get: {
+    getProduct: {
+        parameters: {
+            query?: {
+                /**
+                 * @description Comma-separated fields to return (default: all)
+                 * @example id,name,price,stock
+                 */
+                fields?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Product id */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Product found */
+            200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+            /** @description Invalid fields */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+            /** @description Product not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    updateProduct: {
         parameters: {
             query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                /** @description Product id */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProductRequest"];
+            };
+        };
+        responses: {
+            /** @description Product updated */
+            200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Product not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Precondition failed (stale version) */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Precondition required (missing If-Match) */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+        };
+    };
+    triage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: binary */
+                    body?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    clearTriage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: binary */
+                    body?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    scan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DependenciesReport"];
+                };
+            };
+        };
+    };
+    recording: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["TransactionRecordingRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TransactionReport"];
+                };
+            };
+        };
+    };
+    clear: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TransactionReport"];
+                };
+            };
+        };
+    };
+    observe: {
+        parameters: {
+            query?: {
+                includeBootUi?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ThreadObservationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadObservationReport"];
+                };
+            };
+        };
+    };
+    cancelObservation: {
+        parameters: {
+            query?: {
+                includeBootUi?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -501,25 +10259,19 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ProductResponse"];
+                    "*/*": components["schemas"]["ThreadObservationReport"];
                 };
             };
         };
     };
-    update: {
+    download: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                id: string;
-            };
+            path?: never;
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateProductRequest"];
-            };
-        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -527,20 +10279,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ProductResponse"];
+                    "*/*": string;
                 };
             };
         };
     };
-    list: {
+    captures: {
         parameters: {
-            query: {
-                q?: string;
-                category?: string;
-                minPrice?: number;
-                maxPrice?: number;
-                inStock?: boolean;
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                limit?: number;
             };
             header?: never;
             path?: never;
@@ -554,12 +10301,1713 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["PageResponseProductResponse"];
+                    "*/*": components["schemas"]["ThreadCaptureList"];
                 };
             };
         };
     };
-    create: {
+    capture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadCaptureSummary"];
+                };
+            };
+        };
+    };
+    export: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadCaptureArtifact"];
+                };
+            };
+        };
+    };
+    clearCaptures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        [key: string]: number;
+                    };
+                };
+            };
+        };
+    };
+    recording_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SqlTraceRecordingRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SqlTraceReport"];
+                };
+            };
+        };
+    };
+    clear_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SqlTraceReport"];
+                };
+            };
+        };
+    };
+    scan_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SpringReport"];
+                };
+            };
+        };
+    };
+    scan_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SecurityReport"];
+                };
+            };
+        };
+    };
+    resourceProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeResourceProfileDto"];
+                };
+            };
+        };
+    };
+    startResourceProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeResourceProfileDto"];
+                };
+            };
+        };
+    };
+    stopResourceProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeResourceProfileDto"];
+                };
+            };
+        };
+    };
+    pinResourceProfileBaseline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    clearResourceProfileBaseline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    recording_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RestClientTraceRecordingRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RestClientTraceReport"];
+                };
+            };
+        };
+    };
+    clear_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RestClientTraceReport"];
+                };
+            };
+        };
+    };
+    scan_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RestApiReport"];
+                };
+            };
+        };
+    };
+    read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PostgresInsightReport"];
+                };
+            };
+        };
+    };
+    stopTargets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestTargetCatalogStatusDto"];
+                };
+            };
+        };
+    };
+    startTargets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestTargetCatalogStatusDto"];
+                };
+            };
+        };
+    };
+    clearTargets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestTargetCatalogStatusDto"];
+                };
+            };
+        };
+    };
+    scan_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestingReport"];
+                };
+            };
+        };
+    };
+    retest: {
+        parameters: {
+            query?: {
+                id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestActiveReport"];
+                };
+            };
+        };
+    };
+    probe: {
+        parameters: {
+            query?: {
+                query?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestActiveReport"];
+                };
+            };
+        };
+    };
+    bolaReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestBolaReport"];
+                };
+            };
+        };
+    };
+    runBola: {
+        parameters: {
+            query?: {
+                query?: string;
+                limit?: number;
+                mode?: string;
+                recordedOnly?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestBolaReport"];
+                };
+            };
+        };
+    };
+    abort: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestStatusDto"];
+                };
+            };
+        };
+    };
+    receiveTraces: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/x-protobuf": string;
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    read_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OracleInsightReport"];
+                };
+            };
+        };
+    };
+    read_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MySqlInsightReport"];
+                };
+            };
+        };
+    };
+    scan_5: {
+        parameters: {
+            query: {
+                queryParameters: components["schemas"]["MultiValueMapStringString"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MemoryReport"];
+                };
+            };
+        };
+    };
+    getStream: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    rpc: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    toggle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ToggleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["McpServerStatus"];
+                };
+            };
+        };
+    };
+    setLevel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LevelUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LoggerDto"];
+                };
+            };
+        };
+    };
+    offload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MemoryOffloadReport"];
+                };
+            };
+        };
+    };
+    footprint: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LowFootprintStatus"];
+                };
+            };
+        };
+    };
+    setFootprint: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LowFootprintRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LowFootprintStatus"];
+                };
+            };
+        };
+    };
+    switchSensor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["JavaAgentSensorSwitchRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["JavaAgentReport"];
+                };
+            };
+        };
+    };
+    invalidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionKey: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["HttpSessionActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HttpSessionActionResult"];
+                };
+            };
+        };
+    };
+    clear_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sessionKey: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["HttpSessionActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HttpSessionActionResult"];
+                };
+            };
+        };
+    };
+    probe_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HttpProbeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HttpProbeResponse"];
+                };
+            };
+        };
+    };
+    scan_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HibernateReport"];
+                };
+            };
+        };
+    };
+    enable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HibernateStatisticsReport"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query: {
+                name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HeapDumpReport"];
+                };
+            };
+        };
+    };
+    capture_1: {
+        parameters: {
+            query?: {
+                live?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["HeapDumpCaptureRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HeapDumpReport"];
+                };
+            };
+        };
+    };
+    analyze: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HeapDumpReport"];
+                };
+            };
+        };
+    };
+    scan_7: {
+        parameters: {
+            query?: {
+                includeDependencies?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GraalVmReadinessReport"];
+                };
+            };
+        };
+    };
+    scanCancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GraalVmScanProgressDto"];
+                };
+            };
+        };
+    };
+    install: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GraalVmInstallResultDto"];
+                };
+            };
+        };
+    };
+    installAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GraalVmInstallAllResultDto"];
+                };
+            };
+        };
+    };
+    installDockerfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GraalVmInstallResultDto"];
+                };
+            };
+        };
+    };
+    migrate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["FlywayActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FlywayActionResult"];
+                };
+            };
+        };
+    };
+    clean: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["FlywayActionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FlywayActionResult"];
+                };
+            };
+        };
+    };
+    updateStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExceptionStatusUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExceptionGroupDto"];
+                };
+            };
+        };
+    };
+    dismiss: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DismissedRulesDto"];
+                };
+            };
+        };
+    };
+    restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DismissedRulesDto"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DismissedFindingsDto"];
+                };
+            };
+        };
+    };
+    dismiss_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DismissedFindingsDto"];
+                };
+            };
+        };
+    };
+    restore_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DismissedFindingsDto"];
+                };
+            };
+        };
+    };
+    restart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DevToolsRestartRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DevToolsActionResult"];
+                };
+            };
+        };
+    };
+    restart_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DevServiceRestartResult"];
+                };
+            };
+        };
+    };
+    scan_8: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DatabaseAdvisorReport"];
+                };
+            };
+        };
+    };
+    scan_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CracReadinessReport"];
+                };
+            };
+        };
+    };
+    installAll_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CracInstallAllResultDto"];
+                };
+            };
+        };
+    };
+    installEntrypoint: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CracInstallResultDto"];
+                };
+            };
+        };
+    };
+    installDockerfile_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CracInstallResultDto"];
+                };
+            };
+        };
+    };
+    put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigOverrideRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConfigOverrideResult"];
+                };
+            };
+        };
+    };
+    probes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsProbesReport"];
+                };
+            };
+        };
+    };
+    startProbe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CodePathsProbeRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsProbeDto"];
+                };
+            };
+        };
+    };
+    stopProbe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsProbeDto"];
+                };
+            };
+        };
+    };
+    pinBaseline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsReport"];
+                };
+            };
+        };
+    };
+    clearBaseline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsReport"];
+                };
+            };
+        };
+    };
+    invoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    clear_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CacheClearRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CacheClearResult"];
+                };
+            };
+        };
+    };
+    scan_10: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ArchitectureReport"];
+                };
+            };
+        };
+    };
+    useExistingDatasource: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ActivitySwitchRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ActivitySwitchResult"];
+                };
+            };
+        };
+    };
+    clearJournal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RuntimeJournalClearRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeJournalClearResult"];
+                };
+            };
+        };
+    };
+    searchProducts: {
+        parameters: {
+            query?: {
+                q?: string;
+                category?: string;
+                minPrice?: number;
+                maxPrice?: number;
+                inStock?: boolean;
+                /**
+                 * @description Comma-separated fields to return per item (default: all)
+                 * @example id,name,price
+                 */
+                fields?: string;
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Products page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseObject"];
+                };
+            };
+            /** @description Invalid request or fields */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseObject"];
+                };
+            };
+        };
+    };
+    createProduct: {
         parameters: {
             query?: never;
             header?: never;
@@ -572,8 +12020,44 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Created */
+            /** @description Product created */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -583,10 +12067,12 @@ export interface operations {
             };
         };
     };
-    simulate: {
+    simulatePayment: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "If-Match"?: string;
+            };
             path: {
                 paymentIntentId: string;
             };
@@ -598,8 +12084,64 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
+            /** @description Payment simulated */
             200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Payment not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Precondition failed (stale version) */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Precondition required (missing If-Match) */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -609,7 +12151,7 @@ export interface operations {
             };
         };
     };
-    webhook: {
+    handlePaymentWebhook: {
         parameters: {
             query?: never;
             header: {
@@ -635,10 +12177,15 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    listOrders: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path?: never;
@@ -657,7 +12204,7 @@ export interface operations {
             };
         };
     };
-    place: {
+    placeOrder: {
         parameters: {
             query?: never;
             header: {
@@ -672,28 +12219,6 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OrderResponse"];
-                };
-            };
-        };
-    };
-    cancel: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
             /** @description OK */
             200: {
                 headers: {
@@ -705,7 +12230,96 @@ export interface operations {
             };
         };
     };
-    add: {
+    cancelOrder: {
+        parameters: {
+            query?: never;
+            header?: {
+                "If-Match"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Order cancelled */
+            200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Order not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Business conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Precondition failed (stale version) */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Precondition required (missing If-Match) */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+        };
+    };
+    addCartItem: {
         parameters: {
             query?: never;
             header?: never;
@@ -729,7 +12343,7 @@ export interface operations {
             };
         };
     };
-    register: {
+    registerUser: {
         parameters: {
             query?: never;
             header?: never;
@@ -742,8 +12356,26 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Created */
+            /** @description User registered */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AuthResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AuthResponse"];
+                };
+            };
+            /** @description Email already exists */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -753,7 +12385,7 @@ export interface operations {
             };
         };
     };
-    login: {
+    loginUser: {
         parameters: {
             query?: never;
             header?: never;
@@ -766,8 +12398,17 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
+            /** @description Authenticated */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AuthResponse"];
+                };
+            };
+            /** @description Invalid credentials or request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -777,10 +12418,12 @@ export interface operations {
             };
         };
     };
-    markRead: {
+    markNotificationRead: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "If-Match"?: string;
+            };
             path: {
                 id: string;
             };
@@ -788,8 +12431,55 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description Notification updated */
             200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationResponse"];
+                };
+            };
+            /** @description Notification not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationResponse"];
+                };
+            };
+            /** @description Precondition failed (stale version) */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationResponse"];
+                };
+            };
+            /** @description Precondition required (missing If-Match) */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -799,10 +12489,12 @@ export interface operations {
             };
         };
     };
-    remove: {
+    removeCartItem: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "If-Match"?: string;
+            };
             path: {
                 productId: string;
             };
@@ -810,8 +12502,55 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description Cart updated */
             200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Cart item not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Precondition failed (stale version) */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Precondition required (missing If-Match) */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -821,10 +12560,12 @@ export interface operations {
             };
         };
     };
-    changeQuantity: {
+    changeCartItemQuantity: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "If-Match"?: string;
+            };
             path: {
                 productId: string;
             };
@@ -836,8 +12577,55 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
+            /** @description Cart updated */
             200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Cart item not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Precondition failed (stale version) */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Precondition required (missing If-Match) */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -847,12 +12635,112 @@ export interface operations {
             };
         };
     };
-    get_1: {
+    dependencies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DependenciesReport"];
+                };
+            };
+        };
+    };
+    trace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TransactionReport"];
+                };
+            };
+        };
+    };
+    stream: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TracesReport"];
+                };
+            };
+        };
+    };
+    clear_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    detail: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                paymentIntentId: string;
+                traceId: string;
             };
             cookie?: never;
         };
@@ -864,12 +12752,1712 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["PaymentResponse"];
+                    "*/*": components["schemas"]["TraceDetailDto"];
                 };
             };
         };
     };
-    get_2: {
+    threads: {
+        parameters: {
+            query?: {
+                q?: string;
+                state?: string;
+                offset?: number;
+                limit?: number;
+                includeBootUi?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadDumpReport"];
+                };
+            };
+        };
+    };
+    observation: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+                includeBootUi?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadObservationReport"];
+                };
+            };
+        };
+    };
+    capturedThreads: {
+        parameters: {
+            query?: {
+                q?: string;
+                state?: string;
+                sort?: string;
+                direction?: string;
+                offset?: number;
+                limit?: number;
+                includeBootUi?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadCapturePage"];
+                };
+            };
+        };
+    };
+    thread: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                observationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CapturedThreadDto"];
+                };
+            };
+        };
+    };
+    lock: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+                lockId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadLockReport"];
+                };
+            };
+        };
+    };
+    analysis: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadAnalysisReport"];
+                };
+            };
+        };
+    };
+    analysis_1: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ThreadAnalysisReport"];
+                };
+            };
+        };
+    };
+    startup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StartupReport"];
+                };
+            };
+        };
+    };
+    trace_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SqlTraceReport"];
+                };
+            };
+        };
+    };
+    stream_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    insights: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SqlTraceInsightsReport"];
+                };
+            };
+        };
+    };
+    spring: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SpringReport"];
+                };
+            };
+        };
+    };
+    violations: {
+        parameters: {
+            query?: {
+                scanId?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdvisorRuleViolationsDto"];
+                };
+            };
+        };
+    };
+    security: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SpringSecurityReport"];
+                };
+            };
+        };
+    };
+    explain: {
+        parameters: {
+            query?: {
+                method?: string;
+                path?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SpringSecurityExplainDto"];
+                };
+            };
+        };
+    };
+    endpoints: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SpringSecurityEndpointsReport"];
+                };
+            };
+        };
+    };
+    report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SideEffectsReport"];
+                };
+            };
+        };
+    };
+    sensor: {
+        parameters: {
+            query?: {
+                sensor?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SideEffectsSensorReport"];
+                };
+            };
+        };
+    };
+    security_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SecurityReport"];
+                };
+            };
+        };
+    };
+    violations_1: {
+        parameters: {
+            query?: {
+                scanId?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdvisorRuleViolationsDto"];
+                };
+            };
+        };
+    };
+    logs: {
+        parameters: {
+            query?: {
+                principal?: string;
+                type?: string;
+                after?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SecurityLogsReport"];
+                };
+            };
+        };
+    };
+    stream_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    scheduled: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ScheduledReport"];
+                };
+            };
+        };
+    };
+    report_1: {
+        parameters: {
+            query?: {
+                namespace?: string;
+                application?: string;
+                run?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeInsightsReportDto"];
+                };
+            };
+        };
+    };
+    insight: {
+        parameters: {
+            query?: {
+                namespace?: string;
+                application?: string;
+                run?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeObservationDetailDto"];
+                };
+            };
+        };
+    };
+    impact: {
+        parameters: {
+            query?: {
+                symbol?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeChangeImpactDto"];
+                };
+            };
+        };
+    };
+    impactSymbols: {
+        parameters: {
+            query?: {
+                query?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeImpactSymbolsDto"];
+                };
+            };
+        };
+    };
+    comparison: {
+        parameters: {
+            query?: {
+                run?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeRunComparisonDto"];
+                };
+            };
+        };
+    };
+    trace_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RestClientTraceReport"];
+                };
+            };
+        };
+    };
+    stream_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    restApi: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RestApiReport"];
+                };
+            };
+        };
+    };
+    violations_2: {
+        parameters: {
+            query?: {
+                scanId?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdvisorRuleViolationsDto"];
+                };
+            };
+        };
+    };
+    errorContract: {
+        parameters: {
+            query?: {
+                q?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ErrorContractReport"];
+                };
+            };
+        };
+    };
+    profiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProfilesReport"];
+                };
+            };
+        };
+    };
+    postgresql: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PostgresInsightReport"];
+                };
+            };
+        };
+    };
+    pentesting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestingReport"];
+                };
+            };
+        };
+    };
+    targets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestTargetCatalogStatusDto"];
+                };
+            };
+        };
+    };
+    surface: {
+        parameters: {
+            query?: {
+                query?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestSurfaceReport"];
+                };
+            };
+        };
+    };
+    status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestStatusDto"];
+                };
+            };
+        };
+    };
+    personas: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestPersonasReport"];
+                };
+            };
+        };
+    };
+    findings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PentestActiveReport"];
+                };
+            };
+        };
+    };
+    panels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PanelsReport"];
+                };
+            };
+        };
+    };
+    overview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OverviewDto"];
+                };
+            };
+        };
+    };
+    report_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OracleInsightReport"];
+                };
+            };
+        };
+    };
+    report_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MySqlInsightReport"];
+                };
+            };
+        };
+    };
+    metrics: {
+        parameters: {
+            query?: {
+                q?: string;
+                type?: string;
+                group?: string;
+                provenance?: string;
+                explanation?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MetricsReport"];
+                };
+            };
+        };
+    };
+    metric: {
+        parameters: {
+            query?: {
+                name?: string;
+                tag?: string[];
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MetricDetailDto"];
+                };
+            };
+        };
+    };
+    memory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MemoryReport"];
+                };
+            };
+        };
+    };
+    violations_3: {
+        parameters: {
+            query?: {
+                scanId?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdvisorRuleViolationsDto"];
+                };
+            };
+        };
+    };
+    status_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["McpServerStatus"];
+                };
+            };
+        };
+    };
+    mappings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApplicationMappingsDescriptor"];
+                };
+            };
+        };
+    };
+    flatMappings: {
+        parameters: {
+            query?: {
+                q?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MappingsReport"];
+                };
+            };
+        };
+    };
+    loggers: {
+        parameters: {
+            query?: {
+                q?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LoggersReport"];
+                };
+            };
+        };
+    };
+    stream_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    recent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LogLineDto"][];
+                };
+            };
+        };
+    };
+    memory_1: {
+        parameters: {
+            query?: {
+                totalMemoryMb?: number;
+                threadCount?: number;
+                headRoomPercent?: number;
+                kubernetesBurstableEnabled?: boolean;
+                kubernetesActuatorEnabled?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LiveMemoryReport"];
+                };
+            };
+        };
+    };
+    jvmTuning: {
+        parameters: {
+            query?: {
+                totalMemoryMb?: number;
+                threadCount?: number;
+                headRoomPercent?: number;
+                kubernetesBurstableEnabled?: boolean;
+                kubernetesActuatorEnabled?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LiveMemoryReport"];
+                };
+            };
+        };
+    };
+    startupCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StartupCheckReport"];
+                };
+            };
+        };
+    };
+    advisor: {
+        parameters: {
+            query?: {
+                targetJavaVersion?: string;
+                targetJvmVendor?: string;
+                cpuCores?: string;
+                memoryBudgetMb?: string;
+                objective?: string;
+                latencySloMs?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["JvmTuningAdvisorReport"];
+                };
+            };
+        };
+    };
+    report_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["JavaAgentReport"];
+                };
+            };
+        };
+    };
+    sessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HttpSessionsReport"];
+                };
+            };
+        };
+    };
+    exchanges: {
+        parameters: {
+            query?: {
+                q?: string;
+                method?: string;
+                statusClass?: string;
+                route?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HttpExchangesReport"];
+                };
+            };
+        };
+    };
+    routes: {
+        parameters: {
+            query?: {
+                limit?: number;
+                route?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HttpRoutesReport"];
+                };
+            };
+        };
+    };
+    hibernate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HibernateReport"];
+                };
+            };
+        };
+    };
+    violations_4: {
+        parameters: {
+            query?: {
+                scanId?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdvisorRuleViolationsDto"];
+                };
+            };
+        };
+    };
+    statistics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HibernateStatisticsReport"];
+                };
+            };
+        };
+    };
+    report_5: {
+        parameters: {
+            query?: {
+                filter?: string;
+                smartFilter?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HeapDumpReport"];
+                };
+            };
+        };
+    };
+    download_1: {
+        parameters: {
+            query: {
+                name: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    health: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HealthNodeDto"];
+                };
+            };
+        };
+    };
+    graalvm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GraalVmReadinessReport"];
+                };
+            };
+        };
+    };
+    progress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GraalVmScanProgressDto"];
+                };
+            };
+        };
+    };
+    metadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    dockerfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+        };
+    };
+    migrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FlywayReport"];
+                };
+            };
+        };
+    };
+    faultTolerance: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["FaultToleranceReport"];
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ExceptionsReport"];
+                };
+            };
+        };
+    };
+    clear_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    detail_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -886,15 +14474,1178 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "*/*": components["schemas"]["ExceptionDetailDto"];
+                };
+            };
+        };
+    };
+    stream_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    caught: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CaughtExceptionsReport"];
+                };
+            };
+        };
+    };
+    list_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmailsReport"];
+                };
+            };
+        };
+    };
+    clear_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    detail_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmailMessageDto"];
+                };
+            };
+        };
+    };
+    download_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    list_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DismissedRulesDto"];
+                };
+            };
+        };
+    };
+    status_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DevToolsStatus"];
+                };
+            };
+        };
+    };
+    list_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DevServicesReport"];
+                };
+            };
+        };
+    };
+    logs_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DevServiceLogReport"];
+                };
+            };
+        };
+    };
+    sizing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PoolSizingReportDto"];
+                };
+            };
+        };
+    };
+    pools: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HikariPoolsReport"];
+                };
+            };
+        };
+    };
+    snapshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["HikariPoolSnapshotDto"];
+                };
+            };
+        };
+    };
+    databaseAdvisor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DatabaseAdvisorReport"];
+                };
+            };
+        };
+    };
+    violations_5: {
+        parameters: {
+            query?: {
+                scanId?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdvisorRuleViolationsDto"];
+                };
+            };
+        };
+    };
+    repositories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepositoriesReport"];
+                };
+            };
+        };
+    };
+    repository: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RepositoryDetailDto"];
+                };
+            };
+        };
+    };
+    crac: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CracReadinessReport"];
+                };
+            };
+        };
+    };
+    entrypoint: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+        };
+    };
+    dockerfile_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+        };
+    };
+    list_6: {
+        parameters: {
+            query?: {
+                q?: string;
+                source?: string;
+                overridesOnly?: boolean;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConfigReport"];
+                };
+            };
+        };
+    };
+    conditions: {
+        parameters: {
+            query?: {
+                q?: string;
+                outcome?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ConditionsReport"];
+                };
+            };
+        };
+    };
+    report_6: {
+        parameters: {
+            query?: {
+                compare?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsReport"];
+                };
+            };
+        };
+    };
+    route: {
+        parameters: {
+            query?: {
+                route?: string;
+                depth?: number;
+                offset?: number;
+                limit?: number;
+                compare?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsRouteTreeReport"];
+                };
+            };
+        };
+    };
+    request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsRequestTreeReport"];
+                };
+            };
+        };
+    };
+    probe_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsProbeDto"];
+                };
+            };
+        };
+    };
+    deleteProbe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsProbeDto"];
+                };
+            };
+        };
+    };
+    beans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodePathsBeansReport"];
+                };
+            };
+        };
+    };
+    report_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodeInventoryReport"];
+                };
+            };
+        };
+    };
+    methods: {
+        parameters: {
+            query?: {
+                package?: string;
+                class?: string;
+                status?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodeInventoryMethodsReport"];
+                };
+            };
+        };
+    };
+    dependencies_1: {
+        parameters: {
+            query?: {
+                status?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodeInventoryDependenciesReport"];
+                };
+            };
+        };
+    };
+    changes: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CodeInventoryChangesReport"];
+                };
+            };
+        };
+    };
+    status_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CliServerStatus"];
+                };
+            };
+        };
+    };
+    springCache: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CacheReport"];
+                };
+            };
+        };
+    };
+    beans_1: {
+        parameters: {
+            query?: {
+                q?: string;
+                classification?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BeanList"];
+                };
+            };
+        };
+    };
+    architecture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ArchitectureReport"];
+                };
+            };
+        };
+    };
+    violations_6: {
+        parameters: {
+            query?: {
+                scanId?: string;
+                offset?: string;
+                limit?: string;
+            };
+            header?: never;
+            path: {
+                ruleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdvisorRuleViolationsDto"];
+                };
+            };
+        };
+    };
+    tokens: {
+        parameters: {
+            query?: {
+                minutes?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AiTokenSeriesDto"];
+                };
+            };
+        };
+    };
+    overview_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AiOverviewDto"];
+                };
+            };
+        };
+    };
+    chats: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AiChatSummaryDto"][];
+                };
+            };
+        };
+    };
+    chatDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spanId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AiChatDetailDto"];
+                };
+            };
+        };
+    };
+    activity: {
+        parameters: {
+            query?: {
+                type?: string;
+                severity?: string;
+                since?: number;
+                limit?: number;
+                q?: string;
+                until?: number;
+                cursor?: string;
+                pageSize?: number;
+                source?: string;
+                route?: string;
+                namespace?: string;
+                application?: string;
+                instance?: string;
+                run?: string;
+                requestId?: string;
+                noRequest?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["LiveActivityReport"];
+                };
+            };
+        };
+    };
+    stream_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["SseEmitter"];
+                };
+            };
+        };
+    };
+    serviceMap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ServiceMapReport"];
+                };
+            };
+        };
+    };
+    resources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeResourcesDto"];
+                };
+            };
+        };
+    };
+    request_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RequestProfileDto"];
+                };
+            };
+        };
+    };
+    requestJournal: {
+        parameters: {
+            query?: {
+                compareWith?: string;
+                namespace?: string;
+                application?: string;
+                run?: string;
+                instance?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RequestJournalProfileDto"];
+                };
+            };
+        };
+    };
+    journal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RuntimeJournalStatusDto"];
+                };
+            };
+        };
+    };
+    getPaymentIntent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paymentIntentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Payment intent found */
+            200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+            /** @description Payment not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentResponse"];
+                };
+            };
+        };
+    };
+    getOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Order found */
+            200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderResponse"];
+                };
+            };
+            /** @description Order not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
                     "*/*": components["schemas"]["OrderResponse"];
                 };
             };
         };
     };
-    list_2: {
+    listNotifications: {
         parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description The size of the page to be returned */
+                size?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
             };
             header?: never;
             path?: never;
@@ -913,7 +15664,7 @@ export interface operations {
             };
         };
     };
-    unreadCount: {
+    getUnreadNotificationsCount: {
         parameters: {
             query?: never;
             header?: never;
@@ -935,7 +15686,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    listCategories: {
         parameters: {
             query?: never;
             header?: never;
@@ -944,7 +15695,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description Categories list */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -955,7 +15706,7 @@ export interface operations {
             };
         };
     };
-    get_3: {
+    getCart: {
         parameters: {
             query?: never;
             header?: never;
@@ -964,8 +15715,19 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description Cart found */
             200: {
+                headers: {
+                    /** @description Current resource version */
+                    ETag?: unknown;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CartResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -975,7 +15737,7 @@ export interface operations {
             };
         };
     };
-    clear: {
+    getCurrentUser: {
         parameters: {
             query?: never;
             header?: never;
@@ -984,20 +15746,33 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description Current user */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "*/*": components["schemas"]["UserResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UserResponse"];
+                };
             };
         };
     };
-    me: {
+    delete_1: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                name: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -1008,7 +15783,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["UserResponse"];
+                    "*/*": components["schemas"]["ConfigOverrideResult"];
                 };
             };
         };

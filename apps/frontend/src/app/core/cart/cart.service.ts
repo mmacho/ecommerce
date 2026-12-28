@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Service, computed, inject, signal } from '@angular/core';
+import type { Observable } from 'rxjs';
+import { defer, tap, throwError } from 'rxjs';
 import { apiUrl } from '../api/api';
 import type { Cart } from '../api/models';
 
 /** Signal-based cart store shared by the shell badge, catalog, cart and checkout. */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CartService {
   private readonly http = inject(HttpClient);
   private readonly cartState = signal<Cart | null>(null);
@@ -28,24 +29,50 @@ export class CartService {
   }
 
   changeQuantity(productId: string, quantity: number): Observable<Cart> {
-    return this.http
-      .patch<Cart>(apiUrl(`/api/cart/items/${productId}`), { quantity })
-      .pipe(tap((cart) => this.cartState.set(cart)));
+    return defer(() => {
+      const version = this.requiredVersion();
+      if (version === null) {
+        return throwError(() => new Error('Cart version unavailable. Reload cart and retry.'));
+      }
+      return this.http
+        .patch<Cart>(apiUrl(`/api/cart/items/${productId}`), { quantity }, this.ifMatch(version))
+        .pipe(tap((cart) => this.cartState.set(cart)));
+    });
   }
 
   remove(productId: string): Observable<Cart> {
-    return this.http
-      .delete<Cart>(apiUrl(`/api/cart/items/${productId}`))
-      .pipe(tap((cart) => this.cartState.set(cart)));
+    return defer(() => {
+      const version = this.requiredVersion();
+      if (version === null) {
+        return throwError(() => new Error('Cart version unavailable. Reload cart and retry.'));
+      }
+      return this.http
+        .delete<Cart>(apiUrl(`/api/cart/items/${productId}`), this.ifMatch(version))
+        .pipe(tap((cart) => this.cartState.set(cart)));
+    });
   }
 
-  clear(): void {
-    this.http.delete<void>(apiUrl('/api/cart')).subscribe({
-      next: () => this.cartState.set({ items: [], itemCount: 0, total: 0 }),
+  clear(): Observable<void> {
+    return defer(() => {
+      const version = this.requiredVersion();
+      if (version === null) {
+        return throwError(() => new Error('Cart version unavailable. Reload cart and retry.'));
+      }
+      return this.http
+        .delete<void>(apiUrl('/api/cart'), this.ifMatch(version))
+        .pipe(tap(() => this.cartState.set(null)));
     });
   }
 
   reset(): void {
     this.cartState.set(null);
+  }
+
+  private requiredVersion(): number | null {
+    return this.cartState()?.version ?? null;
+  }
+
+  private ifMatch(version: number): { headers: { 'If-Match': string } } {
+    return { headers: { 'If-Match': `"${version}"` } };
   }
 }

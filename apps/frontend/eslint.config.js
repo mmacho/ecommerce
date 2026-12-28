@@ -19,6 +19,8 @@ module.exports = defineConfig([
     processor: angular.processInlineTemplates,
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
+      'no-console': ['error', { allow: ['warn', 'error'] }],
       '@angular-eslint/directive-selector': [
         'error',
         {

@@ -1,0 +1,113 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="ShopStack checkout event flow">
+  <defs>
+    <style>
+      .bg{fill:#fafaf8}
+      .title{font:700 24px 'Segoe UI',Arial,sans-serif;fill:#1c1f26}
+      .sub{font:400 13px 'Segoe UI',Arial,sans-serif;fill:#5d6472}
+      .box{fill:#ffffff;stroke:#d9d8d3;stroke-width:1.2;rx:14;ry:14}
+      .mod{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#1c1f26}
+      .desc{font:400 12px 'Segoe UI',Arial,sans-serif;fill:#5d6472}
+      .evt{font:600 12px 'Segoe UI',Arial,sans-serif;fill:#1f6a5a}
+      .evtbox{fill:#eef7f4;stroke:#9bc9bc;stroke-width:1;rx:10;ry:10}
+      .arrow{stroke:#6b7280;stroke-width:1.6;fill:none;marker-end:url(#ah)}
+      .arrowg{stroke:#1f6a5a;stroke-width:1.8;fill:none;marker-end:url(#ahg)}
+      .small{font:400 11px 'Segoe UI',Arial,sans-serif;fill:#6b7280}
+      .pill{fill:#1c1f26;rx:10;ry:10}
+      .pillt{font:600 11px 'Segoe UI',Arial,sans-serif;fill:#fafaf8}
+      .note{font:400 11px 'Segoe UI',Arial,sans-serif;fill:#7a5a2a}
+      .notebox{fill:#fff8ef;stroke:#ead9bf;stroke-width:1;rx:10;ry:10}
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6b7280"/></marker>
+    <marker id="ahg" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1f6a5a"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="620"/>
+  <text class="title" x="40" y="48">ShopStack — Checkout / Payment / Notification flow</text>
+  <text class="sub" x="40" y="72">Real domain events + idempotent listeners (Spring Modulith transactional outbox). Source: code + OpenSpec.</text>
+
+  <!-- Actors / modules -->
+  <rect class="box" x="40" y="110" width="210" height="90"/>
+  <text class="mod" x="60" y="140">Cart</text>
+  <text class="desc" x="60" y="162">Build checkout snapshot</text>
+  <text class="desc" x="60" y="180">price snapshot + stock check</text>
+
+  <rect class="box" x="330" y="110" width="230" height="90"/>
+  <text class="mod" x="350" y="140">Order</text>
+  <text class="desc" x="350" y="162">Creates order (PENDING_PAYMENT)</text>
+  <text class="desc" x="350" y="180">optimistic locking / versioned</text>
+
+  <rect class="box" x="660" y="110" width="230" height="90"/>
+  <text class="mod" x="680" y="140">Payment</text>
+  <text class="desc" x="680" y="162">Simulates capture / decline</text>
+  <text class="desc" x="680" y="180">publishes payment result event</text>
+
+  <rect class="box" x="970" y="110" width="190" height="90"/>
+  <text class="mod" x="990" y="140">Notification</text>
+  <text class="desc" x="990" y="162">Stores + exposes notifications</text>
+  <text class="desc" x="990" y="180">(idempotent consumer)</text>
+
+  <!-- main command flow -->
+  <path class="arrow" d="M250,155 L330,155"/>
+  <text class="small" x="255" y="145">checkout</text>
+
+  <path class="arrow" d="M560,155 L660,155"/>
+  <text class="small" x="565" y="145">payment intent</text>
+
+  <!-- OrderCreated event -->
+  <rect class="evtbox" x="430" y="250" width="260" height="54"/>
+  <text class="evt" x="450" y="274">OrderCreatedEvent</text>
+  <text class="small" x="450" y="292">orderId, userId, email, total, lines, occurredAt</text>
+  <path class="arrowg" d="M445,200 L500,250"/>
+  <text class="small" x="398" y="232">publishes</text>
+  <path class="arrowg" d="M690,277 L1015,200"/>
+  <text class="small" x="845" y="228">consumed by</text>
+
+  <!-- PaymentSucceeded -->
+  <rect class="evtbox" x="430" y="360" width="260" height="54"/>
+  <text class="evt" x="450" y="384">PaymentSucceededEvent</text>
+  <text class="small" x="450" y="402">paymentId, orderId, userId, amount, occurredAt</text>
+  <path class="arrowg" d="M775,200 L620,360"/>
+  <text class="small" x="708" y="292">capture ok</text>
+
+  <!-- PaymentFailed -->
+  <rect class="evtbox" x="430" y="450" width="260" height="54"/>
+  <text class="evt" x="450" y="474">PaymentFailedEvent</text>
+  <text class="small" x="450" y="492">+ reason (safe), amount, occurredAt</text>
+  <path class="arrowg" d="M820,200 L690,450"/>
+  <text class="small" x="770" y="340">decline/error</text>
+
+  <!-- listeners / outcomes -->
+  <path class="arrowg" d="M430,387 L360,200"/>
+  <text class="small" x="285" y="320">OrderPaymentEventsListener</text>
+  <text class="small" x="285" y="334">→ mark PAID</text>
+
+  <path class="arrowg" d="M430,477 L330,200"/>
+  <text class="small" x="220" y="410">OrderPaymentEventsListener</text>
+  <text class="small" x="220" y="424">→ mark PAYMENT_FAILED</text>
+
+  <path class="arrowg" d="M690,387 L1035,200"/>
+  <text class="small" x="860" y="360">NotificationListener</text>
+  <text class="small" x="860" y="374">→ "Pago confirmado"</text>
+
+  <path class="arrowg" d="M690,477 L1060,200"/>
+  <text class="small" x="880" y="452">NotificationListener</text>
+  <text class="small" x="880" y="466">→ "Pago rechazado"</text>
+
+  <!-- notes -->
+  <rect class="notebox" x="40" y="360" width="250" height="144"/>
+  <text class="mod" x="58" y="386" style="font-size:13px;fill:#7a5a2a">Guardrails</text>
+  <text class="note" x="58" y="410">• Listeners are idempotent (@ApplicationModuleListener)</text>
+  <text class="note" x="58" y="430">• Events are self-contained (no cross-module queries)</text>
+  <text class="note" x="58" y="450">• Outbox: transactional event publication</text>
+  <text class="note" x="58" y="470">• Optimistic locking on order state transitions</text>
+  <text class="note" x="58" y="490">• 409/412 for business/version conflicts</text>
+
+  <rect class="notebox" x="970" y="360" width="190" height="144"/>
+  <text class="mod" x="988" y="386" style="font-size:13px;fill:#7a5a2a">Outcome</text>
+  <text class="note" x="988" y="412">Order states:</text>
+  <text class="note" x="988" y="432">PENDING_PAYMENT</text>
+  <text class="note" x="988" y="452">→ PAID</text>
+  <text class="note" x="988" y="472">→ PAYMENT_FAILED</text>
+  <text class="note" x="988" y="492">(stock released)</text>
+
+  <text class="small" x="40" y="585">Generated/maintained from real code + OpenSpec/Modulith artifacts. Optional visual authoring: Archify (tt-a1i/archify).</text>
+</svg>

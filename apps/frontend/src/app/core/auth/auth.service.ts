@@ -1,13 +1,14 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Service, computed, inject, signal } from '@angular/core';
+import type { Observable } from 'rxjs';
+import { tap } from 'rxjs';
 import { apiUrl } from '../api/api';
 import type { AuthResponse, AuthUser } from '../api/models';
 
 const TOKEN_KEY = 'shopstack.token';
 const USER_KEY = 'shopstack.user';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly tokenState = signal<string | null>(localStorage.getItem(TOKEN_KEY));

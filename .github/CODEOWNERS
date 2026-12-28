@@ -1,0 +1,10 @@
+# Default owner
+* @mmacho
+
+# Areas
+/apps/backend/ @mmacho
+/apps/frontend/ @mmacho
+/infra/ @mmacho
+/.github/ @mmacho
+/openspec/ @mmacho
+/docs/ @mmacho

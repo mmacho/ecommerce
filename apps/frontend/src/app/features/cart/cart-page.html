@@ -78,7 +78,9 @@
         </div>
       </dl>
       <a class="btn" data-testid="go-checkout" routerLink="/checkout">Ir al checkout</a>
-      <button type="button" class="btn secondary" (click)="cart.clear()">Vaciar carrito</button>
+      <button type="button" class="btn secondary" data-testid="clear-cart" (click)="clear()">
+        Vaciar carrito
+      </button>
     </aside>
   </div>
 }

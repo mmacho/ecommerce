@@ -131,7 +131,7 @@ notifications: persistir bandeja + enviar email a Mailpit
 | Arquitectura | `ApplicationModules.verify()` | sin ciclos ni accesos internos |
 | Módulo | `@ApplicationModuleTest` + Testcontainers | catálogo con filtros y paginación |
 | Integración | `@SpringBootTest` + PostgreSQL | idempotencia, eventos, compensación, concurrencia |
-| Contrato | `OpenApiSnapshotTests` + drift check | API y cliente sincronizados |
+| Contrato | `OpenApiSnapshotIT` + drift check | API y cliente sincronizados |
 | Frontend | Vitest + lint + typecheck + build | unidad y presupuestos |
 | E2E | Playwright | las 5 rutas críticas del usuario |
 

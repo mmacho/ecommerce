@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { apiUrl } from '../../core/api/api';
@@ -15,9 +16,8 @@ type Scenario = 'APPROVED' | 'DECLINED' | 'TIMEOUT';
   imports: [RouterLink],
   templateUrl: './checkout-page.html',
   styleUrl: './checkout-page.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CheckoutPage {
+export class CheckoutPage implements OnInit {
   private readonly http = inject(HttpClient);
   protected readonly cart = inject(CartService);
   protected readonly money = money;
@@ -27,7 +27,7 @@ export class CheckoutPage {
   protected readonly error = signal('');
   protected readonly busy = signal(false);
 
-  constructor() {
+  ngOnInit(): void {
     this.cart.load();
   }
 
@@ -53,8 +53,10 @@ export class CheckoutPage {
       .subscribe({
         next: (order) => {
           this.order.set(order);
-          this.cart.clear();
           this.busy.set(false);
+          this.cart
+            .clear()
+            .subscribe({ error: (error: unknown) => this.error.set(problemMessage(error)) });
         },
         error: (error: unknown) => {
           this.error.set(problemMessage(error));
@@ -71,11 +73,18 @@ export class CheckoutPage {
     this.busy.set(true);
     this.error.set('');
     try {
+      const current = await firstValueFrom(
+        this.http.get<Payment>(apiUrl(`/api/payments/${paymentIntentId}`)),
+      );
       const payment = await firstValueFrom(
-        this.http.post<Payment>(apiUrl(`/api/payments/${paymentIntentId}/simulate`), {
-          cardNumber: '4242424242424242',
-          scenario,
-        }),
+        this.http.post<Payment>(
+          apiUrl(`/api/payments/${paymentIntentId}/simulate`),
+          {
+            cardNumber: '4242424242424242',
+            scenario,
+          },
+          { headers: { 'If-Match': `"${current.version}"` } },
+        ),
       );
       this.payment.set(payment);
       await this.pollOrder();

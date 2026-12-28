@@ -1,0 +1,240 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ShopStack Checkout Event Flow",
+    "subtitle": "Real domain events, transactional outbox, idempotent listeners (Spring Modulith)",
+    "output": "docs/architecture/shopstack-checkout-flow.html",
+    "animation": "trace",
+    "visual_preset": "blueprint",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    {
+      "id": "cart",
+      "label": "Cart"
+    },
+    {
+      "id": "order",
+      "label": "Order"
+    },
+    {
+      "id": "payment",
+      "label": "Payment"
+    },
+    {
+      "id": "notification",
+      "label": "Notification"
+    }
+  ],
+  "phases": [
+    {
+      "id": "checkout",
+      "label": "Checkout",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "pay",
+      "label": "Payment",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "react",
+      "label": "Async reactions (outbox)",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "label": "Idempotent listener",
+      "lane": "order",
+      "fromCol": 4,
+      "toCol": 4,
+      "variant": "security"
+    },
+    {
+      "id": "g2",
+      "label": "Idempotent listeners",
+      "lane": "notification",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "snapshot",
+    "createOrder",
+    "orderCreated",
+    "simulate",
+    "succeeded",
+    "orderPaid"
+  ],
+  "nodes": [
+    {
+      "id": "snapshot",
+      "lane": "cart",
+      "col": 0,
+      "type": "backend",
+      "label": "Checkout Snapshot",
+      "sublabel": "price snapshot + stock check",
+      "width": 150
+    },
+    {
+      "id": "createOrder",
+      "lane": "order",
+      "col": 1,
+      "type": "backend",
+      "label": "Create Order",
+      "sublabel": "PENDING_PAYMENT",
+      "tag": "@Version",
+      "width": 150
+    },
+    {
+      "id": "orderCreated",
+      "lane": "order",
+      "col": 2,
+      "type": "messagebus",
+      "label": "OrderCreatedEvent",
+      "sublabel": "orderId,total,lines",
+      "width": 160
+    },
+    {
+      "id": "notifyCreated",
+      "lane": "notification",
+      "col": 2,
+      "type": "external",
+      "label": "Order received",
+      "sublabel": "NotificationListener",
+      "width": 150
+    },
+    {
+      "id": "simulate",
+      "lane": "payment",
+      "col": 3,
+      "type": "backend",
+      "label": "Simulate Payment",
+      "sublabel": "capture / decline",
+      "width": 150
+    },
+    {
+      "id": "succeeded",
+      "lane": "payment",
+      "col": 4,
+      "type": "messagebus",
+      "label": "PaymentSucceededEvent",
+      "sublabel": "amount, paymentId",
+      "width": 170
+    },
+    {
+      "id": "failed",
+      "lane": "payment",
+      "col": 5,
+      "type": "security",
+      "label": "PaymentFailedEvent",
+      "sublabel": "reason (safe) -> FAILED + notify",
+      "width": 190
+    },
+    {
+      "id": "orderPaid",
+      "lane": "order",
+      "col": 4,
+      "type": "database",
+      "label": "Order PAID",
+      "sublabel": "OrderPaymentEventsListener",
+      "width": 150
+    },
+    {
+      "id": "notifyPaid",
+      "lane": "notification",
+      "col": 4,
+      "type": "external",
+      "label": "Payment confirmed",
+      "sublabel": "NotificationListener",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "snapshot",
+      "to": "createOrder",
+      "label": "checkout",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "createOrder",
+      "to": "orderCreated",
+      "label": "publishes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "orderCreated",
+      "to": "notifyCreated",
+      "label": "consumed",
+      "variant": "dashed"
+    },
+    {
+      "id": "e4",
+      "from": "orderCreated",
+      "to": "simulate",
+      "label": "payment intent",
+      "variant": "default"
+    },
+    {
+      "id": "e5",
+      "from": "simulate",
+      "to": "succeeded",
+      "label": "capture ok",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "simulate",
+      "to": "failed",
+      "label": "decline/error",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e7",
+      "from": "succeeded",
+      "to": "orderPaid",
+      "label": "marks paid",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "succeeded",
+      "to": "notifyPaid",
+      "label": "notifies",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Source of truth",
+      "items": [
+        "Events: OrderCreatedEvent, PaymentSucceededEvent, PaymentFailedEvent",
+        "Listeners: OrderPaymentEventsListener, NotificationListener"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Guardrails",
+      "items": [
+        "Idempotent listeners (@ApplicationModuleListener)",
+        "Transactional event publication / outbox",
+        "Optimistic locking on order state transitions"
+      ]
+    }
+  ]
+}

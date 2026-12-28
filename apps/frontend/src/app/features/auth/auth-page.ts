@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { email, form, FormField, minLength, required, submit } from '@angular/forms/signals';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -10,7 +10,6 @@ import { AuthService } from '../../core/auth/auth.service';
   imports: [FormField],
   templateUrl: './auth-page.html',
   styleUrl: './auth-page.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuthPage {
   private readonly auth = inject(AuthService);

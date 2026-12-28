@@ -1,6 +1,5 @@
 package com.shopstack.catalog.api;
 
-import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
@@ -12,15 +11,16 @@ import java.util.UUID;
  */
 public interface CatalogApi {
 
-	/** Reserves stock atomically. Throws a conflict when there is not enough stock. */
+	/**
+	 * Reserves stock atomically. Throws a conflict when there is not enough stock.
+	 */
 	ProductSnapshot reserveStock(UUID productId, int quantity);
 
-	/** Compensating operation used when an order is cancelled or its payment fails. */
+	/**
+	 * Compensating operation used when an order is cancelled or its payment fails.
+	 */
 	void releaseStock(UUID productId, int quantity);
 
 	ProductSnapshot getProduct(UUID productId);
-
-	record ProductSnapshot(UUID id, String name, BigDecimal price, int availableStock) {
-	}
 
 }

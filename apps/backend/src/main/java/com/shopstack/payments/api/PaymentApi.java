@@ -3,6 +3,7 @@ package com.shopstack.payments.api;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 
 /** Public API of the payments module. Orders only depends on this contract. */
 public interface PaymentApi {
@@ -18,7 +19,7 @@ public interface PaymentApi {
 	}
 
 	record PaymentIntentView(UUID id, UUID orderId, String status, BigDecimal amount, String currency,
-			String failureReason, Instant createdAt) {
+			@Nullable String failureReason, Instant createdAt, long version) {
 	}
 
 }

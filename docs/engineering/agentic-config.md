@@ -6,17 +6,46 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 
 - `AGENTS.md` (root): rules, commands, definition of done (source of truth).
 - `apps/backend/AGENTS.md`, `apps/frontend/AGENTS.md`: stack-specific constraints.
-- `.agents/skills/*/SKILL.md`: reusable workflows (OpenSpec SDD, Spring Modulith, Angular, Playwright, Flyway/JPA, Vercel/Neon setup).
+- `.agents/skills/*/SKILL.md`: reusable workflows (progressive disclosure). Index: `.agents/skills/README.md`.
 - `openspec/`: change proposals/specs/design/tasks/archive (spec-first workflow).
 - `docs/adr/`: architectural decisions.
-- `.github/workflows/`: CI/security gates (CodeQL, Gitleaks).
+- `.github/workflows/`: CI/security gates (backend/frontend/e2e/CodeQL/Gitleaks/SBOM+Trivy).
+- `REVIEW.md`: PR/agent review checklist.
 
+## Skills routing (use the nearest one)
+- Feature/spec flow: `workflow-openspec-sdd`
+- Architecture diagrams/one-page visual summaries: `workflow-architecture-diagrams`
+- Frontend Angular/UI: `frontend-angular-feature`
+- Frontend unit/component tests (Vitest): `frontend-unit-testing`
+- E2E (Playwright): `qa-e2e`
+- Backend Spring Boot: `backend-spring-boot`
+- Modular architecture (Spring Modulith + ArchUnit): `backend-modular-architecture`
+- Security (Spring Security/JWT): `backend-spring-security`
+- Persistence JPA/Specifications: `backend-persistence`
+- DB migrations (Flyway): `backend-db-migrations`
+- PostgreSQL DBA/ops: `infra-database`
+- Backend testing (JUnit/Mockito/Testcontainers): `backend-testing`
+- Load/performance smoke (Gatling, optional): `qa-load-gatling`
+- Maven/verify gate: `backend-maven-quality-gate`
+- Local infra/CI/delivery: `infra-docker-compose`, `infra-github-actions-ci`, `infra-neon-setup`, `infra-vercel-setup`
+
+## Skill naming convention
+- Format: `<scope>-<domain/tech>-<purpose>` (kebab-case). Folder name = frontmatter `name`.
+- Scopes: `workflow-*`, `frontend-*`, `backend-*`, `qa-*`, `infra-*`.
+- Name must be descriptive (no ambiguous names like `testing`); description must state **what + when to use**.
+- Prefer stable domain names; include tech when it disambiguates (e.g. `backend-spring-security`, `infra-github-actions-ci`).
+
+## Language policy (agentic/context/harness)
+- **Operational agentic layer in English**: AGENTS.md*, .agents/skills/*/SKILL.md, .github/copilot-instructions.md, REVIEW.md, and agent/workflow instructions/checklists.
+- **Domain/decision human layer may be Spanish**: docs/adr/*, domain/process docs, and OpenSpec spec content when domain clarity benefits. This is an explicit exception for openspec/project.md and OpenSpec specs: they may contain Spanish by domain convention, but operational agentic instructions remain English.
+- Avoid mixed-language prose inside the same operational artifact; keep canonical technical terms in English when needed (If-Match, ETag, ProblemDetail, etc.).
 ## Maintenance rules
 
 - Prefer updating the nearest `AGENTS.md` or skill over adding global prompt text.
 - Skills must keep valid YAML frontmatter (`name`, `description`) and match folder name.
 - Do not duplicate policy across files; link to the source of truth.
 - When adding a new guardrail, also add: spec/task, test/check, and doc note.
+- No `memory.md` file: persistent context lives in `AGENTS.md`, `openspec/`, `docs/adr/`, and skills.
 
 ## Harness phases (OpenSpec 002)
 
@@ -25,3 +54,65 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - Phase C: Lombok limited policy + JPA static metamodel.
 - Phase D: agent config/skills/docs alignment.
 - Phase E: frontend/Angular equivalent guardrails.
+- Phase V2: behavior/security tests, mutation testing, SBOM/SCA, frontend coverage/a11y smoke.
+
+## Official skills baseline
+- Custom skills in `.agents/skills` are the repo delta (rules/conventions specific to ShopStack).
+- Official Angular skills (angular-developer, ngular-new-app) and Playwright best-practices are external baselines: install/use them in the agent environment when needed, but do not duplicate their generic content in custom skills.
+- References: https://angular.dev/ai/develop-with-ai, https://angular.dev/assets/context/best-practices.md, https://angular.dev/ai/agent-skills, https://playwright.dev/docs/test-agents.
+
+## External best-practice baselines (skills/docs)
+- Angular: https://angular.dev/ai/develop-with-ai | https://angular.dev/assets/context/best-practices.md | https://angular.dev/ai/agent-skills
+- Playwright: https://playwright.dev/docs/test-agents | https://github.com/currents-dev/playwright-best-practices-skill
+- Spring Boot: https://spring.io/projects/spring-boot | https://docs.spring.io/spring-boot/
+- Rule: install/use official skills as external baseline when useful; keep custom skills as ShopStack-specific delta (no duplication).
+
+## UB-mode mapping (adopted)
+- Source: https://github.com/unclebob/ub-mode (discipline/baseline)
+- CRAP (practical) -> JaCoCo coverage gate + PMD Cyclomatic/Cognitive complexity rules
+- Dryer -> PMD CPD (`cpd-check`)
+- Mutator -> PIT (`pitest-maven`, mutation profile)
+- Methodology -> `.agents/skills/workflow-ub-discipline/SKILL.md` (adapted to Java/Maven/Spring Boot/Angular)
+
+## Lombok convention (Java)
+- Allowed: `@Slf4j`, `@RequiredArgsConstructor` (simple DI only), `@Getter`.
+- JPA entities: use `@Getter` + `@NoArgsConstructor(access = AccessLevel.PROTECTED)`; keep domain methods for mutations (no class-wide `@Setter`).
+- Forbidden on JPA entities: `@Data`, `@Value` (Lombok), `@Builder`, `@AllArgsConstructor`, `@EqualsAndHashCode`, `@ToString`.
+- Do not use Lombok when constructor has `@Value`/custom logic.
+
+## Load/performance (optional standard)
+- Tool: Gatling (Java DSL) in `gatling-tests/` (separate Maven module).
+- Status: optional, **not** part of `pnpm verify` / PR gate; accepted pre-release smoke standard.
+- Example: `com.shopstack.perf.CatalogBrowseSimulation` (login + catalog browse + detail + cart).
+- Skill: `.agents/skills/qa-load-gatling/SKILL.md` (repo delta).
+- Official baseline: https://github.com/gatling/gatling-ai-extensions (bootstrap/detect/build-tools skills) + Gatling docs.
+
+## Test naming policy (Maven Surefire/Failsafe)
+- `*Test` / `*Tests`: unit tests and fast Spring slice tests (`@WebMvcTest`, plain JUnit/Mockito) -> **Surefire** (`mvn test`).
+- `*IT` / `*ITCase`: integration tests with Spring context + external infra/Testcontainers (`@SpringBootTest`, `@ApplicationModuleTest`, `@DataJpaTest`, security/MCP context tests) -> **Failsafe** (`mvn verify`).
+- Do not name integration-context tests `*Test`; do not name pure unit tests `*IT`.
+
+## Identifiers
+- Use UUIDv7 (RFC 9562, time-ordered) for new entity IDs via `com.shopstack.shared.util.Uuids.v7()`.
+- Do not use `UUID.randomUUID()` (v4) for persisted identifiers; v7 improves index locality/sortability.
+
+## Persistence / audit
+- Entities extend `com.shopstack.shared.domain.BaseEntity` (createdAt/updatedAt/createdBy/updatedBy + `@Version`).
+- JPA auditing is enabled via `PersistenceConfig` (`AuditorAware<UUID>` from SecurityContext; fallback `SystemActors.SYSTEM_USER_ID` when no authenticated user).
+- Do not use manual `@PrePersist/@PreUpdate` timestamp code for BaseEntity fields.
+
+## Security
+- Role hierarchy enabled: `ROLE_ADMIN > ROLE_USER` (`RoleHierarchy` bean, `UserRole.roleHierarchy()`).
+- Controllers may use `ResponseEntity` when needed (Location/headers/status control); otherwise DTO is fine.
+
+## Format convention (single source)
+- Java: Spring Java Format via Spotless (`spotless:check` / `spotless:apply`).
+- Maven POM: Spotless `sortPom`.
+- Frontend: Prettier (`format:check` / `format`).
+- Gate: `pnpm verify` runs backend Spotless+Checkstyle and frontend `format:check`.
+
+## Mapping convention
+- Default: manual mappers (pure, explicit, in application layer) for Entity <-> DTO/snapshot.
+- If the agent detects mapping volume/complexity is high (many DTOs, nested mappings, repetitive update/patch mapping), propose adopting MapStruct (annotation processor, generated mappers) instead of continuing manual boilerplate.
+
+

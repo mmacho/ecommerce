@@ -2,6 +2,7 @@ package com.shopstack;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.modulith.Modulith;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 /**
@@ -12,6 +13,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
  * {@code @ApplicationModuleListener} processes domain events asynchronously by default.
  */
 @EnableAsync
+@Modulith(systemName = "ShopStack", sharedModules = "shared")
 @SpringBootApplication
 public class ShopApplication {
 

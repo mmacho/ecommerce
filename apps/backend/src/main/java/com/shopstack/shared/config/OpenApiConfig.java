@@ -5,10 +5,12 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import io.swagger.v3.oas.models.servers.Server;
+import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
+@Configuration(proxyBeanMethods = false)
 public class OpenApiConfig {
 
 	public static final String BEARER_AUTH = "bearerAuth";
@@ -22,7 +24,8 @@ public class OpenApiConfig {
 						+ "This contract is the source for the typed Angular client."))
 			.components(new Components().addSecuritySchemes(BEARER_AUTH,
 					new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
-			.addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH));
+			.addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH))
+			.servers(List.of(new Server().url("/").description("Default")));
 	}
 
 }

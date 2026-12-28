@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { problemMessage } from '../../core/api/problem';
 import { CartService } from '../../core/cart/cart.service';
@@ -9,14 +10,13 @@ import { money } from '../../shared/format';
   imports: [RouterLink],
   templateUrl: './cart-page.html',
   styleUrl: './cart-page.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CartPage {
+export class CartPage implements OnInit {
   protected readonly cart = inject(CartService);
   protected readonly money = money;
   protected readonly error = signal('');
 
-  constructor() {
+  ngOnInit(): void {
     this.cart.load();
   }
 
@@ -40,6 +40,12 @@ export class CartPage {
     }
     this.cart
       .remove(productId)
+      .subscribe({ error: (error: unknown) => this.error.set(problemMessage(error)) });
+  }
+
+  protected clear(): void {
+    this.cart
+      .clear()
       .subscribe({ error: (error: unknown) => this.error.set(problemMessage(error)) });
   }
 }
