@@ -89,9 +89,9 @@ describe('CheckoutPage', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(cart.clear).toHaveBeenCalled();
-    expect(fixture.nativeElement.querySelector('[data-testid="order-status"]')?.textContent).toContain(
-      'PENDING_PAYMENT',
-    );
+    expect(
+      fixture.nativeElement.querySelector('[data-testid="order-status"]')?.textContent,
+    ).toContain('PENDING_PAYMENT');
     http.verify();
   });
 
@@ -134,7 +134,9 @@ describe('CheckoutPage', () => {
 
   it('creates order via button click', async () => {
     const { fixture, http, cart } = setup();
-    (fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement).click();
+    (
+      fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement
+    ).click();
     http.expectOne('http://localhost:8080/api/orders').flush(order('PENDING_PAYMENT'));
     await fixture.whenStable();
     expect(cart.clear).toHaveBeenCalled();
@@ -143,16 +145,22 @@ describe('CheckoutPage', () => {
 
   it('simulates via DOM button', async () => {
     const { fixture, http } = setup();
-    (fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement).click();
+    (
+      fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement
+    ).click();
     http.expectOne('http://localhost:8080/api/orders').flush(order('PENDING_PAYMENT'));
     await fixture.whenStable();
     fixture.detectChanges();
 
-    (fixture.nativeElement.querySelector('[data-testid="pay-declined"]') as HTMLButtonElement).click();
+    (
+      fixture.nativeElement.querySelector('[data-testid="pay-declined"]') as HTMLButtonElement
+    ).click();
     http.expectOne('http://localhost:8080/api/payments/pay1').flush(payment('PENDING', 0));
     await Promise.resolve();
     await fixture.whenStable();
-    http.expectOne('http://localhost:8080/api/payments/pay1/simulate').flush(payment('DECLINED', 1, 'x'));
+    http
+      .expectOne('http://localhost:8080/api/payments/pay1/simulate')
+      .flush(payment('DECLINED', 1, 'x'));
     await Promise.resolve();
     await fixture.whenStable();
     http.expectOne('http://localhost:8080/api/orders/o1').flush(order('PAYMENT_FAILED', 2));
