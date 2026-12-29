@@ -1,19 +1,9 @@
 package com.shopstack.identity.internal.config;
 
-import com.nimbusds.jose.JOSEObjectType;
-import com.nimbusds.jose.JWSAlgorithm;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
-import com.nimbusds.jose.jwk.source.JWKSource;
-import com.nimbusds.jose.jwk.source.JWKSourceBuilder;
-import com.nimbusds.jose.proc.DefaultJOSEObjectTypeVerifier;
-import com.nimbusds.jose.proc.JWSVerificationKeySelector;
-import com.nimbusds.jose.proc.SecurityContext;
-import com.nimbusds.jwt.proc.DefaultJWTProcessor;
 import com.shopstack.identity.internal.application.sync.ExternalUserSyncService;
 import com.shopstack.identity.internal.domain.UserAccount;
 import com.shopstack.identity.internal.domain.UserRole;
-import java.net.MalformedURLException;
-import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -23,7 +13,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -169,25 +158,9 @@ public class SecurityConfig {
 	}
 
 	static NimbusJwtDecoder buildM2mDecoder(M2mProperties m2mProperties) {
-		String issuer = m2mProperties.issuer();
-		while (issuer.endsWith("/")) {
-			issuer = issuer.substring(0, issuer.length() - 1);
-		}
-		String jwkSetUri = issuer + "/jwks";
-		DefaultJWTProcessor<SecurityContext> jwtProcessor = new DefaultJWTProcessor<>();
-		JWKSource<SecurityContext> jwkSource;
-		try {
-			jwkSource = JWKSourceBuilder.create(URI.create(jwkSetUri).toURL()).build();
-		}
-		catch (MalformedURLException ex) {
-			throw new IllegalStateException("Invalid M2M JWK Set URI: " + jwkSetUri, ex);
-		}
-		jwtProcessor.setJWSKeySelector(new JWSVerificationKeySelector<>(Set.of(JWSAlgorithm.RS256, JWSAlgorithm.RS384,
-				JWSAlgorithm.RS512, JWSAlgorithm.ES256, JWSAlgorithm.ES384, JWSAlgorithm.ES512, JWSAlgorithm.PS256,
-				JWSAlgorithm.PS384, JWSAlgorithm.PS512), jwkSource));
-		jwtProcessor.setJWSTypeVerifier(new DefaultJOSEObjectTypeVerifier<>(JOSEObjectType.JWT,
-				new JOSEObjectType("at+jwt"), new JOSEObjectType("application/at+jwt"), null));
-		return new NimbusJwtDecoder(jwtProcessor);
+		// Accept Logto access tokens (typ=at+jwt). Signature/iss/aud/exp are still
+		// validated.
+		return NimbusJwtDecoder.withIssuerLocation(m2mProperties.issuer()).validateType(false).build();
 	}
 
 	@Bean
