@@ -29,7 +29,13 @@
 - [x] Regresión: login/registro y endpoints protegidos de usuario sin cambios.
 
 ## 5 - Docs y verificación
-- [ ] Documentar setup de Logto/Zitadel (API resource/audience, app M2M, scopes, petición de token).
+- [x] Documentar setup de Logto/Zitadel (API resource/audience, app M2M, scopes, petición de token). (`docs/engineering/logto-setup.md`)
 - [x] Actualizar skill/config de seguridad con el modelo M2M y variables de entorno.
 - [x] `pnpm verify` en verde.
 - [ ] Archivar el change cuando esté aceptado/implementado.
+
+## 6 - Cobertura / solape con 009 (security-hardening)
+- [x] Cubierto por 006 (equivalente a 009 Fase 2 "frontend en memoria, no localStorage"): login/registro delegados a Logto; frontend sin `localStorage` de tokens (SDK/memoria) y backend valida JWT IdP.
+- [ ] Pendiente (fuera de 006, decidir estrategia): adaptar e2e Playwright al flujo Logto (credenciales/entorno de test CI) — actualmente e2e asume login local.
+- [ ] No incluido en 006 (queda en 009): headers seguridad Vercel, `max-page-size`, rate-limit por ruta sensible, auditoría BOLA/BFLA + tests cross-user, BFF same-origin/cookie/CSRF con Logto (ADR), métricas/logs de seguridad, tests de concurrencia/idempotencia.
+

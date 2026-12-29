@@ -47,3 +47,8 @@ Unificar autenticación en Logto (IdP externo) para:
 ## Compatibilidad
 - El login/registro de usuarios y los contratos API actuales siguen siendo compatibles.
 - M2M deshabilitado por defecto (`app.security.m2m.enabled=false`).
+
+## Solape con 009 (security-hardening)
+- 006 cubre la parte de 009 Fase 2 "frontend en memoria, no localStorage": login delegado a Logto (Google/email), frontend sin `localStorage` de tokens y backend valida JWT del IdP.
+- 006 **no** cubre el resto de 009: headers de seguridad Vercel, `max-page-size`, rate-limit por ruta sensible, auditoría BOLA/BFLA, BFF same-origin/cookie/CSRF con Logto (requiere ADR), métricas/logs de seguridad ni tests de concurrencia/idempotencia.
+- E2E Playwright sigue pendiente de adaptación al flujo Logto (decisión de credenciales/entorno de test CI).
