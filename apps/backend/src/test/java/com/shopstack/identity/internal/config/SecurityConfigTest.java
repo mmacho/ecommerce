@@ -3,11 +3,13 @@ package com.shopstack.identity.internal.config;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
@@ -16,6 +18,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.JwsHeader;
@@ -25,6 +28,18 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.mock.web.MockHttpServletRequest;
+import com.nimbusds.jose.JOSEObjectType;
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.JWSHeader;
+import com.nimbusds.jose.crypto.RSASSASigner;
+import com.nimbusds.jose.jwk.RSAKey;
+import com.nimbusds.jose.jwk.gen.RSAKeyGenerator;
+import com.nimbusds.jwt.JWTClaimsSet;
+import com.nimbusds.jwt.SignedJWT;
+import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.util.Date;
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import com.shopstack.identity.internal.application.sync.ExternalUserSyncService;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -323,6 +338,98 @@ class SecurityConfigTest {
 		assertThat(validator.validate(ok).hasErrors()).isFalse();
 		assertThat(validator.validate(bad).hasErrors()).isTrue();
 		assertThat(validator.validate(none).hasErrors()).isTrue();
+	}
+
+	@Test
+	@DisplayName("jwtDecoder M2M path decodes external token and resolves user")
+	void jwtDecoder_m2mEnabled_decodesExternalToken() throws Exception {
+		// JWKS server
+		RSAKey rsaKey = new RSAKeyGenerator(2048).keyID("test-kid").generate();
+		String jwks = "{\"keys\":[" + rsaKey.toPublicJWK().toJSONString() + "]}";
+		HttpServer server = HttpServer.create(new InetSocketAddress(0), 0);
+		server.createContext("/jwks", exchange -> {
+			byte[] body = jwks.getBytes(StandardCharsets.UTF_8);
+			exchange.getResponseHeaders().add("Content-Type", "application/json");
+			exchange.sendResponseHeaders(200, body.length);
+			exchange.getResponseBody().write(body);
+			exchange.close();
+		});
+		server.start();
+		try {
+			String issuer = "http://localhost:" + server.getAddress().getPort();
+			SecretKey key = new SecretKeySpec("0123456789abcdef0123456789abcdef".getBytes(StandardCharsets.UTF_8),
+					"HmacSHA256");
+			M2mProperties m2m = new M2mProperties(true, issuer, "https://api.shopstack.local");
+			ExternalUserSyncService sync = mock(ExternalUserSyncService.class);
+			UserAccount linked = UserAccount.external(issuer, "ext-sub", "u@x.com", "User", UserRole.USER);
+			when(sync.sync(any(), any(), any(), any(), any(), anyBoolean())).thenReturn(linked);
+
+			SecurityConfig config = new SecurityConfig();
+			JwtDecoder decoder = config.jwtDecoder(key, m2m, sync);
+
+			JWTClaimsSet claims = new JWTClaimsSet.Builder().issuer(issuer)
+				.subject("ext-sub")
+				.audience("https://api.shopstack.local")
+				.issueTime(Date.from(Instant.now().minusSeconds(10)))
+				.expirationTime(Date.from(Instant.now().plusSeconds(300)))
+				.claim("email", "u@x.com")
+				.claim("name", "User")
+				.claim("email_verified", true)
+				.build();
+			JWSHeader header = new JWSHeader.Builder(JWSAlgorithm.RS256).keyID("test-kid")
+				.type(JOSEObjectType.JWT)
+				.build();
+			SignedJWT signed = new SignedJWT(header, claims);
+			signed.sign(new RSASSASigner(rsaKey));
+			String token = signed.serialize();
+
+			Jwt jwt = decoder.decode(token);
+
+			assertThat(jwt.getSubject()).isEqualTo(linked.getId().toString());
+			assertThat(jwt.getClaimAsString("external_subject")).isEqualTo("ext-sub");
+		}
+		finally {
+			server.stop(0);
+		}
+	}
+
+	@Test
+	@DisplayName("jwtDecoder M2M enabled still accepts internal ShopStack token")
+	void jwtDecoder_m2mEnabled_acceptsInternalToken() throws Exception {
+		HttpServer server = HttpServer.create(new InetSocketAddress(0), 0);
+		server.createContext("/jwks", exchange -> {
+			byte[] body = "{\"keys\":[]}".getBytes(StandardCharsets.UTF_8);
+			exchange.getResponseHeaders().add("Content-Type", "application/json");
+			exchange.sendResponseHeaders(200, body.length);
+			exchange.getResponseBody().write(body);
+			exchange.close();
+		});
+		server.start();
+		try {
+			String issuer = "http://localhost:" + server.getAddress().getPort();
+			SecretKey key = new SecretKeySpec("0123456789abcdef0123456789abcdef".getBytes(StandardCharsets.UTF_8),
+					"HmacSHA256");
+			M2mProperties m2m = new M2mProperties(true, issuer, "https://api.shopstack.local");
+			ExternalUserSyncService sync = mock(ExternalUserSyncService.class);
+			SecurityConfig config = new SecurityConfig();
+			JwtDecoder decoder = config.jwtDecoder(key, m2m, sync);
+
+			JwtEncoder encoder = new NimbusJwtEncoder(new ImmutableSecret<>(key));
+			JwtClaimsSet claims = JwtClaimsSet.builder()
+				.subject("11111111-1111-1111-1111-111111111111")
+				.issuedAt(Instant.now().minusSeconds(10))
+				.expiresAt(Instant.now().plusSeconds(300))
+				.claim("role", "USER")
+				.build();
+			String token = encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))
+				.getTokenValue();
+
+			Jwt jwt = decoder.decode(token);
+			assertThat(jwt.getSubject()).isEqualTo("11111111-1111-1111-1111-111111111111");
+		}
+		finally {
+			server.stop(0);
+		}
 	}
 
 }
