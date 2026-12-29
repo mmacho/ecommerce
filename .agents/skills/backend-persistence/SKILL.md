@@ -23,6 +23,7 @@ description: Implement backend persistence in this repo (Spring Data JPA/Hiberna
 - No cross-module JPA relations. Store foreign UUIDs; query other modules via API.
 - Transactions in application handlers/use cases (`@Transactional`; read-only for queries).
 - Bean Validation on entities is **defense-in-depth** for simple structural invariants only (`@NotNull/@NotBlank/@Size/@Range` aligned with DDL); never replaces boundary validation (DTO/command + `@Valid`), domain invariants, or DB constraints. Keep DTO↔entity↔DDL aligned and map `ConstraintViolationException` to `ProblemDetail`.
+- Use type-use container validation for elements: `List<@Valid Item> items` (not `@Valid List<Item> items`) to avoid HV000271 and keep cascaded validation explicit.
 - No Lombok `@Data/@Value/@Builder/@AllArgsConstructor/@EqualsAndHashCode/@ToString` on entities (ArchUnit enforced).
 
 ## Fetching / N+1 (critical)

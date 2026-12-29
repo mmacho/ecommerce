@@ -71,9 +71,8 @@ public class Order extends BaseEntity {
 	private String failureReason;
 
 	@Getter(AccessLevel.NONE)
-	@Valid
 	@OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-	private List<OrderItem> items = new ArrayList<>();
+	private List<@Valid OrderItem> items = new ArrayList<>();
 
 	/**
 	 * Guards status transitions against concurrent payment callbacks or user

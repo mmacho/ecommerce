@@ -116,3 +116,11 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - If the agent detects mapping volume/complexity is high (many DTOs, nested mappings, repetitive update/patch mapping), propose adopting MapStruct (annotation processor, generated mappers) instead of continuing manual boilerplate.
 
 
+
+## Chrome DevTools MCP (browser debugging)
+- MCP: chrome-devtools-mcp (
+px -y chrome-devtools-mcp@latest), configured per-project in opencode.json and .codex/config.toml (do not install globally unless requested).
+- Use for: reproducing UI bugs, inspecting network/console, checking 401/CORS/preflight, verifying deployed flows, taking snapshots/screenshots.
+- Safety: never paste or log secrets/tokens/passwords. When login is required, let the human complete credentials in the controlled browser; inspect only non-sensitive claims (iss/aud/exp/scope) when debugging JWT issues.
+- Prefer 	ake_snapshot for structure, list_network_requests/get_network_request for API debugging (avoid exposing Authorization headers in shared logs), and list_console_messages for runtime errors.
+- Source: https://github.com/ChromeDevTools/chrome-devtools-mcp

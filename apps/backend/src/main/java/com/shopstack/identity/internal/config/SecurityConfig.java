@@ -114,7 +114,7 @@ public class SecurityConfig {
 
 	static Jwt resolveExternalUser(Jwt jwt, ExternalUserSyncService externalUserSyncService) {
 		String subject = jwt.getSubject();
-		if (subject == null || subject.isBlank() || isUuid(subject) || jwt.hasClaim("client_id")) {
+		if (subject == null || subject.isBlank() || isUuid(subject) || isMachineClientToken(jwt, subject)) {
 			return jwt;
 		}
 		URL issuerUrl = jwt.getIssuer();
@@ -160,6 +160,14 @@ public class SecurityConfig {
 		catch (IllegalArgumentException ex) {
 			return false;
 		}
+	}
+
+	static boolean isMachineClientToken(Jwt jwt, String subject) {
+		String clientId = jwt.getClaimAsString("client_id");
+		if (clientId == null || clientId.isBlank()) {
+			return false;
+		}
+		return subject.equals(clientId) || "client_credentials".equals(jwt.getClaimAsString("grant_type"));
 	}
 
 	static NimbusJwtDecoder buildM2mDecoder(M2mProperties m2mProperties) {
