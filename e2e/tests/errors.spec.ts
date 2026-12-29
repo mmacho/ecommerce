@@ -1,4 +1,4 @@
-import { expect, test } from '../fixtures/test';
+﻿import { expect, test } from '../fixtures/test';
 
 test.describe('Errores y estados vacíos', () => {
   test('protege el carrito sin sesión', async ({ page }) => {
@@ -6,12 +6,11 @@ test.describe('Errores y estados vacíos', () => {
     await expect(page).toHaveURL(/\/login/);
   });
 
-  test('credenciales inválidas muestran un ProblemDetail legible', async ({ auth, page }) => {
+  test('la página de login muestra el acceso delegado a Logto', async ({ auth, page }) => {
     await auth.goto();
-    await page.getByTestId('login-email').fill('nobody@example.com');
-    await page.getByTestId('login-password').fill('WrongPass123');
-    await page.getByTestId('login-submit').click();
-    await expect(page.getByRole('alert')).toContainText('Invalid email or password');
+    await expect(page.getByTestId('login-submit')).toContainText('Continuar con Logto');
+    await expect(page.getByTestId('login-email')).toHaveCount(0);
+    await expect(page.getByTestId('login-password')).toHaveCount(0);
   });
 
   test('muestra un estado de error si la API del catálogo falla', async ({ page }) => {

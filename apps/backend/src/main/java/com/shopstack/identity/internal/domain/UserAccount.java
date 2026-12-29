@@ -34,9 +34,8 @@ public class UserAccount extends BaseEntity {
 	@Column(nullable = false, unique = true, length = 200)
 	private String email;
 
-	@NotBlank
 	@Size(max = 100)
-	@Column(name = "password_hash", nullable = false, length = 100)
+	@Column(name = "password_hash", length = 100)
 	private String passwordHash;
 
 	@NotBlank
@@ -49,12 +48,44 @@ public class UserAccount extends BaseEntity {
 	@Column(nullable = false, length = 20)
 	private UserRole role;
 
+	@Size(max = 300)
+	@Column(name = "external_issuer", length = 300)
+	private String externalIssuer;
+
+	@Size(max = 300)
+	@Column(name = "external_subject", length = 300)
+	private String externalSubject;
+
 	public UserAccount(String email, String passwordHash, String displayName, UserRole role) {
 		this.id = Uuids.v7();
 		this.email = email.toLowerCase(Locale.ROOT);
 		this.passwordHash = passwordHash;
 		this.displayName = displayName;
 		this.role = role;
+	}
+
+	public static UserAccount external(String issuer, String subject, String email, String displayName, UserRole role) {
+		UserAccount user = new UserAccount(email, null, displayName, role);
+		user.externalIssuer = issuer;
+		user.externalSubject = subject;
+		return user;
+	}
+
+	public void linkExternalIdentity(String issuer, String subject) {
+		this.externalIssuer = issuer;
+		this.externalSubject = subject;
+	}
+
+	public void syncProfile(String email, String displayName, UserRole role) {
+		if (email != null && !email.isBlank()) {
+			this.email = email.toLowerCase(Locale.ROOT);
+		}
+		if (displayName != null && !displayName.isBlank()) {
+			this.displayName = displayName;
+		}
+		if (role != null) {
+			this.role = role;
+		}
 	}
 
 }

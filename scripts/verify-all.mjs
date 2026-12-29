@@ -15,6 +15,10 @@ run(
   join(root, 'apps', 'backend'),
 );
 
+run('Backend - changed-code coverage (JaCoCo proxy for Sonar new code)', 'node', [
+  'scripts/check-changed-backend-coverage.mjs',
+]);
+
 run('Frontend - format check', 'pnpm', ['--filter', 'frontend', 'run', 'format:check']);
 run('Frontend - lint', 'pnpm', ['--filter', 'frontend', 'lint']);
 run('Frontend - typecheck', 'pnpm', ['--filter', 'frontend', 'typecheck']);

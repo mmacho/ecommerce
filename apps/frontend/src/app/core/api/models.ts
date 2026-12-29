@@ -14,10 +14,7 @@ export type OrderLine = NonNullable<Order['items']>[number];
 export type Payment = Schemas['PaymentResponse'];
 export type Notification = Schemas['NotificationResponse'];
 export type NotificationPage = Schemas['PageResponseNotificationResponse'];
-export type AuthResponse = Schemas['AuthResponse'];
 export type AuthUser = Schemas['UserResponse'];
-export type LoginRequest = Schemas['LoginRequest'];
-export type RegisterRequest = Schemas['RegisterRequest'];
 export type PlaceOrderRequest = Schemas['PlaceOrderRequest'];
 export type SimulatePaymentRequest = Schemas['SimulatePaymentRequest'];
 

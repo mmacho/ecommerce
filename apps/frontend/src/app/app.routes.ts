@@ -1,4 +1,4 @@
-import type { Routes } from '@angular/router';
+﻿import type { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
@@ -31,6 +31,12 @@ export const routes: Routes = [
     path: 'login',
     title: 'Entrar · ShopStack',
     loadComponent: () => import('./features/auth/auth-page').then((m) => m.AuthPage),
+  },
+  {
+    path: 'callback',
+    title: 'Entrando · ShopStack',
+    loadComponent: () =>
+      import('./features/auth/auth-callback-page').then((m) => m.AuthCallbackPage),
   },
   { path: '**', redirectTo: 'catalog' },
 ];

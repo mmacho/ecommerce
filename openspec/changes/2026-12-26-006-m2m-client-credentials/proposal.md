@@ -1,9 +1,13 @@
 > Estado: **planned / partial (diseño inicial)**; no hay implementación M2M `client_credentials` en backend.
 
-﻿# Cambio 006 - Credenciales M2M `client_credentials` (Zitadel/Logto managed)
+﻿# Cambio 006 - Autenticación con Logto IdP (M2M + usuarios)
+
+> Nota: el alcance evolucionó desde "M2M client_credentials" a autenticación unificada con Logto (M2M + login de usuarios Google/email) para POC.
 
 ## Intención
-Permitir que aplicaciones machine-to-machine (M2M) llamen a las APIs de ShopStack usando tokens OAuth2 `client_credentials` emitidos por un proveedor de identidad externo gestionado (Zitadel Cloud o Logto Cloud), sin romper el flujo actual de login de usuarios.
+Unificar autenticación en Logto (IdP externo) para:
+- M2M (`client_credentials`) para integraciones/agentes.
+- Login de usuarios (email/password + Google/social) sin mantener auth local en POC.
 
 ## Problema
 - La autenticación actual solo soporta JWTs de usuario final emitidos por ShopStack (`/api/auth/login|register`, HS256, claim `role`).
@@ -43,3 +47,8 @@ Permitir que aplicaciones machine-to-machine (M2M) llamen a las APIs de ShopStac
 ## Compatibilidad
 - El login/registro de usuarios y los contratos API actuales siguen siendo compatibles.
 - M2M deshabilitado por defecto (`app.security.m2m.enabled=false`).
+
+## Solape con 009 (security-hardening)
+- 006 cubre la parte de 009 Fase 2 "frontend en memoria, no localStorage": login delegado a Logto (Google/email), frontend sin `localStorage` de tokens y backend valida JWT del IdP.
+- 006 **no** cubre el resto de 009: headers de seguridad Vercel, `max-page-size`, rate-limit por ruta sensible, auditoría BOLA/BFLA, BFF same-origin/cookie/CSRF con Logto (requiere ADR), métricas/logs de seguridad ni tests de concurrencia/idempotencia.
+- E2E Playwright sigue pendiente de adaptación al flujo Logto (decisión de credenciales/entorno de test CI).

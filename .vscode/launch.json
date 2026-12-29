@@ -1,4 +1,4 @@
-{
+﻿{
   "version": "0.2.0",
   "configurations": [
     {
@@ -9,13 +9,7 @@
       "projectName": "shopstack-backend",
       "cwd": "${workspaceFolder}/apps/backend",
       "args": "--spring.profiles.active=local",
-      "env": {
-        "DB_URL": "jdbc:postgresql://localhost:5432/shopstack",
-        "DB_USER": "shopstack",
-        "DB_PASSWORD": "shopstack",
-        "MAIL_HOST": "localhost",
-        "MAIL_PORT": "1025"
-      }
+      "envFile": "${workspaceFolder}/.env"
     },
     {
       "type": "java",
@@ -23,7 +17,8 @@
       "request": "launch",
       "mainClass": "com.shopstack.ShopApplication",
       "projectName": "shopstack-backend",
-      "cwd": "${workspaceFolder}/apps/backend"
+      "cwd": "${workspaceFolder}/apps/backend",
+      "envFile": "${workspaceFolder}/.env"
     }
   ]
 }

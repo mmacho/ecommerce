@@ -1,5 +1,5 @@
-import { Component, effect, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+﻿import { Component, effect, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './core/auth/auth.service';
 import { CartService } from './core/cart/cart.service';
 import { NotificationService } from './core/notifications/notification.service';
@@ -16,7 +16,6 @@ export class App {
   protected readonly cart = inject(CartService);
   protected readonly notifications = inject(NotificationService);
   protected readonly version = environment.version;
-  private readonly router = inject(Router);
 
   // Session-derived state: the cart badge and unread counter follow authentication.
   protected readonly sessionSync = effect(() => {
@@ -29,8 +28,7 @@ export class App {
     }
   });
 
-  protected logout(): void {
-    this.auth.logout();
-    void this.router.navigateByUrl('/catalog');
+  protected async logout(): Promise<void> {
+    await this.auth.logout();
   }
 }

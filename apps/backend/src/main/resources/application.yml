@@ -132,6 +132,11 @@ app:
     # LOCAL DEFAULT ONLY. Production must inject JWT_SECRET with a random 32+ byte value.
     jwt-secret: ${JWT_SECRET:local-dev-only-secret-change-me-32-bytes-minimum}
     jwt-ttl: PT8H
+    m2m:
+      # Disabled by default: only ShopStack user JWTs are trusted.
+      enabled: ${M2M_ENABLED:false}
+      issuer: ${M2M_ISSUER:}
+      audience: ${M2M_AUDIENCE:}
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
   payments:

@@ -1,66 +1,132 @@
-import { HttpClient } from '@angular/common/http';
-import { Service, computed, inject, signal } from '@angular/core';
-import type { Observable } from 'rxjs';
-import { tap } from 'rxjs';
-import { apiUrl } from '../api/api';
-import type { AuthResponse, AuthUser } from '../api/models';
-
-const TOKEN_KEY = 'shopstack.token';
-const USER_KEY = 'shopstack.user';
+﻿import LogtoClient, { UserScope } from '@logto/browser';
+import { Service, computed, signal } from '@angular/core';
+import { environment } from '../../../environments/environment';
+import type { AuthUser } from '../api/models';
 
 @Service()
 export class AuthService {
-  private readonly http = inject(HttpClient);
-  private readonly tokenState = signal<string | null>(localStorage.getItem(TOKEN_KEY));
-  private readonly userState = signal<AuthUser | null>(readUser());
+  private readonly e2eEnabled =
+    environment.e2eAuthEnabled === true || localStorage.getItem('shopstack.e2e.enabled') === 'true';
+  private readonly logto = this.e2eEnabled
+    ? null
+    : new LogtoClient({
+        endpoint: environment.logto.endpoint,
+        appId: environment.logto.appId,
+        resources: [environment.logto.resource],
+        scopes: [UserScope.Email, UserScope.Profile, UserScope.Roles, UserScope.CustomData],
+      });
+
+  private readonly tokenState = signal<string | null>(null);
+  private readonly userState = signal<AuthUser | null>(null);
+  private readonly readyState = signal(false);
+  private initPromise: Promise<void> | null = null;
 
   readonly user = this.userState.asReadonly();
   readonly isAuthenticated = computed(() => this.userState() !== null);
   readonly isAdmin = computed(() => this.userState()?.role === 'ADMIN');
+  readonly ready = this.readyState.asReadonly();
+
+  init(): Promise<void> {
+    this.initPromise ??= this.doInit();
+    return this.initPromise;
+  }
+
+  private async doInit(): Promise<void> {
+    try {
+      if (this.e2eEnabled) {
+        this.restoreE2eSession();
+        return;
+      }
+      if (this.isCallback()) {
+        await this.logto!.handleSignInCallback(window.location.href);
+        const redirectTo = sessionStorage.getItem('shopstack.redirectTo') ?? '/catalog';
+        sessionStorage.removeItem('shopstack.redirectTo');
+        window.history.replaceState({}, document.title, redirectTo);
+      }
+      await this.refresh();
+    } catch {
+      this.tokenState.set(null);
+      this.userState.set(null);
+    } finally {
+      this.readyState.set(true);
+    }
+  }
+
+  async login(redirectTo = '/catalog'): Promise<void> {
+    if (this.e2eEnabled) {
+      sessionStorage.setItem('shopstack.redirectTo', redirectTo);
+      return;
+    }
+    sessionStorage.setItem('shopstack.redirectTo', redirectTo);
+    await this.logto!.signIn(`${window.location.origin}/callback`);
+  }
+
+  async logout(): Promise<void> {
+    this.tokenState.set(null);
+    this.userState.set(null);
+    if (this.e2eEnabled) {
+      localStorage.removeItem('shopstack.e2e.auth');
+      return;
+    }
+    await this.logto!.signOut(window.location.origin);
+  }
 
   token(): string | null {
     return this.tokenState();
   }
 
-  login(email: string, password: string): Observable<AuthResponse> {
-    return this.http
-      .post<AuthResponse>(apiUrl('/api/auth/login'), { email, password })
-      .pipe(tap((response) => this.persist(response)));
+  setE2eSession(token: string, user: AuthUser): void {
+    if (!this.e2eEnabled) return;
+    this.tokenState.set(token);
+    this.userState.set(user);
+    localStorage.setItem('shopstack.e2e.auth', JSON.stringify({ token, user }));
+    this.readyState.set(true);
   }
 
-  register(email: string, password: string, displayName: string): Observable<AuthResponse> {
-    return this.http
-      .post<AuthResponse>(apiUrl('/api/auth/register'), { email, password, displayName })
-      .pipe(tap((response) => this.persist(response)));
-  }
-
-  logout(): void {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-    this.tokenState.set(null);
-    this.userState.set(null);
-  }
-
-  private persist(response: AuthResponse): void {
-    if (!response.accessToken || !response.user) {
+  private restoreE2eSession(): void {
+    const raw = localStorage.getItem('shopstack.e2e.auth');
+    if (!raw) {
+      this.tokenState.set(null);
+      this.userState.set(null);
       return;
     }
-    localStorage.setItem(TOKEN_KEY, response.accessToken);
-    localStorage.setItem(USER_KEY, JSON.stringify(response.user));
-    this.tokenState.set(response.accessToken);
-    this.userState.set(response.user);
+    try {
+      const parsed = JSON.parse(raw) as { token: string; user: AuthUser };
+      if (parsed?.token && parsed?.user?.email) {
+        this.tokenState.set(parsed.token);
+        this.userState.set(parsed.user);
+      }
+    } catch {
+      localStorage.removeItem('shopstack.e2e.auth');
+      this.tokenState.set(null);
+      this.userState.set(null);
+    }
   }
-}
 
-function readUser(): AuthUser | null {
-  const raw = localStorage.getItem(USER_KEY);
-  if (!raw) {
-    return null;
+  private async refresh(): Promise<void> {
+    const authenticated = await this.logto!.isAuthenticated();
+    if (!authenticated) {
+      this.tokenState.set(null);
+      this.userState.set(null);
+      return;
+    }
+    const [token, claims] = await Promise.all([
+      this.logto!.getAccessToken(environment.logto.resource),
+      this.logto!.getIdTokenClaims(),
+    ]);
+    this.tokenState.set(token ?? null);
+    const roles = (claims?.roles as string[] | undefined) ?? [];
+    const role = roles.some((r) => r.toUpperCase() === 'ADMIN') ? 'ADMIN' : 'USER';
+    this.userState.set({
+      id: claims?.sub ?? '',
+      email: claims?.email ?? '',
+      displayName: claims?.name ?? claims?.username ?? claims?.email ?? 'Usuario',
+      role,
+    });
   }
-  try {
-    return JSON.parse(raw) as AuthUser;
-  } catch {
-    localStorage.removeItem(USER_KEY);
-    return null;
+
+  private isCallback(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    return window.location.pathname === '/callback' && params.has('code') && params.has('state');
   }
 }

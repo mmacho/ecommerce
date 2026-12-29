@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+﻿import { test as base, expect } from '@playwright/test';
 import { AuthPage } from '../pages/auth.page';
 import { CartPage } from '../pages/cart.page';
 import { CatalogPage } from '../pages/catalog.page';
@@ -22,8 +22,9 @@ interface Fixtures {
 }
 
 /**
- * Page-object + test-data fixtures. `signedInCustomer` registers a brand-new user through the
- * UI before the test body runs, so tests never depend on seeded demo accounts.
+ * Page-object + test-data fixtures. `signedInCustomer` provisions a fresh user through the
+ * e2e-only backend token endpoint (enabled in CI/test profile) and injects the session into the
+ * browser, so tests never depend on seeded demo accounts or external IdP UI.
  */
 export const test = base.extend<Fixtures>({
   apiBaseUrl: async ({}, use) => use(process.env['E2E_API_URL'] ?? 'http://localhost:8080'),
@@ -35,12 +36,28 @@ export const test = base.extend<Fixtures>({
   notifications: async ({ page }, use) => use(new NotificationsPage(page)),
 
   customer: async ({}, use) => {
-    const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    await use({ email: `student-${suffix}@example.com`, password: 'Secret123!' });
+    const unique = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    await use({
+      email: `e2e-${unique}@example.com`,
+      password: 'Passw0rd!',
+    });
   },
 
-  signedInCustomer: async ({ auth, customer }, use) => {
-    await auth.register(customer.email, customer.password, 'E2E Student');
+  signedInCustomer: async ({ page, request, apiBaseUrl, customer }, use) => {
+    const res = await request.post(`${apiBaseUrl}/api/e2e/auth/token`, {
+      data: { email: customer.email, displayName: 'E2E Customer', role: 'USER' },
+    });
+    expect(res.ok()).toBeTruthy();
+    const body = (await res.json()) as {
+      token: string;
+      user: { id: string; email: string; displayName: string; role: string };
+    };
+    await page.addInitScript((session) => {
+      localStorage.setItem('shopstack.e2e.enabled', 'true');
+      localStorage.setItem('shopstack.e2e.auth', JSON.stringify(session));
+    }, body);
+    await page.goto('/catalog');
+    await expect(page.getByTestId('logout')).toBeVisible();
     await use(customer);
   },
 });

@@ -25,6 +25,7 @@ description: Implement or review backend security in this repo (Spring Boot 4 / 
 - Public allowlist only: `/api/auth/**`, actuator health, swagger/OpenAPI, `GET /api/products/**`, `GET /api/categories/**`, `POST /api/payments/webhook` (secret-validated in handler). Everything else authenticated.
 - `/mcp` and `/mcp/**` require authentication when MCP is enabled; MCP disabled by default (`shopstack.mcp.enabled=false`).
 - JWT: fixed HS256 decoder (`NimbusJwtDecoder.withSecretKey(...).macAlgorithm(HS256)`), secret >= 32 bytes, env-injected; never accept `alg` from token header.
+- M2M (optional, disabled by default): when `app.security.m2m.enabled=true`, trust an external OIDC issuer (`app.security.m2m.issuer`) via JWKS and validate audience (`app.security.m2m.audience`). Map external `scope`/`scp` to `SCOPE_*`. Keep ShopStack user JWT flow unchanged. Never accept untrusted issuer/audience.
 - No secrets/PII/tokens in logs. Errors are RFC 9457 ProblemDetail; no stack traces / internal messages to clients.
 
 ## Endpoint change workflow (fail-closed)
@@ -91,6 +92,8 @@ description: Implement or review backend security in this repo (Spring Boot 4 / 
 - Principal: `shared.security.CurrentUser.from(Jwt)`; never trust user IDs from body for ownership.
 - Errors: `ApiException.*` -> RFC9457 ProblemDetail via `GlobalExceptionHandler`.
 - CORS: keep allowed/exposed headers in sync with real client behavior (`If-Match`/`ETag` required for optimistic concurrency).
+- M2M config: `app.security.m2m.enabled=false` by default; env vars `M2M_ENABLED`, `M2M_ISSUER`, `M2M_AUDIENCE`. Decoder is multi-issuer only when enabled (ShopStack HS256 + external OIDC JWKS). `CurrentUser.from` falls back to `SystemActors.SYSTEM_USER_ID` for non-UUID M2M subjects (auditing-safe); do not grant M2M scopes to user-owned endpoints unless explicitly designed.
+- Logto user login (POC): external user tokens (non-UUID subject, no `client_id`) are provisioned/linked by `external_issuer+external_subject` and JWT `sub` is rewritten to internal UUID. Roles come from `roles` claim array / `role` claim; fallback is safe default (`USER`) unless explicitly configured.
 
 ## Tests (minimum)
 - `@SpringBootTest`/MockMvc: unauthenticated protected endpoint -> 401; forbidden -> 403.
