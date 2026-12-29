@@ -27,6 +27,16 @@
         "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
         "enabled": true
       },
+      "sonarqube": {
+        "type": "local",
+        "command": ["npx", "-y", "sonarqube-mcp-server@latest"],
+        "environment": {
+          "SONARQUBE_URL": "https://sonarcloud.io",
+          "SONARQUBE_TOKEN": "{env:SONARQUBE_TOKEN}",
+          "SONARQUBE_ORGANIZATION": "mmacho"
+        },
+        "enabled": false
+      },
       "postgres": {
         "type": "local",
         "command": [
