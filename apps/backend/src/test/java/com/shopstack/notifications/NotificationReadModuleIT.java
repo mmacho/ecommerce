@@ -75,4 +75,26 @@ class NotificationReadModuleIT {
 			.isInstanceOf(ApiException.NotFound.class);
 	}
 
+	@Test
+	void markReadByOtherUserFailsWithoutMutation() {
+		UUID owner = UUID.randomUUID();
+		UUID other = UUID.randomUUID();
+		notifyUser.handle(new NotifyUserCommand(owner, UUID.randomUUID(), NotificationType.PAYMENT_SUCCEEDED,
+				"Pago recibido", "Pago ok", "owner@test.dev"));
+
+		NotificationResponse notification = listNotifications
+			.handle(new ListNotificationsQuery(owner, PageRequest.of(0, 10)))
+			.getContent()
+			.getFirst();
+
+		assertThatThrownBy(() -> markRead
+			.handle(new MarkNotificationReadCommand(notification.id(), other, notification.version())))
+			.isInstanceOf(ApiException.NotFound.class);
+
+		NotificationResponse after = listNotifications.handle(new ListNotificationsQuery(owner, PageRequest.of(0, 10)))
+			.getContent()
+			.getFirst();
+		assertThat(after.read()).isFalse();
+	}
+
 }

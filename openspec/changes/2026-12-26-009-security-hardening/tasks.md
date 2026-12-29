@@ -4,8 +4,8 @@
 
 ## Fase 0 - Baseline
 - [x] Añadir headers de seguridad en `vercel.json` (CSP/HSTS/XCTO/Referrer-Policy/Permissions-Policy/frame).
-- [ ] Añadir `SWAGGER_ENABLED` (default true demo) y documentar uso prod.
-- [ ] Cap de paginación (`max-page-size`) y tests.
+- [x] `SWAGGER_ENABLED` se mantiene en `true` por decisión POC (documentado; no best practice prod).
+- [x] Cap de paginación (`max-page-size`) y tests.
 - [x] Rate limit por rutas sensibles + respuesta 429 ProblemDetail; tests (auth/pagos/orders POST).
 - [ ] Fail-fast de secretos/config críticos en entorno desplegado (JWT interno si aplica, webhook, OIDC/M2M cuando esté habilitado).
 

@@ -87,6 +87,20 @@ class OrderLifecycleModuleIT {
 		assertThat(cancelled.status()).isEqualTo("CANCELLED");
 	}
 
+	@Test
+	void cancelByOtherUserFailsWithoutMutation() {
+		UUID owner = UUID.randomUUID();
+		OrderResponse order = placeOrder(owner, "00000000-0000-7000-8000-000000000022");
+		OrderResponse current = getOrder.handle(new GetOrderQuery(order.id(), owner, false));
+
+		assertThatThrownBy(() -> cancelOrder
+			.handle(new CancelOrderCommand(order.id(), current.version(), UUID.randomUUID(), false)))
+			.isInstanceOf(ApiException.Forbidden.class);
+
+		OrderResponse after = getOrder.handle(new GetOrderQuery(order.id(), owner, false));
+		assertThat(after.status()).isEqualTo("PENDING_PAYMENT");
+	}
+
 	private OrderResponse placeOrder(UUID userId, String productIdRaw) {
 		ensureUser(userId);
 		UUID productId = UUID.fromString(productIdRaw);

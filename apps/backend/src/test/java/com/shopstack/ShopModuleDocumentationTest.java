@@ -1,5 +1,7 @@
 package com.shopstack;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.modulith.core.ApplicationModules;
@@ -21,6 +23,7 @@ class ShopModuleDocumentationTest {
 			.writeIndividualModulesAsPlantUml()
 			.writeModuleCanvases()
 			.writeAggregatingDocument();
+		assertThat(MODULES.stream().count()).isPositive();
 	}
 
 }
