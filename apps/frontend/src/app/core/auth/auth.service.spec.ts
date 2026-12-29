@@ -38,6 +38,7 @@ describe('AuthService (Logto)', () => {
     logtoMock.isAuthenticated.mockResolvedValue(false);
     localStorage.clear();
     sessionStorage.clear();
+    window.history.pushState({}, '', '/');
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({});
   });
@@ -66,6 +67,46 @@ describe('AuthService (Logto)', () => {
     expect(logtoMock.signIn).toHaveBeenCalled();
     await service.logout();
     expect(logtoMock.signOut).toHaveBeenCalled();
+    expect(service.isAuthenticated()).toBe(false);
+  });
+
+  it('handles callback and restores redirect', async () => {
+    window.history.pushState({}, '', '/callback?code=a&state=b');
+    sessionStorage.setItem('shopstack.redirectTo', '/orders');
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    expect(logtoMock.handleSignInCallback).toHaveBeenCalled();
+    expect(sessionStorage.getItem('shopstack.redirectTo')).toBeNull();
+  });
+
+  it('recovers from init errors', async () => {
+    logtoMock.isAuthenticated.mockRejectedValueOnce(new Error('boom'));
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    expect(service.isAuthenticated()).toBe(false);
+    expect(service.user()).toBeNull();
+  });
+
+  it('maps admin role and missing claims safely', async () => {
+    logtoMock.isAuthenticated.mockResolvedValue(true);
+    logtoMock.getAccessToken.mockResolvedValueOnce(null);
+    logtoMock.getIdTokenClaims.mockResolvedValueOnce({
+      sub: undefined,
+      roles: ['ADMIN'],
+      username: 'admin',
+    });
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    expect(service.isAdmin()).toBe(true);
+    expect(service.token()).toBeNull();
+    expect(service.user()?.displayName).toBe('admin');
+    expect(service.user()?.id).toBe('');
+  });
+
+  it('ignores setE2eSession when e2e mode is disabled', async () => {
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    service.setE2eSession('tok', { id: '1', email: 'e@x.com', displayName: 'E', role: 'USER' });
     expect(service.isAuthenticated()).toBe(false);
   });
 });
@@ -123,5 +164,12 @@ describe('AuthService (e2e mode)', () => {
     await service.init();
     expect(service.isAuthenticated()).toBe(false);
     expect(service.token()).toBeNull();
+  });
+
+  it('ignores incomplete stored session payload', async () => {
+    localStorage.setItem('shopstack.e2e.auth', JSON.stringify({ token: '', user: {} }));
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    expect(service.isAuthenticated()).toBe(false);
   });
 });
