@@ -19,7 +19,7 @@ public class ExternalUserSyncService {
 	@Transactional
 	public UserAccount sync(String issuer, String subject, @Nullable String email, @Nullable String displayName,
 			@Nullable List<String> roles, boolean emailVerified) {
-		UserRole role = resolveRole(email, roles);
+		UserRole role = resolveRole(roles);
 		String normalizedEmail = normalizeEmail(email, subject);
 		String safeName = (displayName == null || displayName.isBlank()) ? defaultName(normalizedEmail) : displayName;
 		return repository.findByExternalIssuerAndExternalSubject(issuer, subject).map(existing -> {
@@ -40,7 +40,7 @@ public class ExternalUserSyncService {
 		});
 	}
 
-	private static UserRole resolveRole(@Nullable String email, @Nullable List<String> roles) {
+	private static UserRole resolveRole(@Nullable List<String> roles) {
 		if (roles != null && roles.stream().anyMatch(r -> "ADMIN".equalsIgnoreCase(r))) {
 			return UserRole.ADMIN;
 		}
