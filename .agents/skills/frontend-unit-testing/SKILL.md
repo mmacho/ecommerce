@@ -28,6 +28,7 @@ Agentic note: no official Vitest/Angular "agent skill" is vendored in-repo beyon
 ## Patterns (best practices)
 - AAA / Arrange-Act-Assert. One behavior per test; name tests by behavior (`it('shows error when ...')`).
 - Deterministic: no real network, no uncontrolled real clock, no order dependence.
+- Isolate stateful services: `TestBed.resetTestingModule()` in `beforeEach` (or provide a fresh instance) so cached/singleton state (`initPromise`, signals, mocks) doesn't leak across tests. Flaky-pass locally / fail-in-CI is a bug.
 - After async/signal changes: `await fixture.whenStable()`; `fixture.detectChanges()` only when needed.
 - Assert observable behavior (text, role, `data-testid`, rendered attribute/state), not irrelevant private internals.
 - HTTP: `provideHttpClient()` + `provideHttpClientTesting()`; inject `HttpTestingController`; verify request method/url/body; `flush()`/`error()`; cover success and error; `httpMock.verify()` in `afterEach`.

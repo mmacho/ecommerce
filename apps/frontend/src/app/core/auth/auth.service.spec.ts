@@ -35,6 +35,7 @@ describe('AuthService (Logto)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     logtoMock.isAuthenticated.mockResolvedValue(false);
+    TestBed.resetTestingModule();
     TestBed.configureTestingModule({});
   });
 
