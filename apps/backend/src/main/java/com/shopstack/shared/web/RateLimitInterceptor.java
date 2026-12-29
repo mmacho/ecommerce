@@ -7,7 +7,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import org.springframework.beans.factory.annotation.Value;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -25,20 +25,19 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 
 	private final Map<String, Deque<Long>> hits = new ConcurrentHashMap<>();
 
-	private final int maxRequestsPerMinute;
+	private final RateLimitProperties properties;
 
-	public RateLimitInterceptor(@Value("${app.rate-limit.requests-per-minute:60}") int maxRequestsPerMinute) {
-		this.maxRequestsPerMinute = maxRequestsPerMinute;
+	public RateLimitInterceptor(RateLimitProperties properties) {
+		this.properties = properties;
 	}
 
 	@Override
 	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
-		String path = request.getRequestURI();
-		if (!isSensitive(path)) {
+		String bucket = bucket(request.getRequestURI(), request.getMethod());
+		if (bucket == null) {
 			return true;
 		}
 
-		String bucket = path.startsWith("/api/auth") ? "auth" : "payments";
 		String key = request.getRemoteAddr() + "|" + bucket;
 		long now = System.currentTimeMillis();
 
@@ -47,7 +46,7 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 			while (!window.isEmpty() && now - window.peekFirst() >= WINDOW_MS) {
 				window.pollFirst();
 			}
-			if (window.size() >= maxRequestsPerMinute) {
+			if (window.size() >= properties.requestsPerMinute()) {
 				throw new ApiException.TooManyRequests(
 						"Rate limit exceeded for " + bucket + ". Retry in less than a minute.");
 			}
@@ -56,8 +55,17 @@ public class RateLimitInterceptor implements HandlerInterceptor {
 		return true;
 	}
 
-	private boolean isSensitive(String path) {
-		return path.startsWith("/api/auth") || path.startsWith("/api/payments");
+	static @Nullable String bucket(String path, String method) {
+		if (path.startsWith("/api/auth")) {
+			return "auth";
+		}
+		if (path.startsWith("/api/payments")) {
+			return "payments";
+		}
+		if (path.startsWith("/api/orders") && "POST".equalsIgnoreCase(method)) {
+			return "orders";
+		}
+		return null;
 	}
 
 }
