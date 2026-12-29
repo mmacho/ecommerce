@@ -30,6 +30,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 
 @SpringBootTest(properties = "shopstack.mcp.enabled=true")
 @AutoConfigureMockMvc
@@ -104,7 +105,8 @@ class M2mJwtFlowIT {
 		String token = signedToken("shopstack.read", "https://api.shopstack.local", issuer,
 				Instant.now().plusSeconds(300));
 
-		var result = mockMvc.perform(get("/mcp").accept("application/json").header("Authorization", "Bearer " + token))
+		MvcResult result = mockMvc
+			.perform(get("/mcp").accept("application/json").header("Authorization", "Bearer " + token))
 			.andReturn();
 		int status = result.getResponse().getStatus();
 		String body = result.getResponse().getContentAsString();
