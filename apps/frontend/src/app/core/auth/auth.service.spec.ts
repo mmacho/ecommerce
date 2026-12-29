@@ -30,11 +30,14 @@ vi.mock('@logto/browser', () => ({
 }));
 
 import { AuthService } from './auth.service';
+import { afterEach } from 'vitest';
 
 describe('AuthService (Logto)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     logtoMock.isAuthenticated.mockResolvedValue(false);
+    localStorage.clear();
+    sessionStorage.clear();
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({});
   });
@@ -64,5 +67,61 @@ describe('AuthService (Logto)', () => {
     await service.logout();
     expect(logtoMock.signOut).toHaveBeenCalled();
     expect(service.isAuthenticated()).toBe(false);
+  });
+});
+
+describe('AuthService (e2e mode)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    localStorage.setItem('shopstack.e2e.enabled', 'true');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+
+  it('restores e2e session from localStorage', async () => {
+    localStorage.setItem(
+      'shopstack.e2e.auth',
+      JSON.stringify({
+        token: 't',
+        user: { id: '1', email: 'e@x.com', displayName: 'E', role: 'USER' },
+      }),
+    );
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    expect(service.isAuthenticated()).toBe(true);
+    expect(service.token()).toBe('t');
+    expect(service.user()?.email).toBe('e@x.com');
+  });
+
+  it('sets and clears e2e session', async () => {
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    service.setE2eSession('tok', { id: '1', email: 'e@x.com', displayName: 'E', role: 'ADMIN' });
+    expect(service.isAuthenticated()).toBe(true);
+    expect(service.isAdmin()).toBe(true);
+    await service.logout();
+    expect(service.isAuthenticated()).toBe(false);
+    expect(localStorage.getItem('shopstack.e2e.auth')).toBeNull();
+  });
+
+  it('login stores redirect without calling Logto', async () => {
+    const service = TestBed.inject(AuthService);
+    await service.login('/cart');
+    expect(sessionStorage.getItem('shopstack.redirectTo')).toBe('/cart');
+    expect(logtoMock.signIn).not.toHaveBeenCalled();
+  });
+
+  it('handles missing/invalid stored session', async () => {
+    localStorage.setItem('shopstack.e2e.auth', '{bad');
+    const service = TestBed.inject(AuthService);
+    await service.init();
+    expect(service.isAuthenticated()).toBe(false);
+    expect(service.token()).toBeNull();
   });
 });
