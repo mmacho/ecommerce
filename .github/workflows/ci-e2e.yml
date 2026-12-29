@@ -73,7 +73,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Enable e2e auth mode for frontend
-        run: node -e "const fs=require('fs'); const p='apps/frontend/src/environments/environment.ts'; fs.writeFileSync(p, fs.readFileSync(p,'utf8').replace('e2eAuthEnabled: false','e2eAuthEnabled: true'));"
+        run: |
+          node -e "const fs=require('fs'); const p='apps/frontend/src/environments/environment.ts'; fs.writeFileSync(p, fs.readFileSync(p,'utf8').replace('e2eAuthEnabled: false','e2eAuthEnabled: true'));"
 
       - name: Install Playwright browser
         run: pnpm --filter @shopstack/e2e exec playwright install --with-deps chromium
