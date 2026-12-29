@@ -294,12 +294,19 @@ class SecurityConfigTest {
 
 	@Test
 	@DisplayName("buildM2mDecoder builds a decoder for issuer")
-	void buildM2mDecoder_builds() {
-		M2mProperties props = new M2mProperties(true, "https://issuer.example/oidc/", "https://api.shopstack.local");
+	void buildM2mDecoder_builds() throws Exception {
+		HttpServer server = jwksServer();
+		try {
+			String issuer = "http://localhost:" + server.getAddress().getPort();
+			M2mProperties props = new M2mProperties(true, issuer, "https://api.shopstack.local");
 
-		JwtDecoder decoder = SecurityConfig.buildM2mDecoder(props);
+			JwtDecoder decoder = SecurityConfig.buildM2mDecoder(props);
 
-		assertThat(decoder).isNotNull();
+			assertThat(decoder).isNotNull();
+		}
+		finally {
+			server.stop(0);
+		}
 	}
 
 	@Test
@@ -357,6 +364,14 @@ class SecurityConfigTest {
 		server.start();
 		try {
 			String issuer = "http://localhost:" + server.getAddress().getPort();
+			String discovery = "{\"issuer\":\"" + issuer + "\",\"jwks_uri\":\"" + issuer + "/jwks\"}";
+			server.createContext("/.well-known/openid-configuration", exchange -> {
+				byte[] body = discovery.getBytes(StandardCharsets.UTF_8);
+				exchange.getResponseHeaders().add("Content-Type", "application/json");
+				exchange.sendResponseHeaders(200, body.length);
+				exchange.getResponseBody().write(body);
+				exchange.close();
+			});
 			SecretKey key = new SecretKeySpec("0123456789abcdef0123456789abcdef".getBytes(StandardCharsets.UTF_8),
 					"HmacSHA256");
 			M2mProperties m2m = new M2mProperties(true, issuer, "https://api.shopstack.local");
@@ -397,8 +412,10 @@ class SecurityConfigTest {
 	@DisplayName("jwtDecoder M2M enabled still accepts internal ShopStack token")
 	void jwtDecoder_m2mEnabled_acceptsInternalToken() throws Exception {
 		HttpServer server = HttpServer.create(new InetSocketAddress(0), 0);
+		RSAKey rsaKey = new RSAKeyGenerator(2048).keyID("test-kid").generate();
+		String jwks = "{\"keys\":[" + rsaKey.toPublicJWK().toJSONString() + "]}";
 		server.createContext("/jwks", exchange -> {
-			byte[] body = "{\"keys\":[]}".getBytes(StandardCharsets.UTF_8);
+			byte[] body = jwks.getBytes(StandardCharsets.UTF_8);
 			exchange.getResponseHeaders().add("Content-Type", "application/json");
 			exchange.sendResponseHeaders(200, body.length);
 			exchange.getResponseBody().write(body);
@@ -407,6 +424,14 @@ class SecurityConfigTest {
 		server.start();
 		try {
 			String issuer = "http://localhost:" + server.getAddress().getPort();
+			String discovery = "{\"issuer\":\"" + issuer + "\",\"jwks_uri\":\"" + issuer + "/jwks\"}";
+			server.createContext("/.well-known/openid-configuration", exchange -> {
+				byte[] body = discovery.getBytes(StandardCharsets.UTF_8);
+				exchange.getResponseHeaders().add("Content-Type", "application/json");
+				exchange.sendResponseHeaders(200, body.length);
+				exchange.getResponseBody().write(body);
+				exchange.close();
+			});
 			SecretKey key = new SecretKeySpec("0123456789abcdef0123456789abcdef".getBytes(StandardCharsets.UTF_8),
 					"HmacSHA256");
 			M2mProperties m2m = new M2mProperties(true, issuer, "https://api.shopstack.local");
@@ -430,6 +455,30 @@ class SecurityConfigTest {
 		finally {
 			server.stop(0);
 		}
+	}
+
+	private static HttpServer jwksServer() throws Exception {
+		RSAKey rsaKey = new RSAKeyGenerator(2048).keyID("test-kid").generate();
+		String jwks = "{\"keys\":[" + rsaKey.toPublicJWK().toJSONString() + "]}";
+		HttpServer server = HttpServer.create(new InetSocketAddress(0), 0);
+		server.createContext("/jwks", exchange -> {
+			byte[] body = jwks.getBytes(StandardCharsets.UTF_8);
+			exchange.getResponseHeaders().add("Content-Type", "application/json");
+			exchange.sendResponseHeaders(200, body.length);
+			exchange.getResponseBody().write(body);
+			exchange.close();
+		});
+		server.start();
+		String issuer = "http://localhost:" + server.getAddress().getPort();
+		String discovery = "{\"issuer\":\"" + issuer + "\",\"jwks_uri\":\"" + issuer + "/jwks\"}";
+		server.createContext("/.well-known/openid-configuration", exchange -> {
+			byte[] body = discovery.getBytes(StandardCharsets.UTF_8);
+			exchange.getResponseHeaders().add("Content-Type", "application/json");
+			exchange.sendResponseHeaders(200, body.length);
+			exchange.getResponseBody().write(body);
+			exchange.close();
+		});
+		return server;
 	}
 
 }
