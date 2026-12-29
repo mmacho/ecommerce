@@ -45,6 +45,8 @@ description: Create or review GitHub repo/CI configuration for this repo. Use wh
 
 ## GitHub ecosystem best practices
 - **Branch protection/rulesets:** require CI checks, no force-push to main, review before merge (configure in GitHub settings).
+- **Required status check names (gotcha):** rulesets match the **check-run context name** reported by GitHub Actions (usually the job `name`, e.g. `Spotless - Checkstyle - Modulith - JaCoCo - SpotBugs/PMD`), not the workflow name or the PR UI's prefixed label (`CI - Backend / ... (pull_request)`). When adding required checks, pick from the repo's actual check-run names (`gh pr checks <n>`, or GitHub API `commits/<sha>/check-runs`).
+- **PR flow:** `gh pr create` / web → `gh pr checks <n>` / `gh run view --log-failed <run-id>` → merge only when green + review passes. Prefer **Squash and merge** (manual/confirmed): `gh pr merge <n> --squash --delete-branch`. Do not auto-merge by default.
 - **Security & quality:** enable Dependabot alerts/updates, secret scanning/push protection, code scanning (CodeQL), dependency review as needed.
 - **PRs/issues:** small PRs, template/checklist, link issue/spec; avoid committing generated secrets.
 - **Releases/deploys:** environments with protection rules and scoped secrets; prefer OIDC.
