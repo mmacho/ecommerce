@@ -168,8 +168,11 @@ public class SecurityConfig {
 		}
 	}
 
-	private static NimbusJwtDecoder buildM2mDecoder(M2mProperties m2mProperties) {
-		String issuer = m2mProperties.issuer().replaceAll("/+$", "");
+	static NimbusJwtDecoder buildM2mDecoder(M2mProperties m2mProperties) {
+		String issuer = m2mProperties.issuer();
+		while (issuer.endsWith("/")) {
+			issuer = issuer.substring(0, issuer.length() - 1);
+		}
 		String jwkSetUri = issuer + "/jwks";
 		DefaultJWTProcessor<SecurityContext> jwtProcessor = new DefaultJWTProcessor<>();
 		JWKSource<SecurityContext> jwkSource;

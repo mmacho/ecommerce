@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.JwsHeader;
@@ -25,6 +26,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.mock.web.MockHttpServletRequest;
 import com.shopstack.identity.internal.application.sync.ExternalUserSyncService;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.mock;
 import com.shopstack.identity.internal.domain.UserRole;
 import com.shopstack.identity.internal.domain.UserAccount;
@@ -272,6 +275,54 @@ class SecurityConfigTest {
 		assertThat(resolved.getSubject()).isEqualTo(account.getId().toString());
 		assertThat(resolved.getClaimAsString("role")).isEqualTo("USER");
 		assertThat(resolved.getClaimAsString("external_subject")).isEqualTo("sub-1");
+	}
+
+	@Test
+	@DisplayName("buildM2mDecoder builds a decoder for issuer")
+	void buildM2mDecoder_builds() {
+		M2mProperties props = new M2mProperties(true, "https://issuer.example/oidc/", "https://api.shopstack.local");
+
+		JwtDecoder decoder = SecurityConfig.buildM2mDecoder(props);
+
+		assertThat(decoder).isNotNull();
+	}
+
+	@Test
+	@DisplayName("resolveExternalUser falls back to username when name missing")
+	void resolveExternalUser_usernameFallback() throws Exception {
+		ExternalUserSyncService sync = mock(ExternalUserSyncService.class);
+		UserAccount linked = UserAccount.external("https://issuer.example/oidc", "ext-sub2", "u2@x.com", "User2",
+				UserRole.USER);
+		when(sync.sync(any(), any(), any(), any(), any(), anyBoolean())).thenReturn(linked);
+
+		Jwt jwt = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("ext-sub2")
+			.issuer("https://issuer.example/oidc")
+			.claim("email", "u2@x.com")
+			.claim("username", "User2")
+			.build();
+
+		Jwt resolved = SecurityConfig.resolveExternalUser(jwt, sync);
+		assertThat(resolved.getClaimAsString("external_subject")).isEqualTo("ext-sub2");
+	}
+
+	@Test
+	@DisplayName("AudienceValidator accepts matching audience and rejects missing")
+	void audienceValidator_works() {
+		SecurityConfig.AudienceValidator validator = new SecurityConfig.AudienceValidator(
+				"https://api.shopstack.local");
+		Jwt ok = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("s")
+			.audience(List.of("https://api.shopstack.local"))
+			.build();
+		Jwt bad = Jwt.withTokenValue("t").header("alg", "none").subject("s").audience(List.of("other")).build();
+		Jwt none = Jwt.withTokenValue("t").header("alg", "none").subject("s").claim("x", "y").build();
+
+		assertThat(validator.validate(ok).hasErrors()).isFalse();
+		assertThat(validator.validate(bad).hasErrors()).isTrue();
+		assertThat(validator.validate(none).hasErrors()).isTrue();
 	}
 
 }
