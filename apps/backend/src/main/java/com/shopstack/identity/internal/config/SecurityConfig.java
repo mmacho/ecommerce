@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import jakarta.servlet.http.HttpServletResponse;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -45,15 +44,11 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
-import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.web.cors.CorsConfiguration;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-@Slf4j
 @Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
 @EnableConfigurationProperties({ AdminBootstrapProperties.class, SecurityProperties.class, CorsProperties.class,
@@ -165,9 +160,22 @@ public class SecurityConfig {
 	static boolean isMachineClientToken(Jwt jwt, String subject) {
 		String clientId = jwt.getClaimAsString("client_id");
 		if (clientId == null || clientId.isBlank()) {
-			return false;
+			String email = jwt.getClaimAsString("email");
+			String name = jwt.getClaimAsString("name");
+			String username = jwt.getClaimAsString("username");
+			return (email == null || email.isBlank()) && (name == null || name.isBlank())
+					&& (username == null || username.isBlank());
 		}
-		return subject.equals(clientId) || "client_credentials".equals(jwt.getClaimAsString("grant_type"));
+		if (subject.equals(clientId) || "client_credentials".equals(jwt.getClaimAsString("grant_type"))) {
+			return true;
+		}
+		String email = jwt.getClaimAsString("email");
+		String name = jwt.getClaimAsString("name");
+		String username = jwt.getClaimAsString("username");
+		boolean hasRoles = !extractRoles(jwt).isEmpty();
+		boolean hasProfile = (email != null && !email.isBlank()) || (name != null && !name.isBlank())
+				|| (username != null && !username.isBlank());
+		return !hasRoles && !hasProfile;
 	}
 
 	static NimbusJwtDecoder buildM2mDecoder(M2mProperties m2mProperties) {
@@ -219,33 +227,9 @@ public class SecurityConfig {
 				.hasAnyAuthority("ROLE_USER", "ROLE_ADMIN", "SCOPE_shopstack.read", "SCOPE_shopstack.write")
 				.anyRequest()
 				.authenticated())
-			.oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter))
-				.authenticationEntryPoint(securityAuthenticationEntryPoint())
-				.accessDeniedHandler(securityAccessDeniedHandler()));
+			.oauth2ResourceServer(
+					oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)));
 		return http.build();
-	}
-
-	@Bean
-	AuthenticationEntryPoint securityAuthenticationEntryPoint() {
-		return (request, response, authException) -> {
-			log.warn("security_event=authentication_failed method={} path={}", request.getMethod(),
-					request.getRequestURI());
-			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-			response.setContentType("application/problem+json");
-			response.getWriter()
-				.write("{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication is required.\",\"code\":\"unauthorized\"}");
-		};
-	}
-
-	@Bean
-	AccessDeniedHandler securityAccessDeniedHandler() {
-		return (request, response, accessDeniedException) -> {
-			log.warn("security_event=access_denied method={} path={}", request.getMethod(), request.getRequestURI());
-			response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-			response.setContentType("application/problem+json");
-			response.getWriter()
-				.write("{\"type\":\"about:blank\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not have access to this resource.\",\"code\":\"forbidden\"}");
-		};
 	}
 
 	@Bean
