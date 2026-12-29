@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "pnpm --filter frontend build",
   "outputDirectory": "apps/frontend/dist/frontend/browser",
