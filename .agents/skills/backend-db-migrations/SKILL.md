@@ -33,7 +33,7 @@ description: Create and review Flyway SQL migrations for this repo (Flyway Commu
 - Index every FK used in joins/filters and columns used by `WHERE`/`ORDER BY`.
 - Add `NOT NULL`/`UNIQUE`/`CHECK`/defaults for invariants.
 - Use `timestamptz`, `uuid`, `numeric(...)` for money.
-- Add `COMMENT ON TABLE/COLUMN` for non-obvious business meaning/status values.
+- Add `COMMENT ON TABLE/COLUMN` for new/changed tables and columns (business meaning, units, status values, nullability semantics). Do not leave schema changes undocumented.
 
 ## Workflow
 1. Pick next version (`V{max+1}__<snake_case>.sql`).

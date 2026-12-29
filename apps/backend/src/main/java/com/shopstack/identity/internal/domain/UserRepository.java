@@ -11,4 +11,6 @@ public interface UserRepository extends JpaSpecificationExecutor<UserAccount>, J
 
 	boolean existsByEmailIgnoreCase(String email);
 
+	Optional<UserAccount> findByExternalIssuerAndExternalSubject(String externalIssuer, String externalSubject);
+
 }

@@ -1,4 +1,4 @@
-{
+﻿{
   "java.compile.nullAnalysis.mode": "automatic",
   "java.configuration.updateBuildConfiguration": "interactive",
   "maven.executable.preferMavenWrapper": true,
@@ -23,8 +23,8 @@
     "typescriptreact",
     "html"
   ],
-  "typescript.tsdk": "apps/frontend/node_modules/typescript/lib",
-  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "js/ts.tsdk.path": "apps/frontend/node_modules/typescript/lib",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "files.exclude": {
     "**/.git": true,
     "**/.DS_Store": true,
@@ -56,7 +56,7 @@
     }
   ],
   "sonarlint.connectedMode.project": {
-    "connectionId": "mmacho-sonarcloud",
+    "connectionId": "mmacho",
     "projectKey": "mmacho_ecommerce"
   }
 }

@@ -7,6 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.jayway.jsonpath.JsonPath;
 import com.shopstack.BaseIT;
+import com.shopstack.identity.internal.domain.UserAccount;
+import com.shopstack.identity.internal.domain.UserRepository;
+import com.shopstack.identity.internal.domain.UserRole;
+import com.shopstack.identity.internal.security.JwtService;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -51,6 +55,12 @@ class OrdersFlowIT extends BaseIT {
 
 	@Autowired
 	JdbcTemplate jdbc;
+
+	@Autowired
+	UserRepository userRepository;
+
+	@Autowired
+	JwtService jwtService;
 
 	@Test
 	void approvedPaymentMarksOrderPaidKeepsStockAndNotifies() throws Exception {
@@ -172,14 +182,10 @@ class OrdersFlowIT extends BaseIT {
 	// ------------------------------------------------------------------
 	// helpers
 
-	private String register() throws Exception {
-
+	private String register() {
 		String email = "student-" + UUID.randomUUID() + "@example.com";
-		HttpResponse<String> response = send("POST", "/api/auth/register", """
-				{"email":"%s","password":"Secret123!","displayName":"Test Student"}
-				""".formatted(email), null, Map.of());
-		assertEquals(201, response.statusCode(), response.body());
-		return JsonPath.read(response.body(), "$.accessToken");
+		UserAccount user = userRepository.save(new UserAccount(email, "N/A", "Test Student", UserRole.USER));
+		return jwtService.issueAccessToken(user);
 	}
 
 	private void addToCart(String token, String productId, int quantity) throws Exception {

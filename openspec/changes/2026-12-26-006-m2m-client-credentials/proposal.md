@@ -1,9 +1,13 @@
 > Estado: **planned / partial (diseño inicial)**; no hay implementación M2M `client_credentials` en backend.
 
-﻿# Cambio 006 - Credenciales M2M `client_credentials` (Zitadel/Logto managed)
+﻿# Cambio 006 - Autenticación con Logto IdP (M2M + usuarios)
+
+> Nota: el alcance evolucionó desde "M2M client_credentials" a autenticación unificada con Logto (M2M + login de usuarios Google/email) para POC.
 
 ## Intención
-Permitir que aplicaciones machine-to-machine (M2M) llamen a las APIs de ShopStack usando tokens OAuth2 `client_credentials` emitidos por un proveedor de identidad externo gestionado (Zitadel Cloud o Logto Cloud), sin romper el flujo actual de login de usuarios.
+Unificar autenticación en Logto (IdP externo) para:
+- M2M (`client_credentials`) para integraciones/agentes.
+- Login de usuarios (email/password + Google/social) sin mantener auth local en POC.
 
 ## Problema
 - La autenticación actual solo soporta JWTs de usuario final emitidos por ShopStack (`/api/auth/login|register`, HS256, claim `role`).

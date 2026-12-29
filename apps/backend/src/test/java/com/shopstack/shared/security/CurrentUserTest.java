@@ -13,54 +13,46 @@ import org.springframework.security.oauth2.jwt.Jwt;
 class CurrentUserTest {
 
 	@Test
-	@DisplayName("maps id, email and role from valid JWT")
-	void from_validJwt_mapsIdEmailAndRole() {
-		Jwt jwt = Jwt.withTokenValue("token")
+	@DisplayName("parses UUID subject as user identity")
+	void from_uuidSubject_returnsUser() {
+		UUID id = UUID.randomUUID();
+		Jwt jwt = Jwt.withTokenValue("t")
 			.header("alg", "none")
-			.subject("00000000-0000-0000-0000-000000000001")
-			.claim("email", "user@shopstack.dev")
-			.claim("role", "CUSTOMER")
+			.subject(id.toString())
+			.claim("email", "u@test.dev")
+			.claim("role", "USER")
 			.build();
 
 		CurrentUser user = CurrentUser.from(jwt);
 
-		assertThat(user.id()).isEqualTo(UUID.fromString("00000000-0000-0000-0000-000000000001"));
-		assertThat(user.email()).isEqualTo("user@shopstack.dev");
-		assertThat(user.role()).isEqualTo("CUSTOMER");
+		assertThat(user.id()).isEqualTo(id);
+		assertThat(user.email()).isEqualTo("u@test.dev");
+		assertThat(user.role()).isEqualTo("USER");
 		assertThat(user.isAdmin()).isFalse();
 	}
 
 	@Test
-	@DisplayName("reports admin role")
-	void from_adminRole_reportsAdmin() {
-		Jwt jwt = Jwt.withTokenValue("token")
+	@DisplayName("falls back to system actor for non-UUID subject (M2M)")
+	void from_nonUuidSubject_fallsBackToSystemActor() {
+		Jwt jwt = Jwt.withTokenValue("t")
 			.header("alg", "none")
-			.subject("00000000-0000-0000-0000-000000000001")
-			.claim("email", "admin@shopstack.dev")
-			.claim("role", "ADMIN")
+			.subject("client-app-123")
+			.claim("scope", "shopstack.read")
 			.build();
 
 		CurrentUser user = CurrentUser.from(jwt);
 
-		assertThat(user.isAdmin()).isTrue();
+		assertThat(user.id()).isEqualTo(SystemActors.SYSTEM_USER_ID);
+		assertThat(user.email()).isEqualTo("client-app-123");
+		assertThat(user.role()).isEqualTo("M2M");
 	}
 
 	@Test
-	@DisplayName("rejects missing subject with Unauthorized")
+	@DisplayName("rejects missing subject")
 	void from_missingSubject_throwsUnauthorized() {
-		Jwt jwt = Jwt.withTokenValue("token").header("alg", "none").claim("email", "user@shopstack.dev").build();
+		Jwt jwt = Jwt.withTokenValue("t").header("alg", "none").claim("role", "USER").build();
 
-		assertThatThrownBy(() -> CurrentUser.from(jwt)).isInstanceOf(ApiException.Unauthorized.class)
-			.hasMessageContaining("Invalid authenticated principal");
-	}
-
-	@Test
-	@DisplayName("rejects invalid subject with Unauthorized")
-	void from_invalidSubject_throwsUnauthorized() {
-		Jwt jwt = Jwt.withTokenValue("token").header("alg", "none").subject("not-a-uuid").build();
-
-		assertThatThrownBy(() -> CurrentUser.from(jwt)).isInstanceOf(ApiException.Unauthorized.class)
-			.hasMessageContaining("Invalid authenticated principal");
+		assertThatThrownBy(() -> CurrentUser.from(jwt)).isInstanceOf(ApiException.Unauthorized.class);
 	}
 
 }

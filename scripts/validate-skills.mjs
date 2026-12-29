@@ -27,7 +27,7 @@ for (const dir of dirs) {
   if (mojibakeMarkers.some((marker) => marker !== '\uFFFD' && text.includes(marker))) {
     errors.push(`${dir}: possible mojibake`);
   }
-  const m = text.match(/^---\n([\s\S]*?)\n---/);
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!m) {
     errors.push(`${dir}: missing frontmatter`);
     continue;

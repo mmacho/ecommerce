@@ -6,11 +6,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 import javax.crypto.SecretKey;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
@@ -22,6 +24,11 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.mock.web.MockHttpServletRequest;
+import com.shopstack.identity.internal.application.sync.ExternalUserSyncService;
+import static org.mockito.Mockito.mock;
+import com.shopstack.identity.internal.domain.UserRole;
+import com.shopstack.identity.internal.domain.UserAccount;
+import static org.mockito.Mockito.when;
 
 @DisplayName("Security config")
 class SecurityConfigTest {
@@ -86,7 +93,8 @@ class SecurityConfigTest {
 			.build();
 		Jwt jwt = encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims));
 
-		Jwt decoded = config.jwtDecoder(key).decode(jwt.getTokenValue());
+		Jwt decoded = config.jwtDecoder(key, new M2mProperties(false, null, null), mock(ExternalUserSyncService.class))
+			.decode(jwt.getTokenValue());
 
 		assertThat(decoded.getSubject()).isEqualTo("u1");
 	}
@@ -102,6 +110,73 @@ class SecurityConfigTest {
 		assertThat(converter.convert(withoutRole).getAuthorities()).extracting("authority")
 			.doesNotContain("ROLE_ADMIN")
 			.doesNotContain("ROLE_USER");
+	}
+
+	@Test
+	@DisplayName("maps scope claims to SCOPE authorities for M2M tokens")
+	void jwtAuthenticationConverter_mapsScopes() {
+		JwtAuthenticationConverter converter = config.jwtAuthenticationConverter();
+		Jwt m2m = Jwt.withTokenValue("t")
+			.header("alg", "RS256")
+			.subject("client-123")
+			.claim("scope", "shopstack.read shopstack.write")
+			.build();
+
+		assertThat(converter.convert(m2m).getAuthorities()).extracting("authority")
+			.contains("SCOPE_shopstack.read", "SCOPE_shopstack.write");
+	}
+
+	@Test
+	@DisplayName("rejects M2M config when enabled without issuer/audience")
+	void m2mProperties_enabled_requiresIssuerAndAudience() {
+		assertThatThrownBy(() -> new M2mProperties(true, " ", "api")).isInstanceOf(IllegalArgumentException.class);
+		assertThatThrownBy(() -> new M2mProperties(true, "https://issuer.example", ""))
+			.isInstanceOf(IllegalArgumentException.class);
+		assertThat(new M2mProperties(false, null, null).enabled()).isFalse();
+	}
+
+	@Test
+	@DisplayName("when M2M is disabled, external tokens signed with another key are rejected")
+	void jwtDecoder_m2mDisabled_rejectsExternalToken() {
+		SecretKey key = config
+			.jwtSecretKey(new SecurityProperties("12345678901234567890123456789012", Duration.ofHours(8)));
+		SecretKey otherKey = config
+			.jwtSecretKey(new SecurityProperties("abcdefghijklmnopqrstuvwxyz123456", Duration.ofHours(8)));
+		JwtEncoder otherEncoder = config.jwtEncoder(otherKey);
+		Instant now = Instant.now();
+		JwtClaimsSet claims = JwtClaimsSet.builder()
+			.issuer("https://external.example")
+			.subject("client-1")
+			.issuedAt(now)
+			.expiresAt(now.plusSeconds(60))
+			.claim("scope", "shopstack.read")
+			.build();
+		Jwt external = otherEncoder
+			.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims));
+
+		assertThatThrownBy(
+				() -> config.jwtDecoder(key, new M2mProperties(false, null, null), mock(ExternalUserSyncService.class))
+					.decode(external.getTokenValue()))
+			.isInstanceOf(Exception.class);
+	}
+
+	@Test
+	@DisplayName("audience validator accepts matching audience and rejects missing")
+	void audienceValidator_checksAudience() {
+		SecurityConfig.AudienceValidator validator = new SecurityConfig.AudienceValidator("api.shopstack");
+		Jwt withAudience = Jwt.withTokenValue("t")
+			.header("alg", "RS256")
+			.subject("c1")
+			.audience(List.of("api.shopstack"))
+			.build();
+		Jwt withoutAudience = Jwt.withTokenValue("t")
+			.header("alg", "RS256")
+			.subject("c1")
+			.audience(List.of("other"))
+			.build();
+
+		assertThat(validator.validate(withAudience).hasErrors()).isFalse();
+		assertThat(validator.validate(withoutAudience).hasErrors()).isTrue();
 	}
 
 	@Test
@@ -123,6 +198,80 @@ class SecurityConfigTest {
 
 		assertThatThrownBy(() -> config.corsConfigurationSource(new CorsProperties("*")))
 			.isInstanceOf(IllegalStateException.class);
+	}
+
+	@Test
+	@DisplayName("jwt converter maps roles array and scopes")
+	void jwtConverter_mapsRolesArray() {
+		SecurityConfig config = new SecurityConfig();
+		Jwt jwt = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("sub")
+			.claim("roles", List.of("ADMIN", "USER"))
+			.claim("scope", "shopstack.read")
+			.build();
+
+		Authentication auth = config.jwtAuthenticationConverter().convert(jwt);
+		assertThat(auth.getAuthorities()).extracting("authority")
+			.contains("ROLE_ADMIN", "ROLE_USER", "SCOPE_shopstack.read");
+	}
+
+	@Test
+	@DisplayName("extractRoles supports role and roles claims")
+	void extractRoles_supportsVariants() {
+		Jwt withRoles = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("s")
+			.claim("roles", List.of("ADMIN"))
+			.build();
+		Jwt withRole = Jwt.withTokenValue("t").header("alg", "none").subject("s").claim("role", "USER").build();
+		Jwt none = Jwt.withTokenValue("t").header("alg", "none").subject("s").build();
+		assertThat(SecurityConfig.extractRoles(withRoles)).containsExactly("ADMIN");
+		assertThat(SecurityConfig.extractRoles(withRole)).containsExactly("USER");
+		assertThat(SecurityConfig.extractRoles(none)).isEmpty();
+	}
+
+	@Test
+	@DisplayName("isUuid detects UUID subjects")
+	void isUuid_detects() {
+		assertThat(SecurityConfig.isUuid(UUID.randomUUID().toString())).isTrue();
+		assertThat(SecurityConfig.isUuid("not-a-uuid")).isFalse();
+	}
+
+	@Test
+	@DisplayName("resolveExternalUser keeps uuid/m2m and syncs external user")
+	void resolveExternalUser_syncsExternal() {
+		ExternalUserSyncService sync = mock(ExternalUserSyncService.class);
+		UserAccount account = UserAccount.external("https://issuer", "sub-1", "u@example.com", "User", UserRole.USER);
+		when(sync.sync("https://issuer", "sub-1", "u@example.com", "User", List.of("USER"), false)).thenReturn(account);
+
+		Jwt uuidJwt = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject(UUID.randomUUID().toString())
+			.claim("role", "USER")
+			.build();
+		assertThat(SecurityConfig.resolveExternalUser(uuidJwt, sync)).isSameAs(uuidJwt);
+
+		Jwt m2mJwt = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("client-id")
+			.claim("client_id", "client-id")
+			.issuer("https://issuer")
+			.build();
+		assertThat(SecurityConfig.resolveExternalUser(m2mJwt, sync)).isSameAs(m2mJwt);
+
+		Jwt external = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("sub-1")
+			.issuer("https://issuer")
+			.claim("email", "u@example.com")
+			.claim("name", "User")
+			.claim("roles", List.of("USER"))
+			.build();
+		Jwt resolved = SecurityConfig.resolveExternalUser(external, sync);
+		assertThat(resolved.getSubject()).isEqualTo(account.getId().toString());
+		assertThat(resolved.getClaimAsString("role")).isEqualTo("USER");
+		assertThat(resolved.getClaimAsString("external_subject")).isEqualTo("sub-1");
 	}
 
 }
