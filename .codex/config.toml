@@ -23,6 +23,12 @@ command = "npx"
 args = ["-y", "@playwright/mcp@latest", "--headless"]
 enabled = true
 
+# chrome-devtools: local browser debugging MCP via npx
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest"]
+enabled = true
+
 # postgres: local readonly PostgreSQL via MCP
 # Create the role once (see infra/DEPLOYMENT.md) and export PGPASSWORD.
 [mcp_servers.postgres]
