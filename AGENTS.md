@@ -116,13 +116,14 @@ cd apps/backend
    - Then fix any remaining Checkstyle issues (e.g. unused imports) and rerun.
    - When deleting/renaming/moving a type or endpoint, search for stale references/tests (`rg`/IDE refs) and remove or update them.
    - Run the gate on the **final working tree** (after the last edit). **Before every push/PR update run `pnpm verify` and confirm exit code 0** (targeted tests are not enough; they do not replace the global JaCoCo/SpotBugs/PMD/CI gates). Never claim "green" unless the command actually exited with code 0; paste/summarize the real result.
-6. Commit with a clear message, push the branch, and open a PR to `main` (`gh pr create` / web). Check CI with `gh pr checks <n>` / `gh run view --log-failed <run-id>`. Merge only when CI is green (and review passes). Prefer **Squash and merge** (manual/confirmed): `gh pr merge <n> --squash --delete-branch`.
+6. Commit with a clear message, push the branch, and open a PR to `main` (`gh pr create` / web). Then run the PR CI loop until green: `node scripts/pr-watch.mjs <pr>` (or `gh pr checks <n> --watch`); if any check fails, inspect logs (`gh run view <run-id> --log-failed`), fix, rerun `pnpm verify` (exit 0), commit, push, and watch again. Do not merge until all required checks are green (and review passes). Prefer **Squash and merge** (manual/confirmed): `gh pr merge <n> --squash --delete-branch`.
 7. Update `tasks.md`, and add an ADR when you make an architectural choice with alternatives.
 8. Archive the change once all tasks and scenarios are verified.
 
 ## Definition of done
 
 - [ ] Spec scenario implemented and covered by a test (unit, module, integration or E2E).
+- [ ] New backend flow uses command/query + handler (no generic application service bucket).
 - [ ] `pnpm verify` green (Spotless, Checkstyle, Modulith, JaCoCo, SpotBugs/PMD, tests, frontend lint/typecheck/build, OpenAPI drift).
 - [ ] Contract regenerated (`openapi.json` + `schema.d.ts`) if an endpoint changed.
 - [ ] `tasks.md` updated; ADR written for non-trivial decisions.

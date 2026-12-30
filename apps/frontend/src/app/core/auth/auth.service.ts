@@ -1,21 +1,19 @@
-﻿import LogtoClient, { UserScope } from '@logto/browser';
 import { Service, computed, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
+import { apiUrl } from '../api/api';
 import type { AuthUser } from '../api/models';
+
+interface MeResponse {
+  id: string;
+  email: string;
+  displayName: string;
+  role: 'USER' | 'ADMIN';
+}
 
 @Service()
 export class AuthService {
   private readonly e2eEnabled =
     environment.e2eAuthEnabled === true || localStorage.getItem('shopstack.e2e.enabled') === 'true';
-  private readonly logto = this.e2eEnabled
-    ? null
-    : new LogtoClient({
-        endpoint: environment.logto.endpoint,
-        appId: environment.logto.appId,
-        resources: [environment.logto.resource],
-        scopes: [UserScope.Email, UserScope.Profile, UserScope.Roles, UserScope.CustomData],
-      });
-
   private readonly tokenState = signal<string | null>(null);
   private readonly userState = signal<AuthUser | null>(null);
   private readonly readyState = signal(false);
@@ -37,12 +35,6 @@ export class AuthService {
         this.restoreE2eSession();
         return;
       }
-      if (this.isCallback()) {
-        await this.logto!.handleSignInCallback(window.location.href);
-        const redirectTo = sessionStorage.getItem('shopstack.redirectTo') ?? '/catalog';
-        sessionStorage.removeItem('shopstack.redirectTo');
-        window.history.replaceState({}, document.title, redirectTo);
-      }
       await this.refresh();
     } catch {
       this.tokenState.set(null);
@@ -57,18 +49,27 @@ export class AuthService {
       sessionStorage.setItem('shopstack.redirectTo', redirectTo);
       return;
     }
-    sessionStorage.setItem('shopstack.redirectTo', redirectTo);
-    await this.logto!.signIn(`${window.location.origin}/callback`);
+    const url = apiUrl(`/api/auth/login?returnTo=${encodeURIComponent(redirectTo)}`);
+    window.location.assign(url);
   }
 
   async logout(): Promise<void> {
-    this.tokenState.set(null);
-    this.userState.set(null);
     if (this.e2eEnabled) {
+      this.tokenState.set(null);
+      this.userState.set(null);
       localStorage.removeItem('shopstack.e2e.auth');
       return;
     }
-    await this.logto!.signOut(window.location.origin);
+    try {
+      await fetch(apiUrl('/api/auth/logout'), {
+        method: 'POST',
+        credentials: 'include',
+        headers: this.csrfHeaders(),
+      });
+    } finally {
+      this.tokenState.set(null);
+      this.userState.set(null);
+    }
   }
 
   token(): string | null {
@@ -104,29 +105,26 @@ export class AuthService {
   }
 
   private async refresh(): Promise<void> {
-    const authenticated = await this.logto!.isAuthenticated();
-    if (!authenticated) {
-      this.tokenState.set(null);
+    const res = await fetch(apiUrl('/api/auth/me'), { credentials: 'include' });
+    if (!res.ok) {
       this.userState.set(null);
       return;
     }
-    const [token, claims] = await Promise.all([
-      this.logto!.getAccessToken(environment.logto.resource),
-      this.logto!.getIdTokenClaims(),
-    ]);
-    this.tokenState.set(token ?? null);
-    const roles = (claims?.roles as string[] | undefined) ?? [];
-    const role = roles.some((r) => r.toUpperCase() === 'ADMIN') ? 'ADMIN' : 'USER';
+    const me = (await res.json()) as MeResponse;
+    if (!me?.id) {
+      this.userState.set(null);
+      return;
+    }
     this.userState.set({
-      id: claims?.sub ?? '',
-      email: claims?.email ?? '',
-      displayName: claims?.name ?? claims?.username ?? claims?.email ?? 'Usuario',
-      role,
+      id: me.id,
+      email: me.email ?? '',
+      displayName: me.displayName ?? me.email ?? 'Usuario',
+      role: me.role === 'ADMIN' ? 'ADMIN' : 'USER',
     });
   }
 
-  private isCallback(): boolean {
-    const params = new URLSearchParams(window.location.search);
-    return window.location.pathname === '/callback' && params.has('code') && params.has('state');
+  private csrfHeaders(): Record<string, string> {
+    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
+    return match ? { 'X-XSRF-TOKEN': decodeURIComponent(match[1]) } : {};
   }
 }

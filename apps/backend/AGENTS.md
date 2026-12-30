@@ -44,6 +44,8 @@ Every business module lives under `com.shopstack.<module>` and follows the same 
 
 ## Use case rules (SOLID / guard clauses)
 
+- Auth/BFF/OIDC/session/CSRF flows are business use cases too. Do not add generic *Service buckets in internal.application; use *Command/*Query + *CommandHandler/*QueryHandler (+ domain-named use case). Technical protocol/HTTP collaborators are allowed only with explicit names like *Client/*Gateway/*Adapter.
+
 - One business use case = one clear entry point (`handle(...)`) and one responsibility. Name by intent (`CreateProduct`, `RegisterUser`, `PlaceOrder`), not generic service buckets.
 - Handlers always receive a command/query record: `handle(@Valid XxxCommand command)` / `handle(@Valid XxxQuery query)`. No loose primitive params.
 - Guard clauses first: validate preconditions/invariants early and fail fast with `ApiException`/domain exception. No pyramid `if/else`; keep the happy path linear.

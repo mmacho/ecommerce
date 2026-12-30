@@ -49,6 +49,9 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
 import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import com.shopstack.identity.internal.application.bff.authenticate.AuthenticateBffSessionQueryHandler;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -59,7 +62,7 @@ import org.slf4j.LoggerFactory;
 @Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
 @EnableConfigurationProperties({ AdminBootstrapProperties.class, SecurityProperties.class, CorsProperties.class,
-		M2mProperties.class })
+		M2mProperties.class, BffProperties.class })
 public class SecurityConfig {
 
 	private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
@@ -67,6 +70,32 @@ public class SecurityConfig {
 	@Bean
 	static RoleHierarchy roleHierarchy() {
 		return RoleHierarchyImpl.fromHierarchy(UserRole.roleHierarchy());
+	}
+
+	@Bean
+	SessionCookieAuthenticationFilter sessionCookieAuthenticationFilter(BffProperties bffProperties,
+			AuthenticateBffSessionQueryHandler authenticateBffSessionQueryHandler) {
+		return new SessionCookieAuthenticationFilter(bffProperties, authenticateBffSessionQueryHandler);
+	}
+
+	@Bean
+	CookieCsrfFilter cookieCsrfFilter(BffProperties bffProperties) {
+		return new CookieCsrfFilter(bffProperties);
+	}
+
+	@Bean
+	FilterRegistrationBean<SessionCookieAuthenticationFilter> sessionCookieAuthenticationFilterRegistration(
+			SessionCookieAuthenticationFilter filter) {
+		FilterRegistrationBean<SessionCookieAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);
+		registration.setEnabled(false);
+		return registration;
+	}
+
+	@Bean
+	FilterRegistrationBean<CookieCsrfFilter> cookieCsrfFilterRegistration(CookieCsrfFilter filter) {
+		FilterRegistrationBean<CookieCsrfFilter> registration = new FilterRegistrationBean<>(filter);
+		registration.setEnabled(false);
+		return registration;
 	}
 
 	@Bean
@@ -231,7 +260,9 @@ public class SecurityConfig {
 	@SuppressWarnings("java:S4502") // Stateless JWT bearer-token API; no cookie/session
 									// auth.
 	SecurityFilterChain apiSecurity(HttpSecurity http, CorsConfigurationSource corsConfigurationSource,
-			JwtAuthenticationConverter jwtAuthenticationConverter, SecurityMetrics securityMetrics) throws Exception {
+			JwtAuthenticationConverter jwtAuthenticationConverter, SecurityMetrics securityMetrics,
+			SessionCookieAuthenticationFilter sessionCookieAuthenticationFilter, CookieCsrfFilter cookieCsrfFilter)
+			throws Exception {
 		BearerTokenAuthenticationEntryPoint bearerEntryPoint = new BearerTokenAuthenticationEntryPoint();
 		BearerTokenAccessDeniedHandler bearerDeniedHandler = new BearerTokenAccessDeniedHandler();
 		http.csrf(AbstractHttpConfigurer::disable)
@@ -239,12 +270,16 @@ public class SecurityConfig {
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.httpBasic(AbstractHttpConfigurer::disable)
 			.formLogin(AbstractHttpConfigurer::disable)
+			.addFilterBefore(sessionCookieAuthenticationFilter, BearerTokenAuthenticationFilter.class)
+			.addFilterAfter(cookieCsrfFilter, SessionCookieAuthenticationFilter.class)
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/actuator/health", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
 				.permitAll()
 				.requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**")
 				.permitAll()
 				.requestMatchers(HttpMethod.POST, "/api/payments/webhook")
+				.permitAll()
+				.requestMatchers("/api/auth/**")
 				.permitAll()
 				.requestMatchers("/api/e2e/auth/**")
 				.permitAll()
@@ -280,7 +315,7 @@ public class SecurityConfig {
 		configuration.setAllowedOrigins(origins);
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 		configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Idempotency-Key", "If-Match",
-				"X-Correlation-Id", "X-Webhook-Secret"));
+				"X-Correlation-Id", "X-Webhook-Secret", "X-XSRF-TOKEN"));
 		configuration.setExposedHeaders(List.of("ETag", "Location", "X-Correlation-Id"));
 		configuration.setAllowCredentials(true);
 		configuration.setMaxAge(3600L);

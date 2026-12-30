@@ -9,7 +9,7 @@
 
 ## Hardening auth/transporte (añadido)
 - [x] (1) Proxy `/api` mismo origen en Vercel (bajo riesgo, sin cambio de almacenamiento de token): rewrite `/api/:path*` -> backend Render, `apiBaseUrl` relativo en prod, ajustar CSP `connect-src`, validar local/dev/E2E. Mantiene Bearer/JWT en cliente (no mueve tokens a cookie).
-- [ ] (2) BFF/cookie HttpOnly (gated por ADR, cambio grande): ADR + diseño antes de implementar. Objetivo: tokens server-side, cookie `HttpOnly; Secure; SameSite` de sesión, CSRF, rotación/logout/revocación. Implica flujo Logto confidential client/BFF; frontend deja de leer/guardar JWT en JS. Recomendado solo después de (1) y con decisión explícita.
+- [x] (2) BFF/cookie HttpOnly (gated por ADR, cambio grande): ADR + diseño antes de implementar. Objetivo: tokens server-side, cookie `HttpOnly; Secure; SameSite` de sesión, CSRF, rotación/logout/revocación. Implica flujo Logto confidential client/BFF; frontend deja de leer/guardar JWT en JS. Recomendado solo después de (1) y con decisión explícita. Implementado en PR #28 (`feat/012-bff-cookie-auth`, ADR 0006).
 
 ## Verificación
 - [x] `pnpm verify` verde por fase.

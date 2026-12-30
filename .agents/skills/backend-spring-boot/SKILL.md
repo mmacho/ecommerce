@@ -17,6 +17,7 @@ description: Implement Spring Boot 4.2/Java 25 backend code in this repo. Use wh
 - **Handler** = orchestrator: `@Component`, `@Validated`, `handle(@Valid Command/Query command)`. No business rules, no `@Transactional`.
 - **Use case** = business logic: `@Service`, domain name (`ProductCreator`, not `*UseCase` suffix), owns tx (`@Transactional` / `@Transactional(readOnly = true)`).
 - **Listener** = inbound adapter: `@ApplicationModuleListener`/component in `internal.listener`, idempotent, delegates to handler. No business logic.
+- Auth/BFF/OIDC/session/CSRF flows are business use cases too: use command/query + handler; no generic `*Service` bucket in `internal.application`. Technical collaborators only as `*Client/*Gateway/*Adapter`.
 - DIP: constructor injection only. Dependencies `final`; no field/setter injection; no `@Autowired` on fields.
 
 ## Web / API contract

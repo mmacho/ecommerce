@@ -60,7 +60,7 @@ describe('CheckoutPage', () => {
   ) {
     const comp = fixture.componentInstance as unknown as { createOrder(): void };
     comp.createOrder();
-    http.expectOne('http://localhost:8080/api/orders').flush(order(status));
+    http.expectOne('/api/orders').flush(order(status));
     return comp;
   }
 
@@ -82,7 +82,7 @@ describe('CheckoutPage', () => {
     const { fixture, http, cart } = setup();
     const comp = fixture.componentInstance as unknown as { createOrder(): void };
     comp.createOrder();
-    const req = http.expectOne('http://localhost:8080/api/orders');
+    const req = http.expectOne('/api/orders');
     expect(req.request.method).toBe('POST');
     expect(req.request.headers.get('Idempotency-Key')).toBeTruthy();
     req.flush(order('PENDING_PAYMENT'));
@@ -99,7 +99,7 @@ describe('CheckoutPage', () => {
     const { fixture, http } = setup();
     const comp = fixture.componentInstance as unknown as { createOrder(): void };
     comp.createOrder();
-    const req = http.expectOne('http://localhost:8080/api/orders');
+    const req = http.expectOne('/api/orders');
     req.flush({ detail: 'No stock' }, { status: 409, statusText: 'Conflict' });
     await fixture.whenStable();
     fixture.detectChanges();
@@ -115,16 +115,16 @@ describe('CheckoutPage', () => {
     await fixture.whenStable();
 
     const p = comp.simulate('APPROVED');
-    const getPayment = http.expectOne('http://localhost:8080/api/payments/pay1');
+    const getPayment = http.expectOne('/api/payments/pay1');
     expect(getPayment.request.method).toBe('GET');
     getPayment.flush(payment('PENDING', 0));
     await Promise.resolve();
-    const post = http.expectOne('http://localhost:8080/api/payments/pay1/simulate');
+    const post = http.expectOne('/api/payments/pay1/simulate');
     expect(post.request.method).toBe('POST');
     expect(post.request.headers.get('If-Match')).toBe('"0"');
     post.flush(payment('APPROVED', 1));
     await Promise.resolve();
-    http.expectOne('http://localhost:8080/api/orders/o1').flush(order('PAID', 2));
+    http.expectOne('/api/orders/o1').flush(order('PAID', 2));
     await p;
     fixture.detectChanges();
 
@@ -137,7 +137,7 @@ describe('CheckoutPage', () => {
     (
       fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement
     ).click();
-    http.expectOne('http://localhost:8080/api/orders').flush(order('PENDING_PAYMENT'));
+    http.expectOne('/api/orders').flush(order('PENDING_PAYMENT'));
     await fixture.whenStable();
     expect(cart.clear).toHaveBeenCalled();
     http.verify();
@@ -148,22 +148,20 @@ describe('CheckoutPage', () => {
     (
       fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement
     ).click();
-    http.expectOne('http://localhost:8080/api/orders').flush(order('PENDING_PAYMENT'));
+    http.expectOne('/api/orders').flush(order('PENDING_PAYMENT'));
     await fixture.whenStable();
     fixture.detectChanges();
 
     (
       fixture.nativeElement.querySelector('[data-testid="pay-declined"]') as HTMLButtonElement
     ).click();
-    http.expectOne('http://localhost:8080/api/payments/pay1').flush(payment('PENDING', 0));
+    http.expectOne('/api/payments/pay1').flush(payment('PENDING', 0));
     await Promise.resolve();
     await fixture.whenStable();
-    http
-      .expectOne('http://localhost:8080/api/payments/pay1/simulate')
-      .flush(payment('DECLINED', 1, 'x'));
+    http.expectOne('/api/payments/pay1/simulate').flush(payment('DECLINED', 1, 'x'));
     await Promise.resolve();
     await fixture.whenStable();
-    http.expectOne('http://localhost:8080/api/orders/o1').flush(order('PAYMENT_FAILED', 2));
+    http.expectOne('/api/orders/o1').flush(order('PAYMENT_FAILED', 2));
     await Promise.resolve();
     await fixture.whenStable();
     fixture.detectChanges();
@@ -180,7 +178,7 @@ describe('CheckoutPage', () => {
 
     const p = comp.simulate('APPROVED');
     http
-      .expectOne('http://localhost:8080/api/payments/pay1')
+      .expectOne('/api/payments/pay1')
       .flush({ detail: 'boom' }, { status: 500, statusText: 'Server Error' });
     await p;
     fixture.detectChanges();

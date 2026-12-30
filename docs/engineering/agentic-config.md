@@ -124,6 +124,16 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - For production/runtime bugs, reproduce locally first when feasible (same env vars/profile/token shape/request path) before guessing; once the root cause is clear, add a regression test and rerun the gate.
 - Do not bump GitHub Actions major versions manually from ad-hoc API lookups during a feature PR. Prefer Dependabot PRs for routine action bumps; if a manual bump is required (e.g. Node runtime deprecation), pick the minimal compatible version, pin by full SHA, review release notes, and run CI.
 
+### PR CI loop (deterministic)
+
+After every push/PR update, run this loop until all required checks are green:
+
+1. `git push` (or update PR) only after local `pnpm verify` exits 0.
+2. Watch checks: `node scripts/pr-watch.mjs <pr>` (or `gh pr checks <pr> --watch --interval 15`).
+3. If a check fails: fetch logs (`node scripts/pr-watch.mjs <pr> --logs` or `gh run view <run-id> --log-failed`), identify root cause, fix code/config (no gate weakening), rerun `pnpm verify` (exit 0), commit, push.
+4. Repeat from step 2 until all required checks pass. Do not merge with red/pending required checks.
+5. For Sonar quality-gate failures, inspect PR issues (`SonarCloud/SonarQube MCP`) and fix the reported issues before re-pushing.
+
 ## SonarQube (MCP + CI/CLI)
 
 Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.

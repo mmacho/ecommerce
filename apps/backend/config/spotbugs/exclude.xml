@@ -9,4 +9,11 @@
     <Class name="com.shopstack.shared.security.SecurityMetrics"/>
     <Bug pattern="EI_EXPOSE_REP2"/>
   </Match>
+
+  <!-- BFF OIDC redirects: authorization URL comes from trusted server-configured discovery;
+       returnTo is sanitized to a relative path (no scheme/host, no //). -->
+  <Match>
+    <Class name="com.shopstack.identity.internal.web.bff.BffAuthController"/>
+    <Bug pattern="UNVALIDATED_REDIRECT"/>
+  </Match>
 </FindBugsFilter>
