@@ -116,3 +116,27 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - If the agent detects mapping volume/complexity is high (many DTOs, nested mappings, repetitive update/patch mapping), propose adopting MapStruct (annotation processor, generated mappers) instead of continuing manual boilerplate.
 
 
+
+## Pre-push / PR gate (agent harness)
+
+- Before every push or PR update run `pnpm verify` on the final working tree and confirm exit code 0. Targeted tests are useful but **do not replace** the full gate (global JaCoCo/SpotBugs/PMD/Checkstyle/OpenAPI drift/frontend build).
+- If CI fails, inspect logs (`gh run view --log-failed <run-id>`), fix root cause, rerun `pnpm verify`, then push.
+- Do not bump GitHub Actions major versions manually from ad-hoc API lookups during a feature PR. Prefer Dependabot PRs for routine action bumps; if a manual bump is required (e.g. Node runtime deprecation), pick the minimal compatible version, pin by full SHA, review release notes, and run CI.
+
+## SonarQube (MCP + CI/CLI)
+
+Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.
+- **MCP (agent runtime, default for reading Sonar data):** `sonarqube-mcp-server` configured in project `opencode.json` and `.codex/config.toml` (`enabled: false` by default; enable per session when needed). Use it to read issues, quality gate, measures, hotspots, and rule details for the bound project.
+  - Auth: provide `SONARQUBE_TOKEN` via environment (never commit tokens/values). Optional `SONARQUBE_ORG`/URL are already pinned for this project.
+  - Project binding: SonarCloud org `mmacho`, project key `mmacho_ecommerce` (`https://sonarcloud.io`).
+  - Agent workflow: after a PR/push, check SonarCloud/Sonar MCP issues for the analyzed branch/PR; fix root cause; rerun local gate; only treat as resolved after a new scan reports it clean.
+- **CI/CLI (source of truth for analysis):** GitHub Actions Sonar workflow (`.github/workflows/sonar.yml`) runs analysis; local/manual runs use `pnpm sonar:hosted` (or `pnpm sonar:local`) with env token. Do not replace scans with MCP.
+- **Agent plugins/skills (best-practice layer):** SonarSource `sonarqube-agent-plugins`/SonarQube MCP docs can inform agent prompts/skills, but do not install or trust plugins blindly. Keep project instructions minimal: no secrets, fixed project key, confirm issue status after scan, avoid noisy bulk refactors unrelated to the reported rule.
+
+## Chrome DevTools MCP (browser debugging)
+- MCP: chrome-devtools-mcp (
+px -y chrome-devtools-mcp@latest), configured per-project in opencode.json and .codex/config.toml (do not install globally unless requested).
+- Use for: reproducing UI bugs, inspecting network/console, checking 401/CORS/preflight, verifying deployed flows, taking snapshots/screenshots.
+- Safety: never paste or log secrets/tokens/passwords. When login is required, let the human complete credentials in the controlled browser; inspect only non-sensitive claims (iss/aud/exp/scope) when debugging JWT issues.
+- Prefer 	ake_snapshot for structure, list_network_requests/get_network_request for API debugging (avoid exposing Authorization headers in shared logs), and list_console_messages for runtime errors.
+- Source: https://github.com/ChromeDevTools/chrome-devtools-mcp

@@ -39,6 +39,7 @@ public class GlobalExceptionHandler {
 		String detail = ex.getMessage() == null ? ex.title() : ex.getMessage();
 		ProblemDetail problem = problem(ex.status(), ex.title(), detail, request);
 		problem.setProperty("code", ex.code());
+		logSecurityEvent(ex.status(), ex.code(), request);
 		return problem;
 	}
 
@@ -134,6 +135,7 @@ public class GlobalExceptionHandler {
 		ProblemDetail problem = problem(HttpStatus.FORBIDDEN, "Forbidden", "You do not have access to this resource.",
 				request);
 		problem.setProperty("code", "forbidden");
+		logSecurityEvent(HttpStatus.FORBIDDEN, "forbidden", request);
 		return problem;
 	}
 
@@ -165,6 +167,14 @@ public class GlobalExceptionHandler {
 			problem.setProperty("correlationId", correlationId);
 		}
 		return problem;
+	}
+
+	private void logSecurityEvent(HttpStatus status, String code, HttpServletRequest request) {
+		int value = status.value();
+		if (value == 401 || value == 403 || value == 429) {
+			log.warn("security_event=http_error status={} code={} method={} path={}", value, code, request.getMethod(),
+					request.getRequestURI());
+		}
 	}
 
 }

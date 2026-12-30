@@ -15,6 +15,7 @@ import com.shopstack.payments.internal.web.get.GetPaymentIntentController;
 import com.shopstack.payments.internal.web.simulate.SimulatePaymentController;
 import com.shopstack.payments.internal.web.webhook.HandlePaymentWebhookController;
 import com.shopstack.shared.error.GlobalExceptionHandler;
+import java.util.Objects;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

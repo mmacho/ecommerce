@@ -43,4 +43,20 @@ class PaymentWebhookModuleIT {
 		assertThat(result.status()).isEqualTo("SUCCEEDED");
 	}
 
+	@Test
+	void duplicateSucceededWebhookIsIdempotent() {
+		UUID userId = UUID.randomUUID();
+		PaymentApi.PaymentIntentView created = createIntent.handle(new PaymentApi.CreatePaymentIntentCommand(
+				UUID.randomUUID(), userId, "user@test.dev", new BigDecimal("15.00"), "idem-" + UUID.randomUUID()));
+
+		PaymentApi.PaymentIntentView first = handleWebhook
+			.handle(new HandleWebhookCommand("test-secret", created.id(), "SUCCEEDED", null));
+		PaymentApi.PaymentIntentView second = handleWebhook
+			.handle(new HandleWebhookCommand("test-secret", created.id(), "SUCCEEDED", null));
+
+		assertThat(first.status()).isEqualTo("SUCCEEDED");
+		assertThat(second.status()).isEqualTo("SUCCEEDED");
+		assertThat(second.id()).isEqualTo(first.id());
+	}
+
 }

@@ -42,9 +42,9 @@ class ProductSearcherTest {
 	void search_withoutCriteria_usesOnlyActiveSpec() {
 		Pageable pageable = PageRequest.of(0, 10);
 		Page<Product> expected = new PageImpl<>(List.of());
-		Specification<Product> active = mock(Specification.class);
-		Specification<Product> combined = mock(Specification.class);
-		when(repository.findAll(any(Specification.class), eq(pageable))).thenReturn(expected);
+		Specification<Product> active = specMock();
+		Specification<Product> combined = specMock();
+		when(repository.findAll(anySpec(), eq(pageable))).thenReturn(expected);
 
 		try (MockedStatic<ProductSpecifications> specs = mockStatic(ProductSpecifications.class)) {
 			specs.when(ProductSpecifications::active).thenReturn(active);
@@ -65,14 +65,14 @@ class ProductSearcherTest {
 	void search_withAllCriteria_buildsAllSpecs() {
 		Pageable pageable = PageRequest.of(1, 5);
 		Page<Product> expected = new PageImpl<>(List.of());
-		Specification<Product> active = mock(Specification.class);
-		Specification<Product> search = mock(Specification.class);
-		Specification<Product> category = mock(Specification.class);
-		Specification<Product> min = mock(Specification.class);
-		Specification<Product> max = mock(Specification.class);
-		Specification<Product> stock = mock(Specification.class);
-		Specification<Product> combined = mock(Specification.class);
-		when(repository.findAll(any(Specification.class), eq(pageable))).thenReturn(expected);
+		Specification<Product> active = specMock();
+		Specification<Product> search = specMock();
+		Specification<Product> category = specMock();
+		Specification<Product> min = specMock();
+		Specification<Product> max = specMock();
+		Specification<Product> stock = specMock();
+		Specification<Product> combined = specMock();
+		when(repository.findAll(anySpec(), eq(pageable))).thenReturn(expected);
 
 		try (MockedStatic<ProductSpecifications> specs = mockStatic(ProductSpecifications.class)) {
 			specs.when(ProductSpecifications::active).thenReturn(active);
@@ -101,9 +101,9 @@ class ProductSearcherTest {
 	@DisplayName("ignores blank text criteria and false inStock")
 	void search_withBlankCriteria_ignoresThem() {
 		Pageable pageable = PageRequest.of(0, 10);
-		Specification<Product> active = mock(Specification.class);
-		Specification<Product> combined = mock(Specification.class);
-		when(repository.findAll(any(Specification.class), eq(pageable))).thenReturn(Page.empty(pageable));
+		Specification<Product> active = specMock();
+		Specification<Product> combined = specMock();
+		when(repository.findAll(anySpec(), eq(pageable))).thenReturn(Page.empty(pageable));
 
 		try (MockedStatic<ProductSpecifications> specs = mockStatic(ProductSpecifications.class)) {
 			specs.when(ProductSpecifications::active).thenReturn(active);
@@ -115,6 +115,16 @@ class ProductSearcherTest {
 			specs.verify(() -> ProductSpecifications.allOf(List.of(active)));
 			specs.verifyNoMoreInteractions();
 		}
+	}
+
+	@SuppressWarnings("unchecked")
+	private static Specification<Product> specMock() {
+		return mock(Specification.class);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static Specification<Product> anySpec() {
+		return any(Specification.class);
 	}
 
 }

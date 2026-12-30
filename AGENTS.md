@@ -115,7 +115,7 @@ cd apps/backend
    - Frontend: `pnpm --filter frontend format`
    - Then fix any remaining Checkstyle issues (e.g. unused imports) and rerun.
    - When deleting/renaming/moving a type or endpoint, search for stale references/tests (`rg`/IDE refs) and remove or update them.
-   - Run the gate on the **final working tree** (after the last edit). Never claim "green" unless the command actually exited with code 0; paste/summarize the real result.
+   - Run the gate on the **final working tree** (after the last edit). **Before every push/PR update run `pnpm verify` and confirm exit code 0** (targeted tests are not enough; they do not replace the global JaCoCo/SpotBugs/PMD/CI gates). Never claim "green" unless the command actually exited with code 0; paste/summarize the real result.
 6. Commit with a clear message, push the branch, and open a PR to `main` (`gh pr create` / web). Check CI with `gh pr checks <n>` / `gh run view --log-failed <run-id>`. Merge only when CI is green (and review passes). Prefer **Squash and merge** (manual/confirmed): `gh pr merge <n> --squash --delete-branch`.
 7. Update `tasks.md`, and add an ADR when you make an architectural choice with alternatives.
 8. Archive the change once all tasks and scenarios are verified.

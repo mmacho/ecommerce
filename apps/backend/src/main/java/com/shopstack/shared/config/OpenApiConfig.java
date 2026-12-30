@@ -20,8 +20,7 @@ public class OpenApiConfig {
 		return new OpenAPI()
 			.info(new Info().title("ShopStack API")
 				.version("v1")
-				.description("Modular e-commerce API. Errors follow RFC 9457 Problem Details. "
-						+ "This contract is the source for the typed Angular client."))
+				.description("Modular e-commerce API. Errors follow RFC 9457 Problem Details."))
 			.components(new Components().addSecuritySchemes(BEARER_AUTH,
 					new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
 			.addSecurityItem(new SecurityRequirement().addList(BEARER_AUTH))

@@ -36,9 +36,8 @@ public class Cart extends BaseEntity {
 	private UUID userId;
 
 	@Getter(AccessLevel.NONE)
-	@Valid
 	@OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
-	private List<CartItem> items = new ArrayList<>();
+	private List<@Valid CartItem> items = new ArrayList<>();
 
 	private Cart(UUID userId) {
 		this.id = Uuids.v7();

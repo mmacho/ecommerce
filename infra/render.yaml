@@ -23,6 +23,13 @@ services:
         value: "false"
       - key: SEED_DEMO_DATA
         value: "false"
+      # Logto/OIDC trust for external user JWTs (non-secret config).
+      - key: M2M_ENABLED
+        value: "true"
+      - key: M2M_ISSUER
+        value: "https://w5y11l.logto.app/oidc"
+      - key: M2M_AUDIENCE
+        value: "https://api.shopstack.local"
       - key: DB_URL
         sync: false
       - key: DB_USER

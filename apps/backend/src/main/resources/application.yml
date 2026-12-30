@@ -33,6 +33,11 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        max-page-size: ${MAX_PAGE_SIZE:100}
+        default-page-size: 20
 
   mail:
     host: ${MAIL_HOST:localhost}
@@ -152,6 +157,8 @@ app:
     display-name: ${BOOTSTRAP_ADMIN_DISPLAY_NAME:Administrator}
   rate-limit:
     requests-per-minute: ${RATE_LIMIT_PER_MINUTE:60}
+  web:
+    max-page-size: ${MAX_PAGE_SIZE:100}
 
 logging:
   pattern:

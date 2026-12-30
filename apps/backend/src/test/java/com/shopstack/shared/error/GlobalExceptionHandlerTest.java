@@ -18,6 +18,18 @@ import org.springframework.mock.http.MockHttpInputMessage;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.security.access.AccessDeniedException;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Path;
+import java.util.Set;
+import org.springframework.http.HttpMethod;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MissingRequestHeaderException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Global Exception Handler")
@@ -84,6 +96,84 @@ class GlobalExceptionHandlerTest {
 
 		assertThat(problem.getStatus()).isEqualTo(500);
 		assertThat(problem.getProperties()).containsEntry("code", "internal-error");
+	}
+
+	@Test
+	void handleApiException_logsSecurityStatuses() {
+		when(request.getRequestURI()).thenReturn("/api/auth/login");
+		when(request.getMethod()).thenReturn("POST");
+
+		ProblemDetail unauthorized = handler.handleApiException(new ApiException.Unauthorized("bad"), request);
+		ProblemDetail forbidden = handler.handleApiException(new ApiException.Forbidden("no"), request);
+		ProblemDetail tooMany = handler.handleApiException(new ApiException.TooManyRequests("slow down"), request);
+
+		assertThat(unauthorized.getStatus()).isEqualTo(401);
+		assertThat(forbidden.getStatus()).isEqualTo(403);
+		assertThat(tooMany.getStatus()).isEqualTo(429);
+	}
+
+	@Test
+	void handleAccessDenied_returnsForbidden() {
+		when(request.getRequestURI()).thenReturn("/api/admin");
+		when(request.getMethod()).thenReturn("GET");
+
+		ProblemDetail problem = handler.handleAccessDenied(new AccessDeniedException("no"), request);
+
+		assertThat(problem.getStatus()).isEqualTo(403);
+		assertThat(problem.getProperties()).containsEntry("code", "forbidden");
+	}
+
+	@Test
+	void handleOtherClientErrors_returnProblemDetails() throws Exception {
+		when(request.getRequestURI()).thenReturn("/api/x");
+
+		ProblemDetail missingHeader = handler
+			.handleMissingHeader(new MissingRequestHeaderException("If-Match", mock(MethodParameter.class)), request);
+		ProblemDetail missingParam = handler
+			.handleMissingParameter(new MissingServletRequestParameterException("page", "int"), request);
+		ProblemDetail typeMismatch = handler.handleTypeMismatch(new MethodArgumentTypeMismatchException("x",
+				Integer.class, "id", mock(MethodParameter.class), new IllegalArgumentException("bad")), request);
+		ProblemDetail methodNotAllowed = handler
+			.handleMethodNotSupported(new HttpRequestMethodNotSupportedException("TRACE"), request);
+		ProblemDetail mediaType = handler
+			.handleMediaTypeNotSupported(new HttpMediaTypeNotSupportedException("text/plain"), request);
+		ProblemDetail noResource = handler
+			.handleNoResource(new NoResourceFoundException(HttpMethod.GET, "/api/nope", "not found"), request);
+
+		assertThat(missingHeader.getStatus()).isEqualTo(400);
+		assertThat(missingParam.getStatus()).isEqualTo(400);
+		assertThat(typeMismatch.getStatus()).isEqualTo(400);
+		assertThat(methodNotAllowed.getStatus()).isEqualTo(405);
+		assertThat(mediaType.getStatus()).isEqualTo(415);
+		assertThat(noResource.getStatus()).isEqualTo(404);
+	}
+
+	@Test
+	void handleConstraintViolation_returnsBadRequest() {
+		when(request.getRequestURI()).thenReturn("/api/products");
+		ConstraintViolation<?> violation = mock(ConstraintViolation.class);
+		Path path = mock(Path.class);
+		when(path.toString()).thenReturn("size");
+		when(violation.getPropertyPath()).thenReturn(path);
+		when(violation.getMessage()).thenReturn("must be less than or equal to 100");
+		ConstraintViolationException ex = new ConstraintViolationException(Set.of(violation));
+
+		ProblemDetail problem = handler.handleConstraintViolation(ex, request);
+
+		assertThat(problem.getStatus()).isEqualTo(400);
+		assertThat(problem.getProperties()).containsEntry("code", "validation-failed");
+	}
+
+	@Test
+	@SuppressWarnings("NullAway") // intentional null detail to cover title fallback
+	void handleApiException_usesTitleWhenMessageNull() {
+		when(request.getRequestURI()).thenReturn("/api/x");
+
+		ProblemDetail problem = handler.handleApiException(new ApiException.BadRequest(null), request);
+
+		assertThat(problem.getStatus()).isEqualTo(400);
+		assertThat(problem.getDetail()).isEqualTo("Bad request");
+		assertThat(problem.getProperties()).containsEntry("code", "bad-request");
 	}
 
 }

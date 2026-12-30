@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.shopstack.cart.internal.application.removeitem.RemoveCartItemCommandHandler;
 import com.shopstack.shared.error.GlobalExceptionHandler;
+import java.util.Objects;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -146,6 +146,7 @@ class SecurityConfigTest {
 
 	@Test
 	@DisplayName("rejects M2M config when enabled without issuer/audience")
+	@SuppressWarnings("NullAway") // intentional nulls validate constructor guard
 	void m2mProperties_enabled_requiresIssuerAndAudience() {
 		assertThatThrownBy(() -> new M2mProperties(true, " ", "api")).isInstanceOf(IllegalArgumentException.class);
 		assertThatThrownBy(() -> new M2mProperties(true, "https://issuer.example", ""))
@@ -154,6 +155,8 @@ class SecurityConfigTest {
 	}
 
 	@Test
+	@SuppressWarnings("NullAway") // disabled M2M config intentionally passes null
+									// issuer/audience
 	@DisplayName("when M2M is disabled, external tokens signed with another key are rejected")
 	void jwtDecoder_m2mDisabled_rejectsExternalToken() {
 		SecretKey key = config
@@ -206,6 +209,7 @@ class SecurityConfigTest {
 		request.setRequestURI("/api/products");
 		CorsConfiguration cors = source.getCorsConfiguration(request);
 
+		assertThat(cors).isNotNull();
 		assertThat(cors.getAllowedOrigins()).containsExactly("http://localhost:4200", "https://shop.dev");
 		assertThat(cors.getAllowedMethods()).contains("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS");
 		assertThat(cors.getAllowedHeaders()).contains("Authorization", "Content-Type", "Idempotency-Key", "If-Match",
@@ -455,6 +459,55 @@ class SecurityConfigTest {
 		finally {
 			server.stop(0);
 		}
+	}
+
+	@Test
+	@DisplayName("isMachineClientToken detects machine vs user tokens")
+	void isMachineClientToken_cases() {
+		Jwt m2mSameSub = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("client-1")
+			.claim("client_id", "client-1")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(m2mSameSub, "client-1")).isTrue();
+
+		Jwt m2mClientCredentials = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("sub")
+			.claim("client_id", "client-1")
+			.claim("grant_type", "client_credentials")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(m2mClientCredentials, "sub")).isTrue();
+
+		Jwt m2mNoProfile = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("m2m-client")
+			.claim("client_id", "client-1")
+			.claim("scope", "shopstack.read")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(m2mNoProfile, "m2m-client")).isTrue();
+
+		Jwt userToken = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("user-1")
+			.claim("client_id", "spa-app")
+			.claim("roles", List.of("ADMIN"))
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(userToken, "user-1")).isFalse();
+
+		Jwt noClientNoProfile = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("m2m-client")
+			.claim("scope", "x")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(noClientNoProfile, "m2m-client")).isTrue();
+
+		Jwt noClientWithEmail = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("user-1")
+			.claim("email", "a@b.com")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(noClientWithEmail, "user-1")).isFalse();
 	}
 
 	private static HttpServer jwksServer() throws Exception {

@@ -109,7 +109,7 @@ public class SecurityConfig {
 
 	static Jwt resolveExternalUser(Jwt jwt, ExternalUserSyncService externalUserSyncService) {
 		String subject = jwt.getSubject();
-		if (subject == null || subject.isBlank() || isUuid(subject) || jwt.hasClaim("client_id")) {
+		if (subject == null || subject.isBlank() || isUuid(subject) || isMachineClientToken(jwt, subject)) {
 			return jwt;
 		}
 		URL issuerUrl = jwt.getIssuer();
@@ -155,6 +155,27 @@ public class SecurityConfig {
 		catch (IllegalArgumentException ex) {
 			return false;
 		}
+	}
+
+	static boolean isMachineClientToken(Jwt jwt, String subject) {
+		String clientId = jwt.getClaimAsString("client_id");
+		if (clientId == null || clientId.isBlank()) {
+			String email = jwt.getClaimAsString("email");
+			String name = jwt.getClaimAsString("name");
+			String username = jwt.getClaimAsString("username");
+			return (email == null || email.isBlank()) && (name == null || name.isBlank())
+					&& (username == null || username.isBlank());
+		}
+		if (subject.equals(clientId) || "client_credentials".equals(jwt.getClaimAsString("grant_type"))) {
+			return true;
+		}
+		String email = jwt.getClaimAsString("email");
+		String name = jwt.getClaimAsString("name");
+		String username = jwt.getClaimAsString("username");
+		boolean hasRoles = !extractRoles(jwt).isEmpty();
+		boolean hasProfile = (email != null && !email.isBlank()) || (name != null && !name.isBlank())
+				|| (username != null && !username.isBlank());
+		return !hasRoles && !hasProfile;
 	}
 
 	static NimbusJwtDecoder buildM2mDecoder(M2mProperties m2mProperties) {

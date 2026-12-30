@@ -6,18 +6,22 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration(proxyBeanMethods = false)
-@EnableConfigurationProperties(RateLimitProperties.class)
+@EnableConfigurationProperties({ RateLimitProperties.class, WebProperties.class })
 public class WebConfig implements WebMvcConfigurer {
 
 	private final RateLimitInterceptor rateLimitInterceptor;
 
-	public WebConfig(RateLimitInterceptor rateLimitInterceptor) {
+	private final PageSizeLimitInterceptor pageSizeLimitInterceptor;
+
+	public WebConfig(RateLimitInterceptor rateLimitInterceptor, PageSizeLimitInterceptor pageSizeLimitInterceptor) {
 		this.rateLimitInterceptor = rateLimitInterceptor;
+		this.pageSizeLimitInterceptor = pageSizeLimitInterceptor;
 	}
 
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
 		registry.addInterceptor(rateLimitInterceptor);
+		registry.addInterceptor(pageSizeLimitInterceptor);
 	}
 
 }

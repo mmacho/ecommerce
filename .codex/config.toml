@@ -23,6 +23,23 @@ command = "npx"
 args = ["-y", "@playwright/mcp@latest", "--headless"]
 enabled = true
 
+# chrome-devtools: local browser debugging MCP via npx
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest"]
+enabled = true
+
+# sonarqube: SonarCloud/SonarQube MCP (set SONARQUBE_TOKEN in env)
+[mcp_servers.sonarqube]
+command = "npx"
+args = ["-y", "sonarqube-mcp-server@latest"]
+env_vars = ["SONARQUBE_TOKEN"]
+enabled = false
+
+[mcp_servers.sonarqube.env]
+SONARQUBE_URL = "https://sonarcloud.io"
+SONARQUBE_ORGANIZATION = "mmacho"
+
 # postgres: local readonly PostgreSQL via MCP
 # Create the role once (see infra/DEPLOYMENT.md) and export PGPASSWORD.
 [mcp_servers.postgres]
