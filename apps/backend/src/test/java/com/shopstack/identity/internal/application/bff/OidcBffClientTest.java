@@ -83,7 +83,7 @@ class OidcBffClientTest {
 	@Test
 	@DisplayName("start builds authorization url")
 	void startBuildsUrl() {
-		BffProperties props = new BffProperties(true, "https://issuer.example.com", "cid", "secret",
+		BffProperties props = new BffProperties(true, "https://issuer.example.com/", "cid", "secret",
 				"http://localhost/api/auth/callback", "http://localhost/", "shopstack_session", 28800, false);
 		RestClient.Builder builder = RestClient.builder();
 		MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();

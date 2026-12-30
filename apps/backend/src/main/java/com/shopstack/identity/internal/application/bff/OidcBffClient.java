@@ -123,7 +123,11 @@ public class OidcBffClient {
 	}
 
 	private Discovery discovery() {
-		String url = properties.issuer().replaceAll("/+$", "") + "/.well-known/openid-configuration";
+		String issuer = properties.issuer();
+		while (issuer.endsWith("/")) {
+			issuer = issuer.substring(0, issuer.length() - 1);
+		}
+		String url = issuer + "/.well-known/openid-configuration";
 		Map<String, Object> body = restClient.get()
 			.uri(URI.create(url))
 			.retrieve()

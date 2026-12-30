@@ -86,7 +86,8 @@ public class BffAuthController {
 			.maxAge(Duration.ofSeconds(Math.max(60, bffProperties.sessionTtlSeconds())))
 			.build();
 		ResponseCookie csrfCookie = ResponseCookie.from(CSRF_COOKIE, OidcBffClient.randomToken(16))
-			.httpOnly(false)
+			.httpOnly(false) // NOSONAR java:S3330 - double-submit CSRF token must be
+								// readable by SPA JS
 			.secure(bffProperties.cookieSecure())
 			.sameSite("Lax")
 			.path("/")
