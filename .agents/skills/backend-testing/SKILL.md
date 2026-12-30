@@ -91,6 +91,8 @@ Do not use `@SpringBootTest` by default. For UI E2E use `qa-e2e` (Playwright); f
 - Async events: prefer `Scenario` (Modulith, `@EnableScenarios`) for publish + wait-for-state-change; Awaitility when it does not fit. Never `Thread.sleep`.
 - RANDOM_PORT isolation: `@Transactional` on the test does NOT roll back HTTP commits made by the server. Use deterministic unique data or explicit cleanup (`@BeforeEach/@AfterEach` TRUNCATE / `@Sql` AFTER_TEST_METHOD). Avoid `@DirtiesContext` unless necessary.
 - In in-process slices (`@DataJpaTest`, etc.) transactional rollback does apply by default.
+- **Security/auth flows that cross HTTP + security filter chain + persistence MUST have at least one real integration test** (`@SpringBootTest` + `@AutoConfigureMockMvc` or `BaseIT` + Testcontainers/Postgres). Do **not** rely only on unit tests with mocked repos/handlers for auth filters, session/cookie auth, JWT/OIDC flows, or ownership checks.
+- **Per-request auth/session lookups must be read-only.** Never mutate a versioned JPA entity in a hot auth path (e.g. `touch()` on a `@Version` session). If last-seen is needed, use a throttled native/bulk update. Add a concurrency/regression test (parallel requests with same credential/session) for any new auth/session mechanism.
 
 ## Flaky-test guardrails
 - No sleeps, no order dependence, no uncontrolled random ports/times.
@@ -104,4 +106,4 @@ Do not use `@SpringBootTest` by default. For UI E2E use `qa-e2e` (Playwright); f
 - Full gate: `pnpm verify`
 
 ## Checklist
-- [ ] correct slice  [ ] happy + edge/error path  [ ] deterministic  [ ] @DisplayName + behavior-named test  [ ] clear Object Mother/fixture  [ ] real Postgres for persistence  [ ] 400/401/403/404/409/412/428 when applicable  [ ] no flakes  [ ] gate green
+- [ ] correct slice  [ ] happy + edge/error path  [ ] deterministic  [ ] @DisplayName + behavior-named test  [ ] clear Object Mother/fixture  [ ] real Postgres for persistence  [ ] 400/401/403/404/409/412/428 when applicable  [ ] security/auth/persistence path has real integration test (not only mocked unit tests)  [ ] auth/session read path is read-only; parallel-request regression test if per-request auth touches DB  [ ] no flakes  [ ] gate green

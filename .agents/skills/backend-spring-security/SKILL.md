@@ -95,11 +95,13 @@ description: Implement or review backend security in this repo (Spring Boot 4 / 
 - CORS: keep allowed/exposed headers in sync with real client behavior (`If-Match`/`ETag` required for optimistic concurrency).
 - M2M config: `app.security.m2m.enabled=false` by default; env vars `M2M_ENABLED`, `M2M_ISSUER`, `M2M_AUDIENCE`. Decoder is multi-issuer only when enabled (ShopStack HS256 + external OIDC JWKS). `CurrentUser.from` falls back to `SystemActors.SYSTEM_USER_ID` for non-UUID M2M subjects (auditing-safe); do not grant M2M scopes to user-owned endpoints unless explicitly designed.
 - Logto user login (POC): external user tokens (non-UUID subject, no `client_id`) are provisioned/linked by `external_issuer+external_subject` and JWT `sub` is rewritten to internal UUID. Roles come from `roles` claim array / `role` claim; fallback is safe default (`USER`) unless explicitly configured.
+- BFF cookie/session auth (when used): session lookup must be **read-only** (`@Transactional(readOnly = true)`) and must not mutate versioned session entities on every request. Per-request `touch()` on a `@Version` row causes optimistic-lock conflicts under parallel SPA requests. If last-seen tracking is needed, use throttled native/bulk update. Add a real integration test (`@SpringBootTest` + `@AutoConfigureMockMvc` + Testcontainers) that authenticates with the session cookie through the full filter chain, plus a parallel-request regression test.
 
 ## Tests (minimum)
 - `@SpringBootTest`/MockMvc: unauthenticated protected endpoint -> 401; forbidden -> 403.
 - WebMvc slice (`@WebMvcTest`, `addFilters=false`): validation/If-Match mapping with `@Import(GlobalExceptionHandler.class)`; when controller needs `@AuthenticationPrincipal Jwt`, register `AuthenticationPrincipalArgumentResolver` and set a test `Jwt` in `SecurityContextHolder`.
 - Module/integration tests: ownership/BOLA, idempotency, race/concurrency, webhook secret validation.
+- New auth mechanism (cookie/session filter, OIDC flow, token exchange, etc.): add real integration test with full security filter chain + real DB (not only mocked unit tests) and a parallel-request regression when request path touches DB.
 
 ## Review checklist
 `[ ] endpoint classified  [ ] deny-by-default/allowlist minimal  [ ] BOLA/ownership  [ ] DTO/no mass assignment  [ ] input bounds/rate limit  [ ] If-Match/ETag for versioned mutation  [ ] 401/403/404/428/400/412 tests  [ ] no secrets/PII logged  [ ] OpenAPI/CORS updated`
