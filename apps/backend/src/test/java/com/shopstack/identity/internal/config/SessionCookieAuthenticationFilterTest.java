@@ -54,17 +54,42 @@ class SessionCookieAuthenticationFilterTest {
 	}
 
 	@Test
-	@DisplayName("skips auth endpoints")
-	void skipsAuthEndpoints() throws Exception {
+	@DisplayName("skips BFF flow endpoints")
+	void skipsBffFlowEndpoints() throws Exception {
+		FilterChain chain = mock(FilterChain.class);
+		MockHttpServletResponse res = new MockHttpServletResponse();
+		MockHttpServletRequest login = new MockHttpServletRequest("GET", "/api/auth/login");
+		login.setCookies(new Cookie("shopstack_session", "s1"));
+		filter.doFilter(login, res, chain);
+		MockHttpServletRequest callback = new MockHttpServletRequest("GET", "/api/auth/callback");
+		callback.setCookies(new Cookie("shopstack_session", "s1"));
+		filter.doFilter(callback, res, chain);
+		MockHttpServletRequest logout = new MockHttpServletRequest("POST", "/api/auth/logout");
+		logout.setCookies(new Cookie("shopstack_session", "s1"));
+		filter.doFilter(logout, res, chain);
+
+		verify(chain).doFilter(login, res);
+		verify(chain).doFilter(callback, res);
+		verify(chain).doFilter(logout, res);
+		assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+	}
+
+	@Test
+	@DisplayName("authenticates /api/auth/me with session cookie")
+	void authenticatesMeEndpoint() throws Exception {
 		MockHttpServletRequest req = new MockHttpServletRequest("GET", "/api/auth/me");
 		req.setCookies(new Cookie("shopstack_session", "s1"));
 		MockHttpServletResponse res = new MockHttpServletResponse();
 		FilterChain chain = mock(FilterChain.class);
+		Jwt jwt = new Jwt("t", Instant.now(), Instant.now().plusSeconds(60), Map.of("alg", "none"),
+				Map.of("sub", "u1"));
+		JwtAuthenticationToken auth = new JwtAuthenticationToken(jwt, List.of(new SimpleGrantedAuthority("ROLE_USER")),
+				"u1");
+		when(authService.handle(new AuthenticateBffSessionQuery("s1"))).thenReturn(Optional.of(auth));
 
 		filter.doFilter(req, res, chain);
 
-		verify(chain).doFilter(req, res);
-		assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+		assertThat(SecurityContextHolder.getContext().getAuthentication()).isSameAs(auth);
 	}
 
 	@Test

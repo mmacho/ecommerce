@@ -28,7 +28,9 @@ public class SessionCookieAuthenticationFilter extends OncePerRequestFilter {
 		if (path == null || !path.startsWith("/api/")) {
 			return true;
 		}
-		if (path.startsWith(ApiPaths.AUTH)) {
+		// BFF flow endpoints manage cookies themselves; /api/auth/me needs session auth.
+		if (path.equals(ApiPaths.AUTH + "/login") || path.equals(ApiPaths.AUTH + "/callback")
+				|| path.equals(ApiPaths.AUTH + "/logout")) {
 			return true;
 		}
 		String auth = request.getHeader("Authorization");
