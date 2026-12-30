@@ -457,6 +457,55 @@ class SecurityConfigTest {
 		}
 	}
 
+	@Test
+	@DisplayName("isMachineClientToken detects machine vs user tokens")
+	void isMachineClientToken_cases() {
+		Jwt m2mSameSub = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("client-1")
+			.claim("client_id", "client-1")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(m2mSameSub, "client-1")).isTrue();
+
+		Jwt m2mClientCredentials = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("sub")
+			.claim("client_id", "client-1")
+			.claim("grant_type", "client_credentials")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(m2mClientCredentials, "sub")).isTrue();
+
+		Jwt m2mNoProfile = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("m2m-client")
+			.claim("client_id", "client-1")
+			.claim("scope", "shopstack.read")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(m2mNoProfile, "m2m-client")).isTrue();
+
+		Jwt userToken = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("user-1")
+			.claim("client_id", "spa-app")
+			.claim("roles", List.of("ADMIN"))
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(userToken, "user-1")).isFalse();
+
+		Jwt noClientNoProfile = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("m2m-client")
+			.claim("scope", "x")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(noClientNoProfile, "m2m-client")).isTrue();
+
+		Jwt noClientWithEmail = Jwt.withTokenValue("t")
+			.header("alg", "none")
+			.subject("user-1")
+			.claim("email", "a@b.com")
+			.build();
+		assertThat(SecurityConfig.isMachineClientToken(noClientWithEmail, "user-1")).isFalse();
+	}
+
 	private static HttpServer jwksServer() throws Exception {
 		RSAKey rsaKey = new RSAKeyGenerator(2048).keyID("test-kid").generate();
 		String jwks = "{\"keys\":[" + rsaKey.toPublicJWK().toJSONString() + "]}";
