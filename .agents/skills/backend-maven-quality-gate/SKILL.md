@@ -68,6 +68,7 @@ Reports: `target/site/jacoco/`, `target/surefire-reports/`, `target/failsafe-rep
 - Keep `@{argLine}` in Surefire and Failsafe (JaCoCo + Mockito agent).
 - When adding a plugin: decide phase/binding; if slow/external, use an opt-in profile.
 - If you change the local/CI gate, update `scripts/verify-all.mjs`, workflows, and this skill together.
+- Keep Maven wrapper aligned: `scripts/check-maven-wrapper.mjs` (in `pnpm verify`) validates `wrapperVersion`, wrapper scripts, and `distributionUrl` stay consistent; update wrapper scripts + `distributionUrl` together.
 
 ## Checklist
 - [ ] `pnpm verify` green (or equivalent backend command)
