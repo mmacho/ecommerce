@@ -1,0 +1,51 @@
+name: CI - Agentic config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AGENTS.md'
+      - 'apps/**/AGENTS.md'
+      - 'docs/engineering/agentic-config.md'
+      - 'evals/**'
+      - 'scripts/check-agentic-config.mjs'
+      - 'scripts/validate-skills.mjs'
+      - 'opencode.json'
+      - '.codex/config.toml'
+      - '.agents/skills/**'
+      - '.github/workflows/ci-agentic.yml'
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'apps/**/AGENTS.md'
+      - 'docs/engineering/agentic-config.md'
+      - 'evals/**'
+      - 'scripts/check-agentic-config.mjs'
+      - 'scripts/validate-skills.mjs'
+      - 'opencode.json'
+      - '.codex/config.toml'
+      - '.agents/skills/**'
+      - '.github/workflows/ci-agentic.yml'
+
+concurrency:
+  group: agentic-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  agentic-config:
+    name: Skills + agentic config smoke eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate skills
+        run: node scripts/validate-skills.mjs
+
+      - name: Agentic config smoke eval
+        run: node scripts/check-agentic-config.mjs

@@ -161,7 +161,7 @@ Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.
 
 ## Agentic evals (minimal)
 
-- Deterministic smoke check: `node scripts/check-agentic-config.mjs` (config/docs/gitignore/golden-pack invariants). Runs in `pnpm verify`.
+- Deterministic smoke check: `node scripts/check-agentic-config.mjs` (config/docs/gitignore/golden-pack invariants). Runs in `pnpm verify` and in `ci-agentic.yml` when agentic config/docs/evals change.
 - Golden tasks: `evals/agentic/golden-tasks.json` (representative tasks + pass/fail rubrics). Use for regression when changing AGENTS/skills/MCP config; convert real failures into deterministic guardrails (test/script/rule), not prompt bloat.
 - Scope rule: keep evals small and signal-rich; avoid LLM-judge/benchmark infrastructure unless a real repeated failure justifies it.
 
