@@ -20,7 +20,7 @@ description: Create and review Flyway SQL migrations for this repo (Flyway Commu
 - One DB schema per module: `identity`, `catalog`, `cart`, `orders`, `payments`, `notifications`; plus `events` for Modulith outbox.
 - New tables MUST be created in the owning module schema (`CREATE TABLE <schema>.<table> ...` or `SET search_path TO <schema>` within the migration).
 - New entities MUST declare `@Table(name = "...", schema = "<module>")`.
-- Do not create cross-module JPA relations. Cross-schema FKs exist only where already documented (legacy); do not add new cross-module FKs without an ADR.
+- Do not create cross-module JPA relations. **No cross-module/cross-schema FKs** (V11 removed legacy ones); only intra-module FKs allowed. Cross-module references = plain UUID columns validated by application/API/events. If you think a cross-module FK is needed, write an ADR first.
 - `event_publication` lives in `events` schema and is owned by Flyway (single source of truth). `spring.modulith.events.jdbc.schema=events`; do not enable Modulith JDBC schema initialization.
 
 ## Flyway rules (official, Community-safe)
