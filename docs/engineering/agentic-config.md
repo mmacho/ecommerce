@@ -117,6 +117,12 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 
 
 
+## Pre-push / PR gate (agent harness)
+
+- Before every push or PR update run `pnpm verify` on the final working tree and confirm exit code 0. Targeted tests are useful but **do not replace** the full gate (global JaCoCo/SpotBugs/PMD/Checkstyle/OpenAPI drift/frontend build).
+- If CI fails, inspect logs (`gh run view --log-failed <run-id>`), fix root cause, rerun `pnpm verify`, then push.
+- Do not bump GitHub Actions major versions manually from ad-hoc API lookups during a feature PR. Prefer Dependabot PRs for routine action bumps; if a manual bump is required (e.g. Node runtime deprecation), pick the minimal compatible version, pin by full SHA, review release notes, and run CI.
+
 ## SonarQube (MCP + CI/CLI)
 
 Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.
