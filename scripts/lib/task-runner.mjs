@@ -13,7 +13,10 @@ const commandWord = (arg) => {
 export const run = (label, command, args, cwd = root) => {
   const rendered = [command, ...args].map(commandWord).join(' ');
   console.log(`\n> ${label}\n  $ ${rendered}`);
-  const result = spawnSync(command, args, { cwd, stdio: 'inherit', shell: isWindows });
+  // On Windows shell:true is needed for .cmd tools, but passing args with shell triggers DEP0190.
+  const result = isWindows
+    ? spawnSync(rendered, { cwd, stdio: 'inherit', shell: true })
+    : spawnSync(command, args, { cwd, stdio: 'inherit', shell: false });
   if (result.error) {
     console.error(`[FAIL] ${label} failed to start: ${result.error.message}`);
     process.exit(1);

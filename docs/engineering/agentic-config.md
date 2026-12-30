@@ -60,6 +60,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 ## Official skills baseline
 - Custom skills in `.agents/skills` are the repo delta (rules/conventions specific to ShopStack).
 - Official Angular skills (angular-developer, ngular-new-app) and Playwright best-practices are external baselines: install/use them in the agent environment when needed, but do not duplicate their generic content in custom skills.
+- SivaLabs agent skills (external, optional): `spring-boot`, `spring-modulith-verifier`, `java-code-review` from https://github.com/sivaprasadreddy/sivalabs-agent-skills. Useful as portable Spring/Modulith baselines; install on demand (`npx skills add https://github.com/sivaprasadreddy/sivalabs-agent-skills --skill spring-boot`). Keep ShopStack rules as the source of truth when they differ.
 - References: https://angular.dev/ai/develop-with-ai, https://angular.dev/assets/context/best-practices.md, https://angular.dev/ai/agent-skills, https://playwright.dev/docs/test-agents.
 
 ## External best-practice baselines (skills/docs)
