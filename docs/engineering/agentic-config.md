@@ -117,6 +117,16 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 
 
 
+## SonarQube (MCP + CI/CLI)
+
+Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.
+- **MCP (agent runtime, default for reading Sonar data):** `sonarqube-mcp-server` configured in project `opencode.json` and `.codex/config.toml` (`enabled: false` by default; enable per session when needed). Use it to read issues, quality gate, measures, hotspots, and rule details for the bound project.
+  - Auth: provide `SONARQUBE_TOKEN` via environment (never commit tokens/values). Optional `SONARQUBE_ORG`/URL are already pinned for this project.
+  - Project binding: SonarCloud org `mmacho`, project key `mmacho_ecommerce` (`https://sonarcloud.io`).
+  - Agent workflow: after a PR/push, check SonarCloud/Sonar MCP issues for the analyzed branch/PR; fix root cause; rerun local gate; only treat as resolved after a new scan reports it clean.
+- **CI/CLI (source of truth for analysis):** GitHub Actions Sonar workflow (`.github/workflows/sonar.yml`) runs analysis; local/manual runs use `pnpm sonar:hosted` (or `pnpm sonar:local`) with env token. Do not replace scans with MCP.
+- **Agent plugins/skills (best-practice layer):** SonarSource `sonarqube-agent-plugins`/SonarQube MCP docs can inform agent prompts/skills, but do not install or trust plugins blindly. Keep project instructions minimal: no secrets, fixed project key, confirm issue status after scan, avoid noisy bulk refactors unrelated to the reported rule.
+
 ## Chrome DevTools MCP (browser debugging)
 - MCP: chrome-devtools-mcp (
 px -y chrome-devtools-mcp@latest), configured per-project in opencode.json and .codex/config.toml (do not install globally unless requested).
