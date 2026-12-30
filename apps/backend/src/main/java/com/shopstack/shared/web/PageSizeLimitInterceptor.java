@@ -16,6 +16,8 @@ public class PageSizeLimitInterceptor implements HandlerInterceptor {
 	}
 
 	@Override
+	@SuppressWarnings("java:S3516") // HandlerInterceptor contract: throw on invalid
+									// input, otherwise continue chain.
 	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
 		String sizeParam = request.getParameter("size");
 		if (sizeParam == null || sizeParam.isBlank()) {
