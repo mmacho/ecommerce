@@ -15,6 +15,7 @@ import com.shopstack.notifications.internal.web.list.ListNotificationsController
 import com.shopstack.notifications.internal.web.markread.MarkNotificationReadController;
 import com.shopstack.notifications.internal.web.unreadcount.GetUnreadNotificationsCountController;
 import com.shopstack.shared.error.GlobalExceptionHandler;
+import java.util.Objects;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

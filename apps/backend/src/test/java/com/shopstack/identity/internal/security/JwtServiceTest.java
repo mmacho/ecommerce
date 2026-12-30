@@ -10,6 +10,7 @@ import com.shopstack.identity.internal.config.SecurityProperties;
 import com.shopstack.identity.internal.domain.UserRole;
 import com.shopstack.identity.internal.domain.UserAccount;
 import java.time.Duration;
+import java.util.Objects;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -43,7 +44,7 @@ class JwtServiceTest {
 		ArgumentCaptor<JwtEncoderParameters> captor = ArgumentCaptor.forClass(JwtEncoderParameters.class);
 		verify(encoder).encode(captor.capture());
 		JwtEncoderParameters params = captor.getValue();
-		assertThat(params.getJwsHeader().getAlgorithm().getName()).isEqualTo("HS256");
+		assertThat(Objects.requireNonNull(params.getJwsHeader()).getAlgorithm().getName()).isEqualTo("HS256");
 		assertThat(params.getClaims().getSubject()).isEqualTo(userId.toString());
 		assertThat(params.getClaims().<String>getClaim("iss")).isEqualTo("shopstack");
 		assertThat(params.getClaims().<String>getClaim("email")).isEqualTo("user@shopstack.dev");

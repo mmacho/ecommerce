@@ -165,6 +165,7 @@ class GlobalExceptionHandlerTest {
 	}
 
 	@Test
+	@SuppressWarnings("NullAway") // intentional null detail to cover title fallback
 	void handleApiException_usesTitleWhenMessageNull() {
 		when(request.getRequestURI()).thenReturn("/api/x");
 

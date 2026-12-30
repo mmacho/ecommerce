@@ -17,6 +17,7 @@ import com.shopstack.orders.internal.web.get.GetOrderController;
 import com.shopstack.orders.internal.web.list.ListOrdersController;
 import com.shopstack.orders.internal.web.place.PlaceOrderController;
 import com.shopstack.shared.error.GlobalExceptionHandler;
+import java.util.Objects;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 @DisplayName("M2mProperties")
+@SuppressWarnings("NullAway") // tests intentionally pass nulls to validate runtime guards
 class M2mPropertiesTest {
 
 	@Test
