@@ -1,53 +1,40 @@
-package com.shopstack.notifications.internal.web;
+package com.shopstack.notifications.internal.web.markread;
 
-import java.util.List;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.oauth2.jwt.Jwt;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.shopstack.notifications.internal.application.listnotifications.ListNotificationsQueryHandler;
 import com.shopstack.notifications.internal.application.markread.MarkNotificationReadCommandHandler;
-import com.shopstack.notifications.internal.application.unreadcount.GetUnreadNotificationsCountQueryHandler;
-import com.shopstack.notifications.internal.web.list.ListNotificationsController;
-import com.shopstack.notifications.internal.web.markread.MarkNotificationReadController;
-import com.shopstack.notifications.internal.web.unreadcount.GetUnreadNotificationsCountController;
 import com.shopstack.shared.error.GlobalExceptionHandler;
-import java.util.Objects;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Import;
-import org.springframework.web.method.support.HandlerMethodArgumentResolver;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.security.web.method.annotation.AuthenticationPrincipalArgumentResolver;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
+import org.springframework.web.method.support.HandlerMethodArgumentResolver;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-@WebMvcTest({ ListNotificationsController.class, GetUnreadNotificationsCountController.class,
-		MarkNotificationReadController.class })
+@WebMvcTest(MarkNotificationReadController.class)
 @AutoConfigureMockMvc(addFilters = false)
-@Import({ GlobalExceptionHandler.class, NotificationControllerWebMvcTest.SecurityArgResolverConfig.class })
-@DisplayName("Notification Controller Web Mvc")
-class NotificationControllerWebMvcTest {
+@Import({ GlobalExceptionHandler.class, MarkNotificationReadControllerWebMvcTest.SecurityArgResolverConfig.class })
+@DisplayName("Mark Notification Read Controller Web Mvc")
+class MarkNotificationReadControllerWebMvcTest {
 
 	private static final UUID NOTIFICATION_ID = UUID.fromString("00000000-0000-0000-0000-000000000010");
 
 	@Autowired
 	private MockMvc mockMvc;
-
-	@MockitoBean
-	private ListNotificationsQueryHandler listHandler;
-
-	@MockitoBean
-	private GetUnreadNotificationsCountQueryHandler unreadHandler;
 
 	@MockitoBean
 	private MarkNotificationReadCommandHandler markReadHandler;

@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.PAYMENTS)
 @RequiredArgsConstructor
 @Tag(name = "Payments", description = "Payment operations")
-public class GetPaymentIntentController {
+class GetPaymentIntentController {
 
 	private final GetPaymentIntentQueryHandler handler;
 

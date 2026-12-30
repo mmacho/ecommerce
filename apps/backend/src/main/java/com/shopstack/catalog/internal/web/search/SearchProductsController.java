@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.PRODUCTS)
 @RequiredArgsConstructor
 @Tag(name = "Products", description = "Catalog product operations")
-public class SearchProductsController {
+class SearchProductsController {
 
 	private final SearchProductsQueryHandler handler;
 

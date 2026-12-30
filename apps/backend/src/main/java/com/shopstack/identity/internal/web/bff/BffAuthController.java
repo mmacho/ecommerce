@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping(ApiPaths.AUTH)
 @RequiredArgsConstructor
-public class BffAuthController {
+class BffAuthController {
 
 	private static final String STATE_COOKIE = "shopstack_oidc_state";
 

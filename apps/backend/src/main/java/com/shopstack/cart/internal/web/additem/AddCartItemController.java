@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.CART)
 @RequiredArgsConstructor
 @Tag(name = "Cart", description = "Shopping cart operations")
-public class AddCartItemController {
+class AddCartItemController {
 
 	private final AddCartItemCommandHandler handler;
 

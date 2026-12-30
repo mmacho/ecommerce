@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.ORDERS)
 @RequiredArgsConstructor
 @Tag(name = "Orders", description = "Order operations")
-public class CancelOrderController {
+class CancelOrderController {
 
 	private final CancelOrderCommandHandler handler;
 

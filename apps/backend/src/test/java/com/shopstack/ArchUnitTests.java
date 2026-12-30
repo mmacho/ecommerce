@@ -1,5 +1,6 @@
 package com.shopstack;
 
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
@@ -41,6 +42,16 @@ class ArchUnitTests {
 		.dependOnClassesThat()
 		.resideInAnyPackage("..internal.domain..")
 		.because("web adapters must go through application handlers/use cases, not domain internals directly");
+
+	@ArchTest
+	static final ArchRule controllers_should_not_be_public = classes().that()
+		.resideInAnyPackage("..internal.web..")
+		.and()
+		.haveSimpleNameEndingWith("Controller")
+		.should()
+		.notBePublic()
+		.because(
+				"web controllers are internal adapters; package-private keeps minimum visibility (Spring discovers them)");
 
 	@ArchTest
 	static final ArchRule lombok_forbidden_annotations_are_not_used = noClasses().should()
