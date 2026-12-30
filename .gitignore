@@ -58,3 +58,4 @@ openspec/.cache/
 .codex/cache/
 
 .vercel
+.codegraph/
