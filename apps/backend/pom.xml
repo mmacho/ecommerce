@@ -30,7 +30,7 @@
     <checkstyle.version>14.5.0</checkstyle.version>
     <jacoco.version>0.8.16</jacoco.version>
     <archunit.version>1.5.1</archunit.version>
-    <enforcer.plugin.version>3.7.0</enforcer.plugin.version>
+    <enforcer.plugin.version>3.8.0</enforcer.plugin.version>
     <spotbugs.plugin.version>4.10.5.0</spotbugs.plugin.version>
     <findsecbugs.version>1.14.0</findsecbugs.version>
     <pmd.plugin.version>3.28.0</pmd.plugin.version>
