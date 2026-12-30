@@ -39,7 +39,7 @@
     <cyclonedx.plugin.version>2.9.3</cyclonedx.plugin.version>
     <versions.plugin.version>2.26.0</versions.plugin.version>
     <pitest.plugin.version>1.31.1</pitest.plugin.version>
-    <pitest.junit5.plugin.version>1.2.2</pitest.junit5.plugin.version>
+    <pitest.junit5.plugin.version>1.2.3</pitest.junit5.plugin.version>
     <!-- BootUI: optional UI evidence; disabled by default; overridable via system props -->
     <bootui.enabled>${BOOTUI_ENABLED:off}</bootui.enabled>
     <bootui.mcp.enabled>${BOOTUI_MCP_ENABLED:off}</bootui.mcp.enabled>
