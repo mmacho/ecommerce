@@ -24,7 +24,7 @@ import com.shopstack.shared.util.Uuids;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "carts")
+@Table(name = "carts", schema = "cart")
 public class Cart extends BaseEntity {
 
 	@Id

@@ -28,6 +28,28 @@ function assertNotIncludes(relPath, text, needle, label = needle) {
   }
 }
 
+function assertNoBom(relPath) {
+  const full = join(root, relPath);
+  if (!existsSync(full)) return;
+  const bytes = readFileSync(full);
+  if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+    errors.push(`${relPath}: UTF-8 BOM detected (breaks frontmatter/parsers on some tools)`);
+  }
+}
+
+for (const relPath of [
+  '.gitignore',
+  'AGENTS.md',
+  'apps/backend/AGENTS.md',
+  'apps/frontend/AGENTS.md',
+  'docs/engineering/agentic-config.md',
+  'opencode.json',
+  '.codex/config.toml',
+  'evals/agentic/golden-tasks.json',
+]) {
+  assertNoBom(relPath);
+}
+
 const gitignore = readText('.gitignore');
 assertIncludes('.gitignore', gitignore, '.codegraph/', '.codegraph/ ignore rule');
 

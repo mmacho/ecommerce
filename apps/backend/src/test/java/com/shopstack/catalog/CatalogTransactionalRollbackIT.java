@@ -40,9 +40,10 @@ class CatalogTransactionalRollbackIT {
 	@Test
 	@Order(1)
 	void createsTemporaryRow_visibleInsideTransaction() {
-		jdbc.update("insert into categories (id, slug, name, created_at, updated_at, created_by, updated_by, version) "
-				+ "values ('" + TMP_ID + "', '" + TMP_SLUG + "', 'Tmp rollback', now(), now(), null, null, 0)");
-		Integer count = jdbc.queryForObject("select count(*) from categories where slug = '" + TMP_SLUG + "'",
+		jdbc.update(
+				"insert into catalog.categories (id, slug, name, created_at, updated_at, created_by, updated_by, version) "
+						+ "values ('" + TMP_ID + "', '" + TMP_SLUG + "', 'Tmp rollback', now(), now(), null, null, 0)");
+		Integer count = jdbc.queryForObject("select count(*) from catalog.categories where slug = '" + TMP_SLUG + "'",
 				Integer.class);
 		assertThat(count).isEqualTo(1);
 	}
@@ -50,7 +51,7 @@ class CatalogTransactionalRollbackIT {
 	@Test
 	@Order(2)
 	void previousTestData_wasRolledBack() {
-		Integer count = jdbc.queryForObject("select count(*) from categories where slug = '" + TMP_SLUG + "'",
+		Integer count = jdbc.queryForObject("select count(*) from catalog.categories where slug = '" + TMP_SLUG + "'",
 				Integer.class);
 		assertThat(count).isZero();
 	}

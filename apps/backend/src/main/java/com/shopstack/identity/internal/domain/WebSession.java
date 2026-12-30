@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "web_sessions")
+@Table(name = "web_sessions", schema = "identity")
 public class WebSession extends BaseEntity {
 
 	@Id

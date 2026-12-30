@@ -43,3 +43,4 @@ Un ADR por decisión arquitectónica relevante.
 | [0013](0013-hibernate-batching-and-in-padding.md) | Aceptado | Hibernate batching versioned data e IN-clause padding |
 | [0014](0014-versioned-mutation-concurrency-contract.md) | Aceptado | Contrato de concurrencia para mutaciones versionadas |
 | [0015](0015-agentic-and-ci-hardening-baseline.md) | Aceptado | Baseline de hardening agentic, MCP y CI |
+| [0016](0016-schema-per-module-database-segregation.md) | Aceptado | Segregación de BD por schema por módulo (Spring Modulith) |

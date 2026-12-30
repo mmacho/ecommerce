@@ -20,6 +20,9 @@ spring:
     properties:
       hibernate:
         jdbc.time_zone: UTC
+        # Modulith JPA event_publication entity has no explicit @Table(schema=...).
+        # All ShopStack entities declare schema explicitly; default only affects third-party entities.
+        default_schema: events
         default_batch_fetch_size: 25
         jdbc.batch_size: 25
         order_inserts: true
@@ -61,8 +64,8 @@ spring:
 
   modulith:
     events:
-      # Event publication schema is owned by Flyway (V3__event_publication.sql); JPA starter does not
-      # auto-create it. Keep a single source of truth (Flyway) and do not enable JDBC schema init.
+      # Event publication schema is owned by Flyway (V10 moves it to `events` schema).
+      # Keep a single source of truth (Flyway) and do not enable Modulith JDBC schema init.
       # Re-publish events left in the outbox when the process crashed mid-publication.
       republish-outstanding-events-on-restart: true
 
@@ -176,3 +179,4 @@ logging:
     level: "%5p [corr=%X{correlationId:-no-correlation-id} trace=%X{traceId:-} span=%X{spanId:-}]"
   level:
     com.shopstack: INFO
+

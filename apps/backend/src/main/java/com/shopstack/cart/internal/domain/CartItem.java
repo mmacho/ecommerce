@@ -25,7 +25,8 @@ import com.shopstack.shared.util.Uuids;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "cart_items", uniqueConstraints = @UniqueConstraint(columnNames = { "cart_id", "product_id" }))
+@Table(name = "cart_items", schema = "cart",
+		uniqueConstraints = @UniqueConstraint(columnNames = { "cart_id", "product_id" }))
 public class CartItem extends BaseEntity {
 
 	@Id

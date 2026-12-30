@@ -25,7 +25,7 @@ import com.shopstack.shared.util.Uuids;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "payment_intents")
+@Table(name = "payment_intents", schema = "payments")
 public class PaymentIntent extends BaseEntity {
 
 	@Id
