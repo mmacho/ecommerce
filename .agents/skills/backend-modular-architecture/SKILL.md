@@ -39,6 +39,7 @@ com.shopstack.<module>/
 ## Boundary rules (Spring Modulith)
 - Another module may depend only on exposed API: module root (unnamed) and/or explicitly named interfaces (`api`, `events`) as declared/allowed.
 - `internal/**` is private. No cross-module imports of internals (not even repositories).
+- Minimum visibility: prefer package-private for internal adapters/config where practical; keep `public` only for module API/events or required framework/wiring/tests. Repositories may remain public when shared across internal packages.
 - Declare `allowedDependencies` explicitly on restricted modules and keep them current (e.g. `"catalog :: api"`, `"payments :: events"`, `"shared"`). Use named-interface form when depending on a named interface.
 - No JPA entity relationships across modules; store foreign IDs (`UUID`) and query via the other module's API.
 - No cycles. `ApplicationModules.verify()` is the source of truth.
