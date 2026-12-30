@@ -16,6 +16,7 @@ import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
@@ -311,6 +312,45 @@ class SecurityConfigTest {
 		finally {
 			server.stop(0);
 		}
+	}
+
+	@Test
+	@DisplayName("buildM2mValidator accepts at+jwt access tokens and rejects unexpected typ")
+	void buildM2mValidator_acceptsAtJwt() {
+		M2mProperties props = new M2mProperties(true, "https://issuer.example/oidc", "https://api.shopstack.local");
+		OAuth2TokenValidator<Jwt> validator = SecurityConfig.buildM2mValidator(props);
+
+		Jwt atJwt = Jwt.withTokenValue("t")
+			.header("alg", "ES384")
+			.header("typ", "at+jwt")
+			.subject("sub-1")
+			.issuer("https://issuer.example/oidc")
+			.audience(List.of("https://api.shopstack.local"))
+			.issuedAt(Instant.now().minusSeconds(10))
+			.expiresAt(Instant.now().plusSeconds(300))
+			.build();
+		Jwt plainJwt = Jwt.withTokenValue("t")
+			.header("alg", "RS256")
+			.header("typ", "JWT")
+			.subject("sub-1")
+			.issuer("https://issuer.example/oidc")
+			.audience(List.of("https://api.shopstack.local"))
+			.issuedAt(Instant.now().minusSeconds(10))
+			.expiresAt(Instant.now().plusSeconds(300))
+			.build();
+		Jwt badTyp = Jwt.withTokenValue("t")
+			.header("alg", "RS256")
+			.header("typ", "id+token")
+			.subject("sub-1")
+			.issuer("https://issuer.example/oidc")
+			.audience(List.of("https://api.shopstack.local"))
+			.issuedAt(Instant.now().minusSeconds(10))
+			.expiresAt(Instant.now().plusSeconds(300))
+			.build();
+
+		assertThat(validator.validate(atJwt).hasErrors()).isFalse();
+		assertThat(validator.validate(plainJwt).hasErrors()).isFalse();
+		assertThat(validator.validate(badTyp).hasErrors()).isTrue();
 	}
 
 	@Test
