@@ -8,8 +8,8 @@
 - [x] Tests concurrencia/race adicionales en flujos críticos (stock/estado de pedido) según riesgo. (`OrdersFlowIT.concurrentCheckoutsCannotOversell` ya cubría stock; añadido `concurrentCancelsApplyOnce` => 200/412, estado final CANCELLED y stock liberado una sola vez)
 
 ## Hardening auth/transporte (añadido)
-- [ ] (1) Proxy `/api` mismo origen en Vercel (bajo riesgo, sin cambio de almacenamiento de token): rewrite `/api/:path*` -> backend Render, `apiBaseUrl` relativo en prod, ajustar CSP `connect-src`, validar local/dev/E2E. Mantiene Bearer/JWT en cliente (no mueve tokens a cookie).
+- [x] (1) Proxy `/api` mismo origen en Vercel (bajo riesgo, sin cambio de almacenamiento de token): rewrite `/api/:path*` -> backend Render, `apiBaseUrl` relativo en prod, ajustar CSP `connect-src`, validar local/dev/E2E. Mantiene Bearer/JWT en cliente (no mueve tokens a cookie).
 - [ ] (2) BFF/cookie HttpOnly (gated por ADR, cambio grande): ADR + diseño antes de implementar. Objetivo: tokens server-side, cookie `HttpOnly; Secure; SameSite` de sesión, CSRF, rotación/logout/revocación. Implica flujo Logto confidential client/BFF; frontend deja de leer/guardar JWT en JS. Recomendado solo después de (1) y con decisión explícita.
 
 ## Verificación
-- [ ] `pnpm verify` verde por fase.
+- [x] `pnpm verify` verde por fase.
