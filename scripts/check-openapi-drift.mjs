@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -55,12 +55,11 @@ try {
     '-o',
     generated,
   ];
-  // On Windows .cmd/.ps1 shims need a shell; pass a single command string to avoid DEP0190.
+  // On Windows .cmd/.ps1 shims need a shell; use execSync with a command string to avoid DEP0190.
   if (process.platform === 'win32') {
-    execFileSync(['pnpm', ...args].map(quote).join(' '), [], {
+    execSync(['pnpm', ...args].map(quote).join(' '), {
       cwd: root,
       stdio: 'inherit',
-      shell: true,
     });
   } else {
     execFileSync('pnpm', args, { cwd: root, stdio: 'inherit' });

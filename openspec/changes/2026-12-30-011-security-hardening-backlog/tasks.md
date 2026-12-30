@@ -1,7 +1,7 @@
 # Tareas - 011 Security hardening backlog
 
 ## Pendiente
-- [ ] Fail-fast de secretos/config cr?ticos en entorno desplegado (JWT interno si aplica, webhook, OIDC/M2M cuando est? habilitado).
+- [x] Fail-fast de secretos/config cr?ticos en entorno desplegado (JWT interno si aplica, webhook, OIDC/M2M cuando est? habilitado). (`DeployedSecretsGuard`, perfil no local/test)
 - [ ] Auditor?a endpoints con ID y cobertura de ownership completa.
 - [ ] Ampliar tests automatizados cross-user (404/403, sin mutaci?n) al resto de recursos sensibles.
 - [ ] ADR: BFF-lite por `vercel.json` rewrite `/api/(.*)` -> Render (sin Functions) + modelo de sesi?n/transporte.

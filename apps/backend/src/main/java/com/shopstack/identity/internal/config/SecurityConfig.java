@@ -39,7 +39,9 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtException;
-import org.springframework.security.oauth2.jwt.JwtValidators;
+import org.springframework.security.oauth2.jwt.JwtIssuerValidator;
+import org.springframework.security.oauth2.jwt.JwtTimestampValidator;
+import org.springframework.security.oauth2.jwt.JwtTypeValidator;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
@@ -48,12 +50,16 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
 @EnableConfigurationProperties({ AdminBootstrapProperties.class, SecurityProperties.class, CorsProperties.class,
 		M2mProperties.class })
 public class SecurityConfig {
+
+	private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
 
 	@Bean
 	static RoleHierarchy roleHierarchy() {
@@ -90,19 +96,25 @@ public class SecurityConfig {
 			.macAlgorithm(MacAlgorithm.HS256)
 			.build();
 		if (!m2mProperties.enabled()) {
+			log.warn("M2M/OIDC trust disabled: only internal HS256 tokens accepted");
 			return shopstackDecoder;
 		}
+		log.info("M2M/OIDC trust enabled issuer={}", m2mProperties.issuer());
 		NimbusJwtDecoder m2mDecoder = buildM2mDecoder(m2mProperties);
-		OAuth2TokenValidator<Jwt> withIssuer = JwtValidators.createDefaultWithIssuer(m2mProperties.issuer());
-		OAuth2TokenValidator<Jwt> audienceValidator = new AudienceValidator(m2mProperties.audience());
-		m2mDecoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(withIssuer, audienceValidator));
+		m2mDecoder.setJwtValidator(buildM2mValidator(m2mProperties));
 		return token -> {
 			try {
 				return shopstackDecoder.decode(token);
 			}
 			catch (JwtException ex) {
-				Jwt decoded = m2mDecoder.decode(token);
-				return resolveExternalUser(decoded, externalUserSyncService);
+				try {
+					Jwt decoded = m2mDecoder.decode(token);
+					return resolveExternalUser(decoded, externalUserSyncService);
+				}
+				catch (JwtException ex2) {
+					log.warn("M2M token decode failed: {}", ex2.getMessage());
+					throw ex2;
+				}
 			}
 		};
 	}
@@ -179,9 +191,17 @@ public class SecurityConfig {
 	}
 
 	static NimbusJwtDecoder buildM2mDecoder(M2mProperties m2mProperties) {
-		// Accept Logto access tokens (typ=at+jwt). Signature/iss/aud/exp are still
-		// validated.
-		return NimbusJwtDecoder.withIssuerLocation(m2mProperties.issuer()).validateType(false).build();
+		// Accept Logto/OIDC access tokens (typ=at+jwt, RFC 9068) and plain JWT.
+		// Signature/iss/aud/exp are validated by configured validators in jwtDecoder().
+		return NimbusJwtDecoder.withIssuerLocation(m2mProperties.issuer()).build();
+	}
+
+	static OAuth2TokenValidator<Jwt> buildM2mValidator(M2mProperties m2mProperties) {
+		OAuth2TokenValidator<Jwt> issuer = new JwtIssuerValidator(m2mProperties.issuer());
+		OAuth2TokenValidator<Jwt> timestamps = new JwtTimestampValidator();
+		OAuth2TokenValidator<Jwt> audienceValidator = new AudienceValidator(m2mProperties.audience());
+		OAuth2TokenValidator<Jwt> typeValidator = new JwtTypeValidator("at+jwt", "JWT");
+		return new DelegatingOAuth2TokenValidator<>(issuer, timestamps, audienceValidator, typeValidator);
 	}
 
 	@Bean

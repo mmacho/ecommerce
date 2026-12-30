@@ -121,6 +121,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 
 - Before every push or PR update run `pnpm verify` on the final working tree and confirm exit code 0. Targeted tests are useful but **do not replace** the full gate (global JaCoCo/SpotBugs/PMD/Checkstyle/OpenAPI drift/frontend build).
 - If CI fails, inspect logs (`gh run view --log-failed <run-id>`), fix root cause, rerun `pnpm verify`, then push.
+- For production/runtime bugs, reproduce locally first when feasible (same env vars/profile/token shape/request path) before guessing; once the root cause is clear, add a regression test and rerun the gate.
 - Do not bump GitHub Actions major versions manually from ad-hoc API lookups during a feature PR. Prefer Dependabot PRs for routine action bumps; if a manual bump is required (e.g. Node runtime deprecation), pick the minimal compatible version, pin by full SHA, review release notes, and run CI.
 
 ## SonarQube (MCP + CI/CLI)
