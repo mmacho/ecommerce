@@ -11,6 +11,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - `docs/adr/`: architectural decisions.
 - `.github/workflows/`: CI/security gates (backend/frontend/e2e/CodeQL/Gitleaks/SBOM+Trivy).
 - `REVIEW.md`: PR/agent review checklist.
+- `evals/agentic/`: lightweight golden-task eval pack (rubric-based regression data).
 
 ## Skills routing (use the nearest one)
 - Feature/spec flow: `workflow-openspec-sdd`
@@ -150,10 +151,23 @@ Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.
 - **CI/CLI (source of truth for analysis):** GitHub Actions Sonar workflow (`.github/workflows/sonar.yml`) runs analysis; local/manual runs use `pnpm sonar:hosted` (or `pnpm sonar:local`) with env token. Do not replace scans with MCP.
 - **Agent plugins/skills (best-practice layer):** SonarSource `sonarqube-agent-plugins`/SonarQube MCP docs can inform agent prompts/skills, but do not install or trust plugins blindly. Keep project instructions minimal: no secrets, fixed project key, confirm issue status after scan, avoid noisy bulk refactors unrelated to the reported rule.
 
+## CodeGraph
+
+- Purpose: local code-intelligence graph (symbols/call paths/impact) for faster, evidence-based navigation.
+- MCP/config: `codegraph` is configured in `opencode.json` and `.codex/config.toml` (`codegraph serve --mcp`).
+- Local setup (maintainer action): `codegraph init .` (first time) or `codegraph index .` (refresh). `.codegraph/` is gitignored.
+- Agent usage: when `.codegraph/` exists, prefer `codegraph explore "<symbol or question>"` / `codegraph node "<symbol|file>"` before broad grep/read loops. If missing, use normal search/read tools (do not guess).
+- Source: https://github.com/colbymchenry/codegraph
+
+## Agentic evals (minimal)
+
+- Deterministic smoke check: `node scripts/check-agentic-config.mjs` (config/docs/gitignore/golden-pack invariants). Runs in `pnpm verify`.
+- Golden tasks: `evals/agentic/golden-tasks.json` (representative tasks + pass/fail rubrics). Use for regression when changing AGENTS/skills/MCP config; convert real failures into deterministic guardrails (test/script/rule), not prompt bloat.
+- Scope rule: keep evals small and signal-rich; avoid LLM-judge/benchmark infrastructure unless a real repeated failure justifies it.
+
 ## Chrome DevTools MCP (browser debugging)
-- MCP: chrome-devtools-mcp (
-px -y chrome-devtools-mcp@latest), configured per-project in opencode.json and .codex/config.toml (do not install globally unless requested).
+- MCP: chrome-devtools-mcp (`npx -y chrome-devtools-mcp@latest`), configured per-project in opencode.json and .codex/config.toml (do not install globally unless requested).
 - Use for: reproducing UI bugs, inspecting network/console, checking 401/CORS/preflight, verifying deployed flows, taking snapshots/screenshots.
 - Safety: never paste or log secrets/tokens/passwords. When login is required, let the human complete credentials in the controlled browser; inspect only non-sensitive claims (iss/aud/exp/scope) when debugging JWT issues.
-- Prefer 	ake_snapshot for structure, list_network_requests/get_network_request for API debugging (avoid exposing Authorization headers in shared logs), and list_console_messages for runtime errors.
+- Prefer `take_snapshot` for structure, `list_network_requests`/`get_network_request` for API debugging (avoid exposing Authorization headers in shared logs), and `list_console_messages` for runtime errors.
 - Source: https://github.com/ChromeDevTools/chrome-devtools-mcp

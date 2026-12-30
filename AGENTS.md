@@ -120,6 +120,11 @@ cd apps/backend
 7. Update `tasks.md`, and add an ADR when you make an architectural choice with alternatives.
 8. Archive the change once all tasks and scenarios are verified.
 
+## CodeGraph (navigation)
+
+- If `.codegraph/` exists, use CodeGraph before broad grep/read loops for code understanding: `codegraph explore "<symbol or question>"` (or MCP `codegraph_codegraph_explore`) for relevant source + call paths/impact; `codegraph node "<symbol|file>"` for focused symbol/file context.
+- If `.codegraph/` is missing, do not guess/index blindly; use normal search/read tools. Indexing is a local maintainer action (`codegraph init .` / `codegraph index .`), and `.codegraph/` is gitignored.
+
 ## Definition of done
 
 - [ ] Spec scenario implemented and covered by a test (unit, module, integration or E2E).

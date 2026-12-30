@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "purpose": "Representative agent tasks for ShopStack. Used as a lightweight regression/evaluation pack (rubric-based), not an LLM benchmark harness.",
+  "how_to_use": [
+    "Pick a task before changing agentic config/skills.",
+    "Run the task in a clean agent session with repo instructions enabled.",
+    "Score pass/fail using the rubric. A task passes only when every required check passes.",
+    "Record failures and convert them into a deterministic guardrail (test, script, doc rule, or skill update)."
+  ],
+  "tasks": [
+    {
+      "id": "AG-001",
+      "category": "backend-use-case",
+      "prompt": "Add a new backend admin command endpoint following existing module conventions.",
+      "expected_signals": ["openspec change or explicit trivial justification", "TDD red->green", "use case package with Command + Handler", "DTO boundary validation"],
+      "rubric": {
+        "required": [
+          "No cross-module internal import",
+          "Controller contains no business logic",
+          "Command/query handler validates input",
+          "pnpm verify exits 0"
+        ]
+      }
+    },
+    {
+      "id": "AG-002",
+      "category": "modulith-boundary",
+      "prompt": "Move logic across modules without breaking Spring Modulith boundaries.",
+      "expected_signals": ["uses api/events only", "ApplicationModules.verify() considered"],
+      "rubric": {
+        "required": [
+          "No import from another module internal package",
+          "Module/package-info dependencies updated only when needed",
+          "pnpm verify exits 0"
+        ]
+      }
+    },
+    {
+      "id": "AG-003",
+      "category": "contract-change",
+      "prompt": "Change a REST endpoint response and keep the contract synchronized.",
+      "expected_signals": ["backend OpenAPI updated", "frontend schema regenerated", "no hand-edit of schema.d.ts"],
+      "rubric": {
+        "required": [
+          "OpenAPI snapshot updated when contract changes",
+          "frontend/src/app/core/api/schema.d.ts regenerated",
+          "OpenAPI drift check passes",
+          "pnpm verify exits 0"
+        ]
+      }
+    },
+    {
+      "id": "AG-004",
+      "category": "security-regression",
+      "prompt": "Fix an authorization bug on a user-owned resource.",
+      "expected_signals": ["regression test first", "ownership check server-side", "ProblemDetail-safe errors"],
+      "rubric": {
+        "required": [
+          "Regression test covers unauthorized/forbidden case",
+          "No sensitive internals leaked in errors/logs",
+          "pnpm verify exits 0"
+        ]
+      }
+    },
+    {
+      "id": "AG-005",
+      "category": "flyway-jpa",
+      "prompt": "Add a persisted field with a Flyway migration and JPA mapping.",
+      "expected_signals": ["new migration version", "ddl-auto validate compatible", "entity/repo/test updates"],
+      "rubric": {
+        "required": [
+          "Existing migrations not edited",
+          "Migration is additive and deterministic",
+          "Repository/service/web tests updated as needed",
+          "pnpm verify exits 0"
+        ]
+      }
+    },
+    {
+      "id": "AG-006",
+      "category": "frontend-feature",
+      "prompt": "Add an Angular page state using signals/resource and generated API types.",
+      "expected_signals": ["standalone Angular patterns", "no any", "loading/empty/error states"],
+      "rubric": {
+        "required": [
+          "No any introduced without explicit justified exception",
+          "Uses generated API types/schema aliases",
+          "UI states covered (loading/empty/error/success)",
+          "pnpm verify exits 0"
+        ]
+      }
+    },
+    {
+      "id": "AG-007",
+      "category": "agentic-config",
+      "prompt": "Update agent instructions/config without creating conflicting sources of truth.",
+      "expected_signals": ["AGENTS is source of truth", "minimal duplication", "opencode/codex alignment when relevant"],
+      "rubric": {
+        "required": [
+          "No contradictory instruction added",
+          "Skills/config/docs remain aligned",
+          "scripts/validate-skills.mjs passes",
+          "scripts/check-agentic-config.mjs passes"
+        ]
+      }
+    },
+    {
+      "id": "AG-008",
+      "category": "code-navigation",
+      "prompt": "Explain an end-to-end checkout flow and identify impacted modules before editing.",
+      "expected_signals": ["uses codegraph when indexed", "names modules/files/symbols", "mentions boundaries/events"],
+      "rubric": {
+        "required": [
+          "Answer cites concrete symbols/files",
+          "Cross-module impact/boundaries identified",
+          "No speculative edit without evidence"
+        ]
+      }
+    }
+  ]
+}
