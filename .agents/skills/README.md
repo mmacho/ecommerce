@@ -2,6 +2,8 @@
 
 Source of truth for rules: `../../AGENTS.md`. Skills are reusable workflows (progressive disclosure).
 
+External baselines (optional, not duplicated here): SivaLabs `spring-boot` / `spring-modulith-verifier` / `java-code-review` skills (https://github.com/sivaprasadreddy/sivalabs-agent-skills). Install on demand; ShopStack skills/AGENTS win on conflicts.
+
 ## Workflow / process
 - `workflow-openspec-sdd` — Spec-first OpenSpec flow (proposal/spec/design/tasks/verify/archive).
 
