@@ -228,6 +228,8 @@ public class SecurityConfig {
 	}
 
 	@Bean
+	@SuppressWarnings("java:S4502") // Stateless JWT bearer-token API; no cookie/session
+									// auth.
 	SecurityFilterChain apiSecurity(HttpSecurity http, CorsConfigurationSource corsConfigurationSource,
 			JwtAuthenticationConverter jwtAuthenticationConverter, SecurityMetrics securityMetrics) throws Exception {
 		BearerTokenAuthenticationEntryPoint bearerEntryPoint = new BearerTokenAuthenticationEntryPoint();
