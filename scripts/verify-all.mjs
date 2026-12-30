@@ -7,6 +7,7 @@ import { isWindows, root, run } from './lib/task-runner.mjs';
  * drift check. E2E is opt-in because it needs the full stack: RUN_E2E=true pnpm verify
  */
 run('Skills - frontmatter/structure validation', 'node', ['scripts/validate-skills.mjs']);
+run('Maven wrapper - version/alignment guard', 'node', ['scripts/check-maven-wrapper.mjs']);
 
 run(
   'Backend - format, static analysis, Modulith, Testcontainers, coverage, SpotBugs/PMD',
