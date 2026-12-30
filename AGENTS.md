@@ -31,7 +31,7 @@ A learning monorepo for a modular e-commerce system:
    no business logic: `controller → service → repository`.
 4b. **Use-case oriented.** Code and naming are organized around business use cases (e.g. `CreateProduct`, `PlaceOrder`), not generic technical services with mixed methods. Each use case has one clear responsibility/entry point; shared helpers are only for real cross-cutting duplication. Use guard clauses first (fail fast with domain/ApiException), keep the happy path linear (no pyramid if/else).
 5. **The database is owned by Flyway.** `ddl-auto=validate`, never `update/create`. Applied
-   migrations are immutable: add a new version instead.
+   migrations are immutable: add a new version instead. Schema-per-module: each module owns a DB schema (`identity/catalog/cart/orders/payments/notifications`) plus `events` for Modulith outbox; entities declare `@Table(schema="...")` and new migrations go in `db/migration/<module>/` (or `__root/`), legacy V1-V9 remain in root.
 6. **Events, not calls, for side effects.** Order/payment side effects go through domain events
    and the Modulith event publication registry (outbox). Listeners are idempotent.
 7. **No secrets in the repo.** Use environment variables; local defaults are clearly marked.

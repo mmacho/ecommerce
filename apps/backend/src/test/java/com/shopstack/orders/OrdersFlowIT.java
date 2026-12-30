@@ -147,7 +147,7 @@ class OrdersFlowIT extends BaseIT {
 	void concurrentCheckoutsCannotOversell() throws Exception {
 
 		String token = register();
-		jdbc.update("update products set stock = 1 where id = ?::uuid", CONTENDED_PRODUCT);
+		jdbc.update("update catalog.products set stock = 1 where id = ?::uuid", CONTENDED_PRODUCT);
 
 		ExecutorService pool = Executors.newFixedThreadPool(2);
 		CountDownLatch ready = new CountDownLatch(2);
@@ -183,7 +183,7 @@ class OrdersFlowIT extends BaseIT {
 	void concurrentCancelsApplyOnce() throws Exception {
 
 		String token = register();
-		jdbc.update("update products set stock = 5 where id = ?::uuid", CONTENDED_PRODUCT);
+		jdbc.update("update catalog.products set stock = 5 where id = ?::uuid", CONTENDED_PRODUCT);
 		int initialStock = stockOf(CONTENDED_PRODUCT);
 
 		addToCart(token, CONTENDED_PRODUCT, 1);

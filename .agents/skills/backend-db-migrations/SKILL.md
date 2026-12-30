@@ -6,18 +6,30 @@ description: Create and review Flyway SQL migrations for this repo (Flyway Commu
 # DB Migrations (Flyway Community / PostgreSQL)
 
 ## Repo baseline (ground truth)
-- Path: `apps/backend/src/main/resources/db/migration/V<n>__<snake_case>.sql` (sequential integers, as in repo: `V1__...V6__...`).
-- Spring Boot config: `spring.flyway.enabled: true`, `spring.flyway.locations: classpath:db/migration` (`apps/backend/src/main/resources/application.yml`).
+- Legacy (immutable): `apps/backend/src/main/resources/db/migration/V1__...V9__*.sql` remain in root for Flyway history safety.
+- New migrations: place in module folder or `__root/` under `apps/backend/src/main/resources/db/migration/`.
+  - `__root/` for cross-cutting migrations (schemas/extensions/outbox moves).
+  - `<module>/` for module-owned tables (`identity`, `catalog`, `cart`, `orders`, `payments`, `notifications`).
+- Naming: `V<n>__<snake_case>.sql` with globally unique version number (across all folders). Example: `db/migration/orders/V11__add_order_source.sql`.
+- Spring Boot config: `spring.flyway.enabled: true`, default location `classpath:db/migration` (recursive scan).
 - JPA: `spring.jpa.hibernate.ddl-auto=validate` must stay green.
 - Deps: `spring-boot-starter-flyway` + `flyway-database-postgresql` (`apps/backend/pom.xml`).
 - PostgreSQL only; validate against real Postgres/Testcontainers (no H2).
 
+## Schema-per-module convention
+- One DB schema per module: `identity`, `catalog`, `cart`, `orders`, `payments`, `notifications`; plus `events` for Modulith outbox.
+- New tables MUST be created in the owning module schema (`CREATE TABLE <schema>.<table> ...` or `SET search_path TO <schema>` within the migration).
+- New entities MUST declare `@Table(name = "...", schema = "<module>")`.
+- Do not create cross-module JPA relations. Cross-schema FKs exist only where already documented (legacy); do not add new cross-module FKs without an ADR.
+- `event_publication` lives in `events` schema and is owned by Flyway (single source of truth). `spring.modulith.events.jdbc.schema=events`; do not enable Modulith JDBC schema initialization.
+
 ## Flyway rules (official, Community-safe)
-- Use **versioned SQL migrations** (`V`) by default. Naming: `V<version>__<description>.sql` (prefix `V`, separator `__`, `.sql` suffix). Version must be unique; migrations apply in version order.
+- Use **versioned SQL migrations** (`V`) by default. Naming: `V<version>__<description>.sql` (prefix `V`, separator `__`, `.sql` suffix). Version must be unique globally; migrations apply in version order.
 - **Immutable once applied.** Flyway stores checksum + execution in `flyway_schema_history`; editing an applied `V__` breaks validation/startup. Create a new version instead.
 - `migrate` is idempotent at DB level (applies only pending migrations). Do not rely on app-side/manual prod edits.
 - **No Flyway undo** in Community. Plan **forward-fix** or **expand/contract** (and app rollback compatibility), not down migrations.
 - Do not add repeatable (`R__`), Java/script migrations, callbacks, or baseline tricks unless explicitly required; keep default `V__` SQL flow.
+- Do not move/rename already-applied migrations (breaks history/checksums).
 
 ## PostgreSQL-safe rollout
 - Prefer additive, small migrations (one concern per migration): add column/table/index -> backfill -> constrain/enforce -> remove old (separate deploys when needed).
@@ -36,14 +48,15 @@ description: Create and review Flyway SQL migrations for this repo (Flyway Commu
 - Add `COMMENT ON TABLE/COLUMN` for new/changed tables and columns (business meaning, units, status values, nullability semantics). Do not leave schema changes undocumented.
 
 ## Workflow
-1. Pick next version (`V{max+1}__<snake_case>.sql`).
-2. Write SQL + (only if needed) `.sql.conf` for non-transactional statements.
-3. Update JPA/entity/queries to match; keep `ddl-auto=validate` passing.
+1. Pick next global version (`V{max+1}__<snake_case>.sql`) and place it in the owning module folder (`__root/` only for cross-cutting).
+2. Write schema-qualified SQL + (only if needed) `.sql.conf` for non-transactional statements.
+3. Update JPA/entity/queries to match (`@Table(schema = "...")`); keep `ddl-auto=validate` passing.
 4. Validate on fresh DB: `cd apps/backend && .\mvnw.cmd -ntp test` (or narrow module/IT) — Flyway runs on startup against Testcontainers/Postgres.
 5. Confirm no applied migration was edited.
 
 ## Checklist
-- [ ] `V{n+1}__name.sql` unique, additive, immutable
+- [ ] `V{n+1}__name.sql` unique globally, additive, immutable, in correct module folder
+- [ ] schema-qualified DDL (`<schema>.<table>`) and entity `@Table(schema=...)` aligned
 - [ ] lock/transaction safe (CONCURRENTLY isolated + `executeInTransaction=false` when used)
 - [ ] indexes/constraints/comments/invariants covered
 - [ ] backfill safe (bounded/chunked or app job) + forward-fix plan

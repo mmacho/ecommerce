@@ -82,7 +82,8 @@ Every business module lives under `com.shopstack.<module>` and follows the same 
 ## Persistence specifics
 
 - PostgreSQL + Flyway only; `spring.jpa.hibernate.ddl-auto=validate`.
-- Applied migrations are immutable: add a new versioned migration instead of editing an applied one.
+- **Schema-per-module**: one DB schema per module (`identity`, `catalog`, `cart`, `orders`, `payments`, `notifications`) plus `events` for Modulith outbox. Every entity MUST declare `@Table(name = "...", schema = "<module>")`.
+- Applied migrations are immutable: add a new versioned migration instead of editing an applied one. New migrations go in `db/migration/<module>/` (or `__root/` for cross-cutting); legacy V1-V9 remain in root for history safety. Version numbers are globally unique.
 - Index every FK used in joins/filters and every column used by dynamic filters.
 - Dynamic filters use typed `Specification<T>` composition. No SQL/JPQL string concatenation from user input.
 - Stock and order state transitions rely on `@Version` optimistic locking. Never blind-retry inside the same transaction.

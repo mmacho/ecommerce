@@ -115,7 +115,7 @@ class OrderPlacementModuleIT {
 
 	private void ensureUser(UUID userId) {
 		jdbc.update(
-				"insert into users (id, email, password_hash, display_name, role, version, created_at, updated_at) values (?,?,?,?,?,?,now(),now()) on conflict (id) do nothing",
+				"insert into identity.users (id, email, password_hash, display_name, role, version, created_at, updated_at) values (?,?,?,?,?,?,now(),now()) on conflict (id) do nothing",
 				userId, userId + "@test.dev", "hash", "Test User", "USER", 0L);
 	}
 

@@ -30,7 +30,7 @@ import com.shopstack.shared.util.Uuids;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "orders")
+@Table(name = "orders", schema = "orders")
 public class Order extends BaseEntity {
 
 	@Id

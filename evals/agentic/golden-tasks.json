@@ -12,7 +12,12 @@
       "id": "AG-001",
       "category": "backend-use-case",
       "prompt": "Add a new backend admin command endpoint following existing module conventions.",
-      "expected_signals": ["openspec change or explicit trivial justification", "TDD red->green", "use case package with Command + Handler", "DTO boundary validation"],
+      "expected_signals": [
+        "openspec change or explicit trivial justification",
+        "TDD red->green",
+        "use case package with Command + Handler",
+        "DTO boundary validation"
+      ],
       "rubric": {
         "required": [
           "No cross-module internal import",
@@ -26,7 +31,10 @@
       "id": "AG-002",
       "category": "modulith-boundary",
       "prompt": "Move logic across modules without breaking Spring Modulith boundaries.",
-      "expected_signals": ["uses api/events only", "ApplicationModules.verify() considered"],
+      "expected_signals": [
+        "uses api/events only",
+        "ApplicationModules.verify() considered"
+      ],
       "rubric": {
         "required": [
           "No import from another module internal package",
@@ -39,7 +47,11 @@
       "id": "AG-003",
       "category": "contract-change",
       "prompt": "Change a REST endpoint response and keep the contract synchronized.",
-      "expected_signals": ["backend OpenAPI updated", "frontend schema regenerated", "no hand-edit of schema.d.ts"],
+      "expected_signals": [
+        "backend OpenAPI updated",
+        "frontend schema regenerated",
+        "no hand-edit of schema.d.ts"
+      ],
       "rubric": {
         "required": [
           "OpenAPI snapshot updated when contract changes",
@@ -53,7 +65,11 @@
       "id": "AG-004",
       "category": "security-regression",
       "prompt": "Fix an authorization bug on a user-owned resource.",
-      "expected_signals": ["regression test first", "ownership check server-side", "ProblemDetail-safe errors"],
+      "expected_signals": [
+        "regression test first",
+        "ownership check server-side",
+        "ProblemDetail-safe errors"
+      ],
       "rubric": {
         "required": [
           "Regression test covers unauthorized/forbidden case",
@@ -65,11 +81,18 @@
     {
       "id": "AG-005",
       "category": "flyway-jpa",
-      "prompt": "Add a persisted field with a Flyway migration and JPA mapping.",
-      "expected_signals": ["new migration version", "ddl-auto validate compatible", "entity/repo/test updates"],
+      "prompt": "Add a persisted field/table with a Flyway migration and JPA mapping.",
+      "expected_signals": [
+        "new migration version in owning module folder",
+        "schema-qualified DDL and @Table(schema=...)",
+        "ddl-auto validate compatible",
+        "entity/repo/test updates"
+      ],
       "rubric": {
         "required": [
           "Existing migrations not edited",
+          "New migration placed in correct db/migration/<module>/ (or __root/ for cross-cutting) with globally unique version",
+          "DDL is schema-qualified and entity @Table(schema=...) matches module schema",
           "Migration is additive and deterministic",
           "Repository/service/web tests updated as needed",
           "pnpm verify exits 0"
@@ -80,7 +103,11 @@
       "id": "AG-006",
       "category": "frontend-feature",
       "prompt": "Add an Angular page state using signals/resource and generated API types.",
-      "expected_signals": ["standalone Angular patterns", "no any", "loading/empty/error states"],
+      "expected_signals": [
+        "standalone Angular patterns",
+        "no any",
+        "loading/empty/error states"
+      ],
       "rubric": {
         "required": [
           "No any introduced without explicit justified exception",
@@ -94,11 +121,15 @@
       "id": "AG-007",
       "category": "agentic-config",
       "prompt": "Update agent instructions/config without creating conflicting sources of truth.",
-      "expected_signals": ["AGENTS is source of truth", "minimal duplication", "opencode/codex alignment when relevant"],
+      "expected_signals": [
+        "AGENTS is source of truth",
+        "minimal duplication",
+        "opencode/codex alignment when relevant"
+      ],
       "rubric": {
         "required": [
           "No contradictory instruction added",
-          "Skills/config/docs remain aligned",
+          "Skills/config/docs remain aligned (including schema-per-module convention when DB changes)",
           "scripts/validate-skills.mjs passes",
           "scripts/check-agentic-config.mjs passes"
         ]
@@ -108,12 +139,37 @@
       "id": "AG-008",
       "category": "code-navigation",
       "prompt": "Explain an end-to-end checkout flow and identify impacted modules before editing.",
-      "expected_signals": ["uses codegraph when indexed", "names modules/files/symbols", "mentions boundaries/events"],
+      "expected_signals": [
+        "uses codegraph when indexed",
+        "names modules/files/symbols",
+        "mentions boundaries/events"
+      ],
       "rubric": {
         "required": [
           "Answer cites concrete symbols/files",
           "Cross-module impact/boundaries identified",
           "No speculative edit without evidence"
+        ]
+      }
+    },
+    {
+      "id": "AG-009",
+      "category": "db-schema-migration",
+      "prompt": "Perform a cross-cutting DB refactor (e.g. schema-per-module move) safely for existing environments.",
+      "expected_signals": [
+        "OpenSpec change with decisions/ADR",
+        "existing migrations immutable",
+        "idempotent/safe new migration",
+        "entities/config/docs/skills aligned"
+      ],
+      "rubric": {
+        "required": [
+          "No applied migration edited/renamed/moved",
+          "New migration is safe for existing DBs and fresh DBs (Testcontainers)",
+          "JPA entity schema mappings match target DB schemas",
+          "Modulith event publication schema config matches Flyway ownership decision",
+          "AGENTS/skills/ADR updated consistently",
+          "pnpm verify exits 0"
         ]
       }
     }

@@ -77,21 +77,23 @@ class OrdersPaymentEventScenarioIT {
 	}
 
 	private void ensureUser(UUID id) {
-		jdbc.update("""
-				insert into users (id, email, password_hash, display_name, role, version, created_at, updated_at)
-				values (?, ?, ?, ?, ?, 0, ?, ?)
-				on conflict (id) do nothing
-				""", id, id + "@test.dev", "{noop}pw", "User " + id, "CUSTOMER",
+		jdbc.update(
+				"""
+						insert into identity.users (id, email, password_hash, display_name, role, version, created_at, updated_at)
+						values (?, ?, ?, ?, ?, 0, ?, ?)
+						on conflict (id) do nothing
+						""",
+				id, id + "@test.dev", "{noop}pw", "User " + id, "CUSTOMER",
 				Timestamp.from(Instant.parse("2026-01-01T00:00:00Z")),
 				Timestamp.from(Instant.parse("2026-01-01T00:00:00Z")));
 	}
 
 	private void insertPendingOrder(UUID orderId, UUID userId, String email, String idempotencyKey, String total) {
-		jdbc.update("delete from order_items where order_id = ?", orderId);
-		jdbc.update("delete from orders where id = ?", orderId);
+		jdbc.update("delete from orders.order_items where order_id = ?", orderId);
+		jdbc.update("delete from orders.orders where id = ?", orderId);
 		jdbc.update(
 				"""
-						insert into orders (id, user_id, customer_email, status, total, idempotency_key, created_at, updated_at, version)
+						insert into orders.orders (id, user_id, customer_email, status, total, idempotency_key, created_at, updated_at, version)
 						values (?, ?, ?, ?, ?, ?, ?, ?, 0)
 						""",
 				orderId, userId, email, "PENDING_PAYMENT", new BigDecimal(total), idempotencyKey,

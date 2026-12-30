@@ -19,7 +19,7 @@ spring:
         show_sql: false
   modulith:
     events:
-      # Schema owned by Flyway (V3__event_publication.sql); single source of truth.
+      # Schema owned by Flyway (V10 moves event_publication to `events` schema); single source of truth.
       republish-outstanding-events-on-restart: false
 
 logging:

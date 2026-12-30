@@ -20,9 +20,10 @@ description: Implement backend persistence in this repo (Spring Data JPA/Hiberna
 - Domain entities in module `internal/domain`; **never expose entities** in web/controller responses.
 - Repositories: `JpaRepository<T, UUID>` + `JpaSpecificationExecutor<T>` when filtering. Keep one repo field named `repository`.
 - IDs: UUIDv7 via `com.shopstack.shared.util.Uuids.v7()` (never `UUID.randomUUID()` for persisted IDs; no IDENTITY generator).
+- **Schema-per-module**: every entity MUST declare `@Table(name = "...", schema = "<module>")`. Schema matches module name (`identity`, `catalog`, `cart`, `orders`, `payments`, `notifications`). `event_publication` is in `events` schema (Flyway-owned, not a JPA entity).
 - No cross-module JPA relations. Store foreign UUIDs; query other modules via API.
 - Transactions in application handlers/use cases (`@Transactional`; read-only for queries).
-- Bean Validation on entities is **defense-in-depth** for simple structural invariants only (`@NotNull/@NotBlank/@Size/@Range` aligned with DDL); never replaces boundary validation (DTO/command + `@Valid`), domain invariants, or DB constraints. Keep DTO↔entity↔DDL aligned and map `ConstraintViolationException` to `ProblemDetail`.
+- Bean Validation on entities is **defense-in-depth** for simple structural invariants only (`@NotNull/@NotBlank/@Size/@Range` aligned with DDL); never replaces boundary validation (DTO/command + `@Valid`), domain invariants, or DB constraints. Keep DTO—entity—DDL aligned and map `ConstraintViolationException` to `ProblemDetail`.
 - Use type-use container validation for elements: `List<@Valid Item> items` (not `@Valid List<Item> items`) to avoid HV000271 and keep cascaded validation explicit.
 - No Lombok `@Data/@Value/@Builder/@AllArgsConstructor/@EqualsAndHashCode/@ToString` on entities (ArchUnit enforced).
 
@@ -86,10 +87,12 @@ description: Implement backend persistence in this repo (Spring Data JPA/Hiberna
 - `save()` in loop for bulk without batching/chunking; IDENTITY ids when batching inserts matters.
 - Swallowing `OptimisticLockingFailureException` / blind retry in same tx.
 - Cross-module `@ManyToOne` to another module's entity/table model object.
+- Missing `schema` in `@Table` (breaks schema-per-module convention).
 
 ## Checklist
 - [ ] entity in `internal/domain`, DTO/record at edge
 - [ ] UUIDv7 id, extends `BaseEntity` when audit/version needed
+- [ ] `@Table(name=..., schema="<module>")` set
 - [ ] to-one LAZY; no EAGER; fetch shape explicit (`@EntityGraph`/query)
 - [ ] pagination safe (no collection join-fetch + page)
 - [ ] Specification typed (metamodel), no string-concat queries

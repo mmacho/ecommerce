@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "notifications")
+@Table(name = "notifications", schema = "notifications")
 public class Notification extends BaseEntity {
 
 	@Id

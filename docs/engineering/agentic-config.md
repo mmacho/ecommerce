@@ -101,6 +101,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - Entities extend `com.shopstack.shared.domain.BaseEntity` (createdAt/updatedAt/createdBy/updatedBy + `@Version`).
 - JPA auditing is enabled via `PersistenceConfig` (`AuditorAware<UUID>` from SecurityContext; fallback `SystemActors.SYSTEM_USER_ID` when no authenticated user).
 - Do not use manual `@PrePersist/@PreUpdate` timestamp code for BaseEntity fields.
+- Schema-per-module: DB schemas `identity/catalog/cart/orders/payments/notifications` + `events` (Modulith outbox). Entities use `@Table(name=..., schema="<module>")`. Flyway owns DDL (V1-V9 legacy root + V10 move + new migrations in `db/migration/<module>/` or `__root/`; versions globally unique). `spring.modulith.events.jdbc.schema=events`, schema-init disabled.
 
 ## Security
 - Role hierarchy enabled: `ROLE_ADMIN > ROLE_USER` (`RoleHierarchy` bean, `UserRole.roleHierarchy()`).

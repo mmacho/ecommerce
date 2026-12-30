@@ -1,0 +1,1 @@
+Module migrations go here (V11+). Legacy V1-V9 remain in db/migration root for Flyway history safety.

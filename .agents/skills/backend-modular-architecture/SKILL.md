@@ -50,7 +50,8 @@ com.shopstack.<module>/
 - `@EnableAsync` is required (see `ShopApplication`).
 - Event payloads: primitives/records/lists only; no entities/lazy proxies.
 - Listeners are inbound adapters: translate event -> command/query/handler call; no business logic.
-- Event publication registry schema is owned by Flyway (`V3__event_publication.sql`); keep one source of truth (no Modulith schema auto-init). Changes require a new Flyway migration.
+- Event publication registry schema is owned by Flyway (V3 created it; V10 moved it to `events` schema); keep one source of truth (no Modulith JDBC schema auto-init). Changes require a new Flyway migration.
+- Schema-per-module: each module owns a DB schema (`identity/catalog/cart/orders/payments/notifications`) plus `events` for outbox. Entities declare `@Table(name=..., schema="<module>")`; new Flyway migrations go in `db/migration/<module>/` (`__root/` for cross-cutting). Legacy V1-V9 remain in root (immutable history).
 
 ```java
 // producer (inside transaction)
