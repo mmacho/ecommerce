@@ -1,4 +1,4 @@
-﻿# ADR 0006 - BFF con sesión cookie HttpOnly para auth web
+# ADR 0006 - BFF con sesión cookie HttpOnly para auth web
 
 - Estado: aceptada
 - Fecha: 2026-12-30

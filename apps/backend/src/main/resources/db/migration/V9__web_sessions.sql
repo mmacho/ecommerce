@@ -1,4 +1,4 @@
-﻿-- V9: server-side web sessions for BFF cookie auth (Logto confidential flow).
+-- V9: server-side web sessions for BFF cookie auth (Logto confidential flow).
 CREATE TABLE IF NOT EXISTS web_sessions (
     id              UUID PRIMARY KEY,
     user_id         UUID NOT NULL REFERENCES users(id),

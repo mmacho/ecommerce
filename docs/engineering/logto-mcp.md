@@ -1,4 +1,4 @@
-﻿# Logto MCP (optional, local-only)
+# Logto MCP (optional, local-only)
 
 Logto provides a remote MCP server (`https://mcp.logto.io`) that can help bootstrap Logto app configuration from OpenCode.
 
