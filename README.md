@@ -69,7 +69,7 @@ flowchart LR
 
 | Módulo | Responsabilidad | Superficie pública |
 | --- | --- | --- |
-| `identity` | registro, login JWT, roles `USER`/`ADMIN` | configuración de seguridad |
+| `identity` | registro/login (BFF cookie HttpOnly + OIDC/Logto), JWT para M2M/MCP, roles `USER`/`ADMIN` | configuración de seguridad |
 | `catalog` | productos, categorías, búsqueda con Specifications, stock | `CatalogApi` |
 | `cart` | carrito persistente por usuario, cantidades, totales | - |
 | `orders` | pedidos, idempotencia, estados, reserva/compensación | `OrderCreatedEvent` |

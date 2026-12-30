@@ -23,7 +23,7 @@ describe('NotificationService', () => {
   it('refreshes unread count', () => {
     service.refreshUnread();
 
-    const req = http.expectOne('http://localhost:8080/api/notifications/unread-count');
+    const req = http.expectOne('/api/notifications/unread-count');
     expect(req.request.method).toBe('GET');
     req.flush({ unread: 4 });
 
@@ -33,7 +33,7 @@ describe('NotificationService', () => {
   it('sets unread to 0 on refresh error', () => {
     service.refreshUnread();
 
-    const req = http.expectOne('http://localhost:8080/api/notifications/unread-count');
+    const req = http.expectOne('/api/notifications/unread-count');
     req.flush('boom', { status: 500, statusText: 'Server Error' });
 
     expect(service.unread()).toBe(0);
@@ -42,12 +42,12 @@ describe('NotificationService', () => {
   it('marks notification as read and refreshes unread count', () => {
     service.markRead('n1', 2).subscribe();
 
-    const patch = http.expectOne('http://localhost:8080/api/notifications/n1/read');
+    const patch = http.expectOne('/api/notifications/n1/read');
     expect(patch.request.method).toBe('PATCH');
     expect(patch.request.headers.get('If-Match')).toBe('"2"');
     patch.flush({ id: 'n1', read: true, version: 3 });
 
-    const refresh = http.expectOne('http://localhost:8080/api/notifications/unread-count');
+    const refresh = http.expectOne('/api/notifications/unread-count');
     refresh.flush({ unread: 0 });
 
     expect(service.unread()).toBe(0);

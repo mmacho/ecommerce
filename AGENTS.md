@@ -123,6 +123,7 @@ cd apps/backend
 ## Definition of done
 
 - [ ] Spec scenario implemented and covered by a test (unit, module, integration or E2E).
+- [ ] New backend flow uses command/query + handler (no generic application service bucket).
 - [ ] `pnpm verify` green (Spotless, Checkstyle, Modulith, JaCoCo, SpotBugs/PMD, tests, frontend lint/typecheck/build, OpenAPI drift).
 - [ ] Contract regenerated (`openapi.json` + `schema.d.ts`) if an endpoint changed.
 - [ ] `tasks.md` updated; ADR written for non-trivial decisions.

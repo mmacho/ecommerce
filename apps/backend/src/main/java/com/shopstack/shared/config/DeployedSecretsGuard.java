@@ -20,16 +20,35 @@ class DeployedSecretsGuard {
 	}
 
 	void validate(Environment environment) {
-		String jwtSecret = environment.getProperty("app.security.jwt-secret");
-		if (jwtSecret == null || jwtSecret.isBlank() || DEFAULT_JWT_SECRET.equals(jwtSecret)) {
-			throw new IllegalStateException(
-					"app.security.jwt-secret must be set to a non-default value outside local/test profiles.");
-		}
+		requireSecret(environment, "app.security.jwt-secret", DEFAULT_JWT_SECRET,
+				"app.security.jwt-secret must be set to a non-default value outside local/test profiles.");
+		requireSecret(environment, "app.payments.webhook-secret", DEFAULT_WEBHOOK_SECRET,
+				"app.payments.webhook-secret must be set to a non-default value outside local/test profiles.");
+		validateBff(environment);
+	}
 
-		String webhookSecret = environment.getProperty("app.payments.webhook-secret");
-		if (webhookSecret == null || webhookSecret.isBlank() || DEFAULT_WEBHOOK_SECRET.equals(webhookSecret)) {
-			throw new IllegalStateException(
-					"app.payments.webhook-secret must be set to a non-default value outside local/test profiles.");
+	private static void validateBff(Environment environment) {
+		boolean bffEnabled = Boolean.parseBoolean(environment.getProperty("app.security.bff.enabled", "false"));
+		if (!bffEnabled) {
+			return;
+		}
+		requireNonBlank(environment, "app.security.bff.issuer");
+		requireNonBlank(environment, "app.security.bff.client-id");
+		requireNonBlank(environment, "app.security.bff.client-secret");
+		requireNonBlank(environment, "app.security.bff.redirect-uri");
+	}
+
+	private static void requireSecret(Environment environment, String key, String forbiddenDefault, String message) {
+		String value = environment.getProperty(key);
+		if (value == null || value.isBlank() || forbiddenDefault.equals(value)) {
+			throw new IllegalStateException(message);
+		}
+	}
+
+	private static void requireNonBlank(Environment environment, String key) {
+		String value = environment.getProperty(key);
+		if (value == null || value.isBlank()) {
+			throw new IllegalStateException(key + " must be set when BFF auth is enabled outside local/test profiles.");
 		}
 	}
 

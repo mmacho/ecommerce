@@ -44,4 +44,31 @@ class DeployedSecretsGuardTest {
 		assertThatCode(() -> guard.validate(env)).doesNotThrowAnyException();
 	}
 
+	@Test
+	@DisplayName("rejects missing bff config when enabled")
+	void rejectsMissingBffConfig() {
+		MockEnvironment env = new MockEnvironment()
+			.withProperty("app.security.jwt-secret", "real-jwt-secret-32-bytes-minimum!!")
+			.withProperty("app.payments.webhook-secret", "real-webhook-secret")
+			.withProperty("app.security.bff.enabled", "true");
+
+		assertThatThrownBy(() -> guard.validate(env)).isInstanceOf(IllegalStateException.class)
+			.hasMessageContaining("bff");
+	}
+
+	@Test
+	@DisplayName("accepts valid bff config when enabled")
+	void acceptsValidBffConfig() {
+		MockEnvironment env = new MockEnvironment()
+			.withProperty("app.security.jwt-secret", "real-jwt-secret-32-bytes-minimum!!")
+			.withProperty("app.payments.webhook-secret", "real-webhook-secret")
+			.withProperty("app.security.bff.enabled", "true")
+			.withProperty("app.security.bff.issuer", "https://issuer.example.com")
+			.withProperty("app.security.bff.client-id", "client")
+			.withProperty("app.security.bff.client-secret", "secret")
+			.withProperty("app.security.bff.redirect-uri", "https://app.example.com/api/auth/callback");
+
+		assertThatCode(() -> guard.validate(env)).doesNotThrowAnyException();
+	}
+
 }

@@ -28,11 +28,9 @@ describe('CatalogPage', () => {
   }
 
   function flushInitial(http: HttpTestingController) {
+    http.expectOne('/api/categories').flush([{ id: 'c1', name: 'Keyboards', slug: 'keyboards' }]);
     http
-      .expectOne('http://localhost:8080/api/categories')
-      .flush([{ id: 'c1', name: 'Keyboards', slug: 'keyboards' }]);
-    http
-      .expectOne((r) => r.url.startsWith('http://localhost:8080/api/products?'))
+      .expectOne((r) => r.url.startsWith('/api/products?'))
       .flush({
         content: [
           {
@@ -129,9 +127,9 @@ describe('CatalogPage', () => {
 
   it('shows empty and error states', async () => {
     const { fixture, http } = setup();
-    http.expectOne('http://localhost:8080/api/categories').flush([]);
+    http.expectOne('/api/categories').flush([]);
     http
-      .expectOne((r) => r.url.startsWith('http://localhost:8080/api/products?'))
+      .expectOne((r) => r.url.startsWith('/api/products?'))
       .flush({
         content: [],
         page: 0,

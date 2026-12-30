@@ -142,6 +142,17 @@ app:
       enabled: ${M2M_ENABLED:false}
       issuer: ${M2M_ISSUER:}
       audience: ${M2M_AUDIENCE:}
+    bff:
+      # BFF cookie auth for browser (Logto confidential OIDC). Disabled by default.
+      enabled: ${BFF_ENABLED:false}
+      issuer: ${BFF_LOGTO_ISSUER:}
+      client-id: ${BFF_LOGTO_CLIENT_ID:}
+      client-secret: ${BFF_LOGTO_CLIENT_SECRET:}
+      redirect-uri: ${BFF_LOGTO_REDIRECT_URI:}
+      post-logout-redirect-uri: ${BFF_POST_LOGOUT_REDIRECT_URI:}
+      cookie-name: ${BFF_COOKIE_NAME:__Host-shopstack_session}
+      session-ttl-seconds: ${BFF_SESSION_TTL_SECONDS:28800}
+      cookie-secure: ${BFF_COOKIE_SECURE:true}
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
   payments:

@@ -23,6 +23,7 @@ description: Implement or review backend security in this repo (Spring Boot 4 / 
 - CSRF disabled **only** because auth is stateless bearer JWT (no cookie session auth). Re-enable/reassess if cookie auth is added.
 - Deny by default: `anyRequest().authenticated()`; allowlist is minimal and explicit.
 - Public allowlist only: `/api/auth/**`, actuator health, swagger/OpenAPI, `GET /api/products/**`, `GET /api/categories/**`, `POST /api/payments/webhook` (secret-validated in handler). Everything else authenticated.
+- BFF/OIDC/session/CSRF flows are business use cases too: use command/query + handler (no generic application service bucket).
 - `/mcp` and `/mcp/**` require authentication when MCP is enabled; MCP disabled by default (`shopstack.mcp.enabled=false`).
 - JWT: fixed HS256 decoder (`NimbusJwtDecoder.withSecretKey(...).macAlgorithm(HS256)`), secret >= 32 bytes, env-injected; never accept `alg` from token header.
 - M2M (optional, disabled by default): when `app.security.m2m.enabled=true`, trust an external OIDC issuer (`app.security.m2m.issuer`) via JWKS and validate audience (`app.security.m2m.audience`). Map external `scope`/`scp` to `SCOPE_*`. Keep ShopStack user JWT flow unchanged. Never accept untrusted issuer/audience.
