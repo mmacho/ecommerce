@@ -104,6 +104,7 @@ Every business module lives under `com.shopstack.<module>` and follows the same 
 - Use typed `@ConfigurationProperties` records (`@Validated`, `@DefaultValue` as needed) instead of ad-hoc `@Value` sprawl.
 - Enable scanning/registration explicitly (`@ConfigurationPropertiesScan` on app or `@EnableConfigurationProperties` per module config) following existing project pattern.
 - Do not commit secrets; bind secrets from environment variables.
+- Local dev: `application.yml` imports optional `file:.env[.properties]` from the working directory. Copy `apps/backend/.env.example` to `apps/backend/.env.properties` for local overrides; keep it uncommitted.
 
 ## Testing
 

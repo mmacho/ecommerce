@@ -1,6 +1,10 @@
 spring:
   application:
     name: shopstack-backend
+  config:
+    # Local dev convenience: load .env/.env.properties if present (directory where app starts).
+    # Optional so CI/Render/Neon/prod keep using real environment variables.
+    import: optional:file:.env[.properties]
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/shopstack?reWriteBatchedInserts=true}
