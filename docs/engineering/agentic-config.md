@@ -134,6 +134,12 @@ After every push/PR update, run this loop until all required checks are green:
 4. Repeat from step 2 until all required checks pass. Do not merge with red/pending required checks.
 5. For Sonar quality-gate failures, inspect PR issues (`SonarCloud/SonarQube MCP`) and fix the reported issues before re-pushing.
 
+### Auth/session regression rule (learned)
+
+- Do not accept mocked-only coverage for auth flows that cross security filter chain + persistence + HTTP. Add a real integration test (`@SpringBootTest` + `@AutoConfigureMockMvc` + Testcontainers) using the real auth mechanism (JWT/cookie/session/OIDC callback path as applicable).
+- Per-request auth/session DB lookups must be read-only. Never mutate a versioned entity on the hot auth path (e.g. `touch()` on `@Version` `web_sessions`) because parallel SPA requests will conflict with optimistic locking.
+- For any new session/cookie auth, include a parallel-request regression test with the same credential/session.
+
 ## SonarQube (MCP + CI/CLI)
 
 Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.

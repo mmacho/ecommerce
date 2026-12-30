@@ -96,6 +96,7 @@ Every business module lives under `com.shopstack.<module>` and follows the same 
 - Treat MCP (`/mcp`, `/mcp/**`) as sensitive: disabled by default and authenticated when enabled.
 - Use method security / ownership checks for user-scoped resources; admin-only operations must be explicit.
 - Do not leak security-sensitive internals in errors/logs. Problem details are safe and correlation-ID traceable.
+- Auth/session read paths must be read-only (`@Transactional(readOnly = true)`) and must not mutate versioned entities per request. Any new auth mechanism (cookie/session filter, OIDC, token exchange) needs real integration coverage (`@SpringBootTest` + `@AutoConfigureMockMvc` + Testcontainers) through the full filter chain, plus a parallel-request regression test when DB is involved. Mocked unit tests are not sufficient.
 
 ## Configuration
 

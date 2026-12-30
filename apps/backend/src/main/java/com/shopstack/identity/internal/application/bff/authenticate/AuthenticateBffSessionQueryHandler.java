@@ -25,14 +25,13 @@ public class AuthenticateBffSessionQueryHandler {
 
 	private final UserRepository users;
 
-	@Transactional
+	@Transactional(readOnly = true)
 	public Optional<JwtAuthenticationToken> handle(@Valid AuthenticateBffSessionQuery query) {
 		try {
 			UUID id = UUID.fromString(query.sessionId());
 			Instant now = Instant.now();
 			return sessions.findByIdAndRevokedAtIsNullAndExpiresAtAfter(id, now)
 				.flatMap(session -> users.findById(session.getUserId()).map(user -> {
-					session.touch(now);
 					String role = "ROLE_" + user.getRole().name();
 					Jwt jwt = new Jwt("session-" + session.getId(), session.getCreatedAt(), session.getExpiresAt(),
 							Map.of("alg", "none"),
