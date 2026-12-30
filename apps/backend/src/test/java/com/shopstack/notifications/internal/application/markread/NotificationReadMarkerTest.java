@@ -77,4 +77,15 @@ class NotificationReadMarkerTest {
 		verify(notification, never()).markRead();
 	}
 
+	@Test
+	@DisplayName("rejects other user's notification without mutation")
+	void handle_otherUser_throwsNotFoundWithoutMutation() {
+		UUID notificationId = UUID.fromString("00000000-0000-0000-0000-000000000001");
+		UUID otherUserId = UUID.fromString("00000000-0000-0000-0000-000000000099");
+		when(repository.findByIdAndUserId(notificationId, otherUserId)).thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> useCase.handle(new MarkNotificationReadCommand(notificationId, otherUserId, 0L)))
+			.isInstanceOf(ApiException.NotFound.class);
+	}
+
 }
