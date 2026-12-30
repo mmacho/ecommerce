@@ -179,6 +179,57 @@ class OrdersFlowIT extends BaseIT {
 		};
 	}
 
+	@Test
+	void concurrentCancelsApplyOnce() throws Exception {
+
+		String token = register();
+		jdbc.update("update products set stock = 5 where id = ?::uuid", CONTENDED_PRODUCT);
+		int initialStock = stockOf(CONTENDED_PRODUCT);
+
+		addToCart(token, CONTENDED_PRODUCT, 1);
+		HttpResponse<String> created = placeOrder(token, UUID.randomUUID().toString(), CONTENDED_PRODUCT, 1);
+		assertEquals(201, created.statusCode(), created.body());
+		String orderId = JsonPath.read(created.body(), "$.id");
+
+		HttpResponse<String> current = get("/api/orders/" + orderId, token);
+		assertEquals(200, current.statusCode(), current.body());
+		String version = JsonPath.read(current.body(), "$.version").toString();
+
+		ExecutorService pool = Executors.newFixedThreadPool(2);
+		CountDownLatch ready = new CountDownLatch(2);
+		CountDownLatch start = new CountDownLatch(1);
+		try {
+			List<Future<Integer>> futures = List.of(pool.submit(cancelTask(token, orderId, version, ready, start)),
+					pool.submit(cancelTask(token, orderId, version, ready, start)));
+
+			assertThat(ready.await(10, TimeUnit.SECONDS)).isTrue();
+			start.countDown();
+
+			List<Integer> statuses = List.of(futures.get(0).get(60, TimeUnit.SECONDS),
+					futures.get(1).get(60, TimeUnit.SECONDS));
+
+			assertThat(statuses).containsExactlyInAnyOrder(200, 412);
+
+			HttpResponse<String> order = get("/api/orders/" + orderId, token);
+			assertEquals(200, order.statusCode(), order.body());
+			assertEquals("CANCELLED", JsonPath.read(order.body(), "$.status"));
+			assertEquals(initialStock, stockOf(CONTENDED_PRODUCT), "Stock released exactly once");
+		}
+		finally {
+			pool.shutdownNow();
+		}
+	}
+
+	private Callable<Integer> cancelTask(String token, String orderId, String version, CountDownLatch ready,
+			CountDownLatch start) {
+
+		return () -> {
+			ready.countDown();
+			start.await();
+			return cancelOrder(token, orderId, version).statusCode();
+		};
+	}
+
 	// ------------------------------------------------------------------
 	// helpers
 
@@ -212,6 +263,12 @@ class OrdersFlowIT extends BaseIT {
 		return send("POST", "/api/payments/" + paymentId + "/simulate", """
 				{"cardNumber":"%s","scenario":"%s"}
 				""".formatted(VALID_CARD, scenario), token, Map.of("If-Match", "\"" + version + "\""));
+	}
+
+	private HttpResponse<String> cancelOrder(String token, String orderId, String version) throws Exception {
+
+		return send("POST", "/api/orders/" + orderId + "/cancel", null, token,
+				Map.of("If-Match", "\"" + version + "\""));
 	}
 
 	private HttpResponse<String> get(String path, @Nullable String token) throws Exception {

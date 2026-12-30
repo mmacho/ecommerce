@@ -2,10 +2,10 @@
 
 ## Pendiente
 - [x] Fail-fast de secretos/config críticos en entorno desplegado (JWT interno si aplica, webhook, OIDC/M2M cuando está habilitado). (`DeployedSecretsGuard`, perfil no local/test)
-- [ ] Auditoría endpoints con ID y cobertura de ownership completa (cart/orders/payments/notifications).
-- [ ] Ampliar tests automatizados cross-user (403/404, sin mutación/fuga) al resto de recursos sensibles.
-- [ ] Métricas (Micrometer) para 401/403/429/webhook inválido/fallos JWT (complementa logs ya entregados) + aserción/test mínimo.
-- [ ] Tests concurrencia/race adicionales en flujos críticos (stock/estado de pedido) según riesgo.
+- [ ] Auditoría endpoints con ID y cobertura de ownership completa (cart/orders/payments/notifications). (cart: sin IDs de recurso ajeno, todo por JWT; orders get/cancel: `OrderAccess` 403; payments get/simulate: 403; notifications mark-read: lookup por id+userId => 404 sin fuga/mutación; webhook: firma)
+- [ ] Ampliar tests automatizados cross-user (403/404, sin mutación/fuga) al resto de recursos sensibles. (OrderAccess + PaymentIntentReader/Simulator ya cubrían; añadido cancel-order y notification mark-read cross-user sin mutación)
+- [ ] Métricas (Micrometer) para 401/403/429/webhook inválido/fallos JWT (complementa logs ya entregados) + aserción/test mínimo. (`SecurityMetrics` + entrypoint/accessDeniedHandler + `GlobalExceptionHandler`)
+- [x] Tests concurrencia/race adicionales en flujos críticos (stock/estado de pedido) según riesgo. (`OrdersFlowIT.concurrentCheckoutsCannotOversell` ya cubría stock; añadido `concurrentCancelsApplyOnce` => 200/412, estado final CANCELLED y stock liberado una sola vez)
 
 ## Hardening auth/transporte (añadido)
 - [ ] (1) Proxy `/api` mismo origen en Vercel (bajo riesgo, sin cambio de almacenamiento de token): rewrite `/api/:path*` -> backend Render, `apiBaseUrl` relativo en prod, ajustar CSP `connect-src`, validar local/dev/E2E. Mantiene Bearer/JWT en cliente (no mueve tokens a cookie).
