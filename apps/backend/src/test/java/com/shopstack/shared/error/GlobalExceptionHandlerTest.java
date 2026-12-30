@@ -4,7 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.shopstack.shared.security.SecurityMetrics;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.ObjectProvider;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -35,7 +38,17 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 @DisplayName("Global Exception Handler")
 class GlobalExceptionHandlerTest {
 
-	private final GlobalExceptionHandler handler = new GlobalExceptionHandler();
+	private final SimpleMeterRegistry meterRegistry = new SimpleMeterRegistry();
+
+	private final GlobalExceptionHandler handler = new GlobalExceptionHandler(
+			objectProvider(new SecurityMetrics(meterRegistry)));
+
+	@SuppressWarnings("unchecked")
+	private static ObjectProvider<SecurityMetrics> objectProvider(SecurityMetrics metrics) {
+		ObjectProvider<SecurityMetrics> provider = mock(ObjectProvider.class);
+		when(provider.getIfAvailable()).thenReturn(metrics);
+		return provider;
+	}
 
 	@Mock
 	private HttpServletRequest request;
@@ -174,6 +187,26 @@ class GlobalExceptionHandlerTest {
 		assertThat(problem.getStatus()).isEqualTo(400);
 		assertThat(problem.getDetail()).isEqualTo("Bad request");
 		assertThat(problem.getProperties()).containsEntry("code", "bad-request");
+	}
+
+	@Test
+	void handleApiException_recordsRateLimitMetric() {
+		when(request.getRequestURI()).thenReturn("/api/orders");
+
+		handler.handleApiException(new ApiException.TooManyRequests("slow down"), request);
+
+		assertThat(meterRegistry.counter("shopstack.security.rate_limited", "reason", "too_many_requests").count())
+			.isEqualTo(1.0);
+	}
+
+	@Test
+	void handleApiException_recordsInvalidWebhookMetric() {
+		when(request.getRequestURI()).thenReturn("/api/payments/webhook");
+
+		handler.handleApiException(new ApiException.Forbidden("Invalid webhook secret."), request);
+
+		assertThat(meterRegistry.counter("shopstack.security.webhook.invalid", "reason", "invalid_signature").count())
+			.isEqualTo(1.0);
 	}
 
 }

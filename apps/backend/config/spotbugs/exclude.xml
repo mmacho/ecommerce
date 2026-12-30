@@ -3,4 +3,10 @@
   <Match>
     <Class name="~.*_"/>
   </Match>
+
+  <!-- Spring-managed singleton injected by constructor; defensive copy not possible/meaningful. -->
+  <Match>
+    <Class name="com.shopstack.shared.security.SecurityMetrics"/>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+  </Match>
 </FindBugsFilter>

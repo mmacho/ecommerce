@@ -114,4 +114,20 @@ class CancelOrderTest {
 		}
 	}
 
+	@Test
+	@DisplayName("rejects other user's order without mutation")
+	void handle_otherUser_throwsForbiddenWithoutMutation() {
+		UUID orderId = UUID.fromString("00000000-0000-0000-0000-000000000001");
+		UUID requester = UUID.fromString("00000000-0000-0000-0000-000000000003");
+		try (MockedStatic<OrderAccess> access = Mockito.mockStatic(OrderAccess.class)) {
+			access.when(() -> OrderAccess.findForRequester(repository, orderId, requester, false))
+				.thenThrow(new ApiException.Forbidden("You cannot access another customer's order."));
+
+			assertThatThrownBy(() -> useCase.handle(new CancelOrderCommand(orderId, 1L, requester, false)))
+				.isInstanceOf(ApiException.Forbidden.class);
+			verify(payments, never()).cancelIntent(ArgumentMatchers.any());
+			verify(catalog, never()).releaseStock(ArgumentMatchers.any(), ArgumentMatchers.anyInt());
+		}
+	}
+
 }

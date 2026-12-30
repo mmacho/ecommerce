@@ -1,5 +1,6 @@
 package com.shopstack.shared.error;
 
+import com.shopstack.shared.security.SecurityMetrics;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import java.net.URI;
@@ -7,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -34,11 +36,25 @@ import org.jspecify.annotations.Nullable;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+	private final @Nullable SecurityMetrics securityMetrics;
+
+	public GlobalExceptionHandler(ObjectProvider<SecurityMetrics> securityMetrics) {
+		SecurityMetrics resolved = null;
+		try {
+			resolved = securityMetrics.getIfAvailable();
+		}
+		catch (RuntimeException ex) {
+			log.debug("SecurityMetrics not available: {}", ex.getMessage());
+		}
+		this.securityMetrics = resolved;
+	}
+
 	@ExceptionHandler(ApiException.class)
 	public ProblemDetail handleApiException(ApiException ex, HttpServletRequest request) {
 		String detail = ex.getMessage() == null ? ex.title() : ex.getMessage();
 		ProblemDetail problem = problem(ex.status(), ex.title(), detail, request);
 		problem.setProperty("code", ex.code());
+		recordSecurityMetric(ex, request);
 		logSecurityEvent(ex.status(), ex.code(), request);
 		return problem;
 	}
@@ -135,6 +151,9 @@ public class GlobalExceptionHandler {
 		ProblemDetail problem = problem(HttpStatus.FORBIDDEN, "Forbidden", "You do not have access to this resource.",
 				request);
 		problem.setProperty("code", "forbidden");
+		if (securityMetrics != null) {
+			securityMetrics.accessDenied();
+		}
 		logSecurityEvent(HttpStatus.FORBIDDEN, "forbidden", request);
 		return problem;
 	}
@@ -167,6 +186,34 @@ public class GlobalExceptionHandler {
 			problem.setProperty("correlationId", correlationId);
 		}
 		return problem;
+	}
+
+	private void recordSecurityMetric(ApiException ex, HttpServletRequest request) {
+		if (securityMetrics == null) {
+			return;
+		}
+		HttpStatus status = ex.status();
+		if (status == HttpStatus.UNAUTHORIZED) {
+			securityMetrics.authenticationFailure();
+			return;
+		}
+		if (status == HttpStatus.TOO_MANY_REQUESTS) {
+			securityMetrics.rateLimited();
+			return;
+		}
+		if (status == HttpStatus.FORBIDDEN) {
+			if (isWebhookPath(request)) {
+				securityMetrics.invalidWebhook();
+			}
+			else {
+				securityMetrics.accessDenied();
+			}
+		}
+	}
+
+	private boolean isWebhookPath(HttpServletRequest request) {
+		String uri = request.getRequestURI();
+		return uri != null && uri.endsWith("/api/payments/webhook");
 	}
 
 	private void logSecurityEvent(HttpStatus status, String code, HttpServletRequest request) {
