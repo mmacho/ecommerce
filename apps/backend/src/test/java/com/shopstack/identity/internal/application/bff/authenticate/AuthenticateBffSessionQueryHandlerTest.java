@@ -31,11 +31,12 @@ class AuthenticateBffSessionQueryHandlerTest {
 	private final AuthenticateBffSessionQueryHandler handler = new AuthenticateBffSessionQueryHandler(sessions, users);
 
 	@Test
-	@DisplayName("returns authentication for active session")
+	@DisplayName("returns authentication for active session without mutating session")
 	void authenticatesActiveSession() {
 		UUID userId = UUID.randomUUID();
-		WebSession session = new WebSession(userId, Instant.now().minusSeconds(10), Instant.now().plusSeconds(100),
-				"127.0.0.1", "ua");
+		Instant createdAt = Instant.now().minusSeconds(10);
+		WebSession session = new WebSession(userId, createdAt, Instant.now().plusSeconds(100), "127.0.0.1", "ua");
+		Instant lastSeenAt = session.getLastSeenAt();
 		UserAccount user = new UserAccount("a@b.com", "hash", "A", UserRole.USER);
 		when(sessions.findByIdAndRevokedAtIsNullAndExpiresAtAfter(eq(session.getId()), any()))
 			.thenReturn(Optional.of(session));
@@ -45,6 +46,7 @@ class AuthenticateBffSessionQueryHandlerTest {
 			.handle(new AuthenticateBffSessionQuery(session.getId().toString()));
 
 		assertThat(auth).isPresent();
+		assertThat(session.getLastSeenAt()).isEqualTo(lastSeenAt);
 	}
 
 	@Test
