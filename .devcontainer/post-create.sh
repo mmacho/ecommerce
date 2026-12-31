@@ -3,7 +3,10 @@ set -euo pipefail
 
 # Fix ownership for mounted caches (volumes may be root-owned on first create)
 if command -v sudo >/dev/null 2>&1; then
-  sudo chown -R "$(id -u):$(id -g)" /home/vscode/.m2 /home/vscode/.local/share/pnpm /home/vscode/.config/opencode /home/vscode/.local/share/opencode /home/vscode/.opencode /home/vscode/.config/gh /home/vscode/.config/vercel /home/vscode/.config/neonctl 2>/dev/null || true
+  sudo mkdir -p /home/vscode/.local/bin /home/vscode/.m2 /home/vscode/.local/share/pnpm /home/vscode/.config/opencode /home/vscode/.local/share/opencode /home/vscode/.opencode /home/vscode/.config/gh /home/vscode/.config/vercel /home/vscode/.config/neonctl
+  sudo chown -R "$(id -u):$(id -g)" /home/vscode/.local /home/vscode/.m2 /home/vscode/.config /home/vscode/.opencode 2>/dev/null || true
+else
+  mkdir -p /home/vscode/.local/bin /home/vscode/.m2 /home/vscode/.local/share/pnpm /home/vscode/.config/opencode /home/vscode/.local/share/opencode /home/vscode/.opencode /home/vscode/.config/gh /home/vscode/.config/vercel /home/vscode/.config/neonctl
 fi
 
 echo "==> Tool versions"
@@ -33,15 +36,15 @@ if ! command -v opencode >/dev/null 2>&1; then
 fi
 
 echo "==> Installing optional CLIs (best effort)"
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 if ! command -v vercel >/dev/null 2>&1; then
-  pnpm add -g vercel@latest >/dev/null 2>&1 || echo "Vercel CLI install skipped."
+  npm install -g vercel@latest >/dev/null 2>&1 || pnpm add -g vercel@latest >/dev/null 2>&1 || echo "Vercel CLI install skipped."
 fi
 if ! command -v neonctl >/dev/null 2>&1; then
-  pnpm add -g neonctl@latest >/dev/null 2>&1 || echo "Neon CLI install skipped."
+  npm install -g neonctl@latest >/dev/null 2>&1 || pnpm add -g neonctl@latest >/dev/null 2>&1 || echo "Neon CLI install skipped."
 fi
 if ! command -v codegraph >/dev/null 2>&1; then
-  curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh || echo "CodeGraph install skipped (install manually)."
-  export PATH="$HOME/.local/bin:$PATH"
+  curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | bash || echo "CodeGraph install skipped (install manually)."
 fi
 
 echo "==> Devcontainer ready"
