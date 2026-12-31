@@ -1,12 +1,15 @@
 package com.shopstack.orders.internal.domain;
 
+import com.shopstack.shared.domain.BaseEntity;
 import com.shopstack.shared.error.ApiException;
+import com.shopstack.shared.util.Uuids;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.Valid;
@@ -17,6 +20,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -24,18 +28,22 @@ import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import com.shopstack.shared.domain.BaseEntity;
-import com.shopstack.shared.util.Uuids;
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
+@IdClass(OrderId.class)
 @Table(name = "orders", schema = "orders")
 public class Order extends BaseEntity {
 
 	@Id
 	@NotNull
 	private UUID id;
+
+	@Id
+	@NotNull
+	@Column(name = "partition_date", nullable = false)
+	private LocalDate partitionDate;
 
 	@NotNull
 	@Column(name = "user_id", nullable = false)
@@ -80,6 +88,7 @@ public class Order extends BaseEntity {
 	 */
 	private Order(UUID userId, String customerEmail, String idempotencyKey) {
 		this.id = Uuids.v7();
+		this.partitionDate = Uuids.partitionDateUtc(this.id);
 		this.userId = userId;
 		this.customerEmail = customerEmail;
 		this.idempotencyKey = idempotencyKey;
