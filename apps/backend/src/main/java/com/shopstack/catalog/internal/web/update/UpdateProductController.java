@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.PRODUCTS)
 @RequiredArgsConstructor
 @Tag(name = "Products", description = "Catalog product operations")
-public class UpdateProductController {
+class UpdateProductController {
 
 	private final UpdateProductCommandHandler handler;
 

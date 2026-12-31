@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.NOTIFICATIONS)
 @RequiredArgsConstructor
 @Tag(name = "Notifications", description = "User notification operations")
-public class MarkNotificationReadController {
+class MarkNotificationReadController {
 
 	private final MarkNotificationReadCommandHandler handler;
 

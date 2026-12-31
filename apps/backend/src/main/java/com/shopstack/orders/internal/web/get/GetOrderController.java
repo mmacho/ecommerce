@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.ORDERS)
 @RequiredArgsConstructor
 @Tag(name = "Orders", description = "Order operations")
-public class GetOrderController {
+class GetOrderController {
 
 	private final GetOrderQueryHandler handler;
 

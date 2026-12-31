@@ -30,7 +30,7 @@ Every business module lives under `com.shopstack.<module>` and follows the same 
 - The module root package is the module API surface by default; keep it empty except `package-info.java`.
 - Cross-module access goes only through `api/` or `events/`. Never import another module's `internal` package.
 - Inbound adapters (`web/`, `listener/`, `mcp/`, and `api/` implementations) stay `internal`, contain no business logic, and delegate to `*CommandHandler` / `*QueryHandler`.
-- **Minimum visibility**: prefer package-private for internal adapters/config where practical; keep `public` only for module API/event contracts or types required public by framework/wiring/tests. Repositories may stay public when shared across `internal.domain` and `internal.application` packages.
+- **Minimum visibility**: internal web controllers are package-private (ArchUnit-enforced); keep `@WebMvcTest` slices in the same package as the controller. Repositories may stay public when shared across `internal.domain` and `internal.application` packages. Keep `public` only for module API/event contracts or types required public by framework/wiring.
 - Keep API path strings centralized in `com.shopstack.shared.web.ApiPaths` (or a module constant) when reused.
 
 ## Golden path

@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.CART)
 @RequiredArgsConstructor
 @Tag(name = "Cart", description = "Shopping cart operations")
-public class ChangeCartItemQuantityController {
+class ChangeCartItemQuantityController {
 
 	private final ChangeCartItemQuantityCommandHandler handler;
 

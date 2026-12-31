@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.CATEGORIES)
 @RequiredArgsConstructor
 @Tag(name = "Categories", description = "Catalog category operations")
-public class ListCategoriesController {
+class ListCategoriesController {
 
 	private final ListCategoriesQueryHandler handler;
 

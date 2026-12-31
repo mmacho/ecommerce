@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping(ApiPaths.AUTH)
 @Tag(name = "Auth", description = "Authentication operations")
-public class GetCurrentUserController {
+class GetCurrentUserController {
 
 	@GetMapping(ApiPaths.AUTH_ME)
 	@Operation(summary = "Get current user", description = "Returns the authenticated user profile.",

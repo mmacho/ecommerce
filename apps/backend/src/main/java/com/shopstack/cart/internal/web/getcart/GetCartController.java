@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(ApiPaths.CART)
 @RequiredArgsConstructor
 @Tag(name = "Cart", description = "Shopping cart operations")
-public class GetCartController {
+class GetCartController {
 
 	private final GetCartQueryHandler handler;
 
