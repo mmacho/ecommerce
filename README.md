@@ -104,7 +104,10 @@ flowchart LR
 
 ### Dev Container (opcional)
 
-El repo incluye `.devcontainer/devcontainer.json` (JDK 25 + Node 24 + pnpm + Docker outside of Docker) para un entorno reproducible (VS Code Dev Containers / Codespaces / `devcontainer` CLI). Testcontainers requiere Docker disponible (Docker Desktop en Windows).
+El repo incluye `.devcontainer/devcontainer.json` (JDK 25 + Node 24 + pnpm + Docker outside of Docker) para un entorno reproducible (VS Code Dev Containers / Codespaces / `devcontainer` CLI).
+- **Recomendado en Windows:** ?Clone Repository in Container Volume? (mejor I/O que bind mount).
+- Alternativa: ?Reopen in Container? (monta la carpeta local).
+- Requisito: Docker Desktop corriendo. Testcontainers usa el socket Docker del host (validar `pnpm verify` dentro del contenedor la primera vez).
 
 ### 1 - Infraestructura
 
