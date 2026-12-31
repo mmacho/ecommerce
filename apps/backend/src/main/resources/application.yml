@@ -39,7 +39,8 @@ spring:
 
   flyway:
     enabled: true
-    locations: classpath:db/migration
+    # locations managed by Spring Modulith when spring.modulith.runtime.flyway-enabled=true
+    # (root -> db/migration/__root, modules -> db/migration/<moduleId>)
   data:
     web:
       pageable:
@@ -67,6 +68,8 @@ spring:
       max-request-size: 2MB
 
   modulith:
+    runtime:
+      flyway-enabled: true
     events:
       # Event publication schema is owned by Flyway (V10 moves it to `events` schema).
       # Keep a single source of truth (Flyway) and do not enable Modulith JDBC schema init.

@@ -18,14 +18,22 @@ function changedJavaClasses() {
     `git diff --name-only ${baseRef}...HEAD -- apps/backend/src/main/java`,
     `git diff --name-only origin/main...HEAD -- apps/backend/src/main/java`,
     `git diff --name-only main...HEAD -- apps/backend/src/main/java`,
-    `git diff --name-only HEAD~1...HEAD -- apps/backend/src/main/java`,
   ];
+  let resolved = false;
   for (const cmd of attempts) {
     try {
       diff = sh(cmd);
-      if (diff) break;
+      resolved = true;
+      break;
     } catch {
       // try next
+    }
+  }
+  if (!resolved) {
+    try {
+      diff = sh(`git diff --name-only HEAD~1...HEAD -- apps/backend/src/main/java`);
+    } catch {
+      diff = "";
     }
   }
   return diff
