@@ -43,7 +43,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 ## Maintenance rules
 
 - Prefer updating the nearest `AGENTS.md` or skill over adding global prompt text.
-- Skills must keep valid YAML frontmatter (`name`, `description`) and match folder name.
+- Skills must keep valid YAML frontmatter (`name`, `description`) and match folder name. Format aligned with Agent Skills spec: https://agentskills.io/specification (validated by `scripts/check-agent-skills.mjs`).
 - Do not duplicate policy across files; link to the source of truth.
 - When adding a new guardrail, also add: spec/task, test/check, and doc note.
 - No `memory.md` file: persistent context lives in `AGENTS.md`, `openspec/`, `docs/adr/`, and skills.

@@ -11,7 +11,8 @@
     "frontend:start": "pnpm --filter frontend start",
     "infra:up": "docker compose -f infra/docker-compose.yml up -d postgres mailpit",
     "infra:down": "docker compose -f infra/docker-compose.yml down",
-    "openspec": "openspec"
+    "openspec": "openspec",
+    "check:skills": "node scripts/check-agent-skills.mjs"
   },
   "engines": {
     "node": "24.x"

@@ -59,15 +59,15 @@ function pct(covered, missed) {
   return total === 0 ? 100 : (covered / total) * 100;
 }
 
-if (!existsSync(jacocoCsv)) {
-  console.error(`[FAIL] Missing JaCoCo CSV: ${jacocoCsv}. Run backend verify first.`);
-  process.exit(1);
-}
-
 const changed = changedJavaClasses();
 if (changed.length === 0) {
   console.log("[OK] No changed backend main Java classes; skipping changed-code coverage check.");
   process.exit(0);
+}
+
+if (!existsSync(jacocoCsv)) {
+  console.error(`[FAIL] Missing JaCoCo CSV: ${jacocoCsv}. Run backend verify first.`);
+  process.exit(1);
 }
 
 const rows = parseCsv(readFileSync(jacocoCsv, "utf8"));

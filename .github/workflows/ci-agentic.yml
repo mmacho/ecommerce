@@ -9,7 +9,7 @@ on:
       - 'docs/engineering/agentic-config.md'
       - 'evals/**'
       - 'scripts/check-agentic-config.mjs'
-      - 'scripts/validate-skills.mjs'
+      - 'scripts/check-agent-skills.mjs'
       - 'opencode.json'
       - '.codex/config.toml'
       - '.agents/skills/**'
@@ -21,7 +21,7 @@ on:
       - 'docs/engineering/agentic-config.md'
       - 'evals/**'
       - 'scripts/check-agentic-config.mjs'
-      - 'scripts/validate-skills.mjs'
+      - 'scripts/check-agent-skills.mjs'
       - 'opencode.json'
       - '.codex/config.toml'
       - '.agents/skills/**'
@@ -45,7 +45,8 @@ jobs:
           persist-credentials: false
 
       - name: Validate skills
-        run: node scripts/validate-skills.mjs
+        run: node scripts/check-agent-skills.mjs
 
       - name: Agentic config smoke eval
         run: node scripts/check-agentic-config.mjs
+

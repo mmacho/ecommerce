@@ -102,6 +102,13 @@ flowchart LR
 
 - JDK 25 · Node 24.15+ · pnpm 12 (`corepack enable pnpm`) · Docker
 
+### Dev Container (opcional)
+
+El repo incluye `.devcontainer/devcontainer.json` (JDK 25 + Node 24 + pnpm + Docker outside of Docker) para un entorno reproducible (VS Code Dev Containers / Codespaces / `devcontainer` CLI).
+- **Recomendado en Windows:** ?Clone Repository in Container Volume? (mejor I/O que bind mount).
+- Alternativa: ?Reopen in Container? (monta la carpeta local).
+- Requisito: Docker Desktop corriendo. Testcontainers usa el socket Docker del host (validar `pnpm verify` dentro del contenedor la primera vez).
+
 ### 1 - Infraestructura
 
 ```bash

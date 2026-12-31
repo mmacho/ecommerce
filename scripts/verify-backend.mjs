@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { isWindows, root, run } from './lib/task-runner.mjs';
 
-run('Skills - frontmatter/structure validation', 'node', ['scripts/validate-skills.mjs']);
+run('Agent skills - spec check', 'node', ['scripts/check-agent-skills.mjs']);
 run(
   'Backend - format, static analysis, Modulith, Testcontainers, coverage, SpotBugs/PMD',
   isWindows ? 'mvnw.cmd' : './mvnw',

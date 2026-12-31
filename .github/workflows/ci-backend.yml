@@ -38,7 +38,7 @@ jobs:
           cache: maven
 
       - name: Validate skills
-        run: node scripts/validate-skills.mjs
+        run: node scripts/check-agent-skills.mjs
         working-directory: .
 
       - name: Agentic config smoke eval
@@ -82,3 +82,4 @@ jobs:
           path: apps/backend/target/failsafe-reports
           if-no-files-found: ignore
           retention-days: 7
+

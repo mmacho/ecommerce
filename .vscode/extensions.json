@@ -8,10 +8,14 @@
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.remote-containers",
     "ms-playwright.playwright",
     "redhat.vscode-yaml",
     "github.vscode-github-actions",
     "editorconfig.editorconfig",
-    "sonarsource.sonarlint-vscode"
+    "sonarsource.sonarlint-vscode",
+    "vscjava.vscode-lombok",
+    "vmware.vscode-boot-dev-pack",
+    "vitest.explorer"
   ]
 }
