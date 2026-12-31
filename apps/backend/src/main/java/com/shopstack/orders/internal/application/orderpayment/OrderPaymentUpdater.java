@@ -1,6 +1,7 @@
 package com.shopstack.orders.internal.application.orderpayment;
 
 import com.shopstack.catalog.api.CatalogApi;
+import com.shopstack.orders.internal.application.OrderAccess;
 import com.shopstack.orders.internal.domain.OrderRepository;
 import com.shopstack.orders.internal.domain.OrderStatus;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +20,7 @@ public class OrderPaymentUpdater {
 
 	@Transactional
 	public void markPaid(MarkOrderPaidCommand command) {
-		repository.findWithItemsById(command.orderId()).ifPresentOrElse(order -> {
+		OrderAccess.findById(repository, command.orderId()).ifPresentOrElse(order -> {
 			if (order.getStatus() != OrderStatus.PENDING_PAYMENT) {
 				log.info("Ignoring paid event for order {} in status {}", order.getId(), order.getStatus());
 				return;
@@ -30,7 +31,7 @@ public class OrderPaymentUpdater {
 
 	@Transactional
 	public void markPaymentFailed(MarkOrderPaymentFailedCommand command) {
-		repository.findWithItemsById(command.orderId()).ifPresentOrElse(order -> {
+		OrderAccess.findById(repository, command.orderId()).ifPresentOrElse(order -> {
 			if (order.getStatus() != OrderStatus.PENDING_PAYMENT) {
 				log.info("Ignoring failed event for order {} in status {}", order.getId(), order.getStatus());
 				return;
