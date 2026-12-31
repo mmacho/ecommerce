@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Fix ownership for mounted caches (volumes may be root-owned on first create)
 if command -v sudo >/dev/null 2>&1; then
-  sudo chown -R "$(id -u):$(id -g)" /home/vscode/.m2 /home/vscode/.local/share/pnpm /home/vscode/.config/opencode /home/vscode/.local/share/opencode /home/vscode/.opencode 2>/dev/null || true
+  sudo chown -R "$(id -u):$(id -g)" /home/vscode/.m2 /home/vscode/.local/share/pnpm /home/vscode/.config/opencode /home/vscode/.local/share/opencode /home/vscode/.opencode /home/vscode/.config/gh /home/vscode/.config/vercel /home/vscode/.config/neonctl 2>/dev/null || true
 fi
 
 echo "==> Tool versions"
@@ -30,6 +30,17 @@ echo "==> Warming Maven dependencies (offline-safe skip if no network cache)"
 echo "==> Installing OpenCode (if missing)"
 if ! command -v opencode >/dev/null 2>&1; then
   curl -fsSL https://opencode.ai/install | bash || echo "OpenCode install skipped (install manually)."
+fi
+
+echo "==> Installing optional CLIs (best effort)"
+if ! command -v vercel >/dev/null 2>&1; then
+  pnpm add -g vercel@latest >/dev/null 2>&1 || echo "Vercel CLI install skipped."
+fi
+if ! command -v neonctl >/dev/null 2>&1; then
+  pnpm add -g neonctl@latest >/dev/null 2>&1 || echo "Neon CLI install skipped."
+fi
+if ! command -v codegraph >/dev/null 2>&1; then
+  echo "CodeGraph not installed (install manually if you use it)."
 fi
 
 echo "==> Devcontainer ready"
