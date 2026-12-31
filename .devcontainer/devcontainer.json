@@ -25,7 +25,7 @@
     "TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE": "/var/run/docker.sock"
   },
   "remoteEnv": {
-    "PATH": "/home/vscode/.opencode/bin:${containerEnv:PNPM_HOME}:${containerEnv:PATH}"
+    "PATH": "/home/vscode/.opencode/bin:/home/vscode/.local/bin:${containerEnv:PNPM_HOME}:${containerEnv:PATH}"
   },
   "mounts": [
     "type=volume,source=shopstack-m2,target=/home/vscode/.m2",
@@ -88,5 +88,10 @@
     "cpus": 4,
     "memory": "8gb",
     "storage": "32gb"
-  }
+  },
+  "initializeCommand": "node .devcontainer/ensure-env.mjs",
+  "runArgs": [
+    "--env-file",
+    ".devcontainer/devcontainer.env"
+  ]
 }

@@ -40,7 +40,8 @@ if ! command -v neonctl >/dev/null 2>&1; then
   pnpm add -g neonctl@latest >/dev/null 2>&1 || echo "Neon CLI install skipped."
 fi
 if ! command -v codegraph >/dev/null 2>&1; then
-  echo "CodeGraph not installed (install manually if you use it)."
+  curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh || echo "CodeGraph install skipped (install manually)."
+  export PATH="$HOME/.local/bin:$PATH"
 fi
 
 echo "==> Devcontainer ready"
