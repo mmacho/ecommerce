@@ -6,12 +6,12 @@ description: Create and review Flyway SQL migrations for this repo (Flyway Commu
 # DB Migrations (Flyway Community / PostgreSQL)
 
 ## Repo baseline (ground truth)
-- Legacy (immutable): `apps/backend/src/main/resources/db/migration/V1__...V9__*.sql` remain in root for Flyway history safety.
+- Legacy (immutable): V1?V11 live in `apps/backend/src/main/resources/db/migration/__root/` (global root Flyway history, default `flyway_schema_history`). Content unchanged; V1?V9 were moved from root for Modulith root location.
 - New migrations: place in module folder or `__root/` under `apps/backend/src/main/resources/db/migration/`.
-  - `__root/` for cross-cutting migrations (schemas/extensions/outbox moves).
-  - `<module>/` for module-owned tables (`identity`, `catalog`, `cart`, `orders`, `payments`, `notifications`).
-- Naming: `V<n>__<snake_case>.sql` with globally unique version number (across all folders). Example: `db/migration/orders/V11__add_order_source.sql`.
-- Spring Boot config: `spring.flyway.enabled: true`, default location `classpath:db/migration` (recursive scan).
+  - `__root/` for cross-cutting migrations (schemas/extensions/outbox moves). Root uses default `flyway_schema_history`.
+  - `<module>/` for module-owned tables (`identity`, `catalog`, `cart`, `orders`, `payments`, `notifications`). Module folders use per-module history (`flyway_schema_history_<module>`, Modulith baseline v0).
+- Naming: `V<n>__<snake_case>.sql`. Root/legacy chain keeps globally unique versions. Module-scoped migrations use versions scoped to that module (Modulith convention).
+- Spring Boot config: `spring.flyway.enabled: true` + `spring.modulith.runtime.flyway-enabled: true` (Modulith manages root=`__root__` and module locations).
 - JPA: `spring.jpa.hibernate.ddl-auto=validate` must stay green.
 - Deps: `spring-boot-starter-flyway` + `flyway-database-postgresql` (`apps/backend/pom.xml`).
 - PostgreSQL only; validate against real Postgres/Testcontainers (no H2).
