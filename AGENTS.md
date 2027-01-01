@@ -113,6 +113,7 @@ cd apps/backend
    module you are changing.
 2. If the requirement is ambiguous, add it to the spec before coding.
 3. Create/switch to a short-lived feature branch from `main` (e.g. `feat/006-m2m-client-credentials`). Do not develop non-trivial changes directly on `main`.
+   - **Parallel agents/sessions (recommended):** use one git worktree per task/agent to isolate the working tree and index: `git fetch origin main && git worktree add -b <branch> ../ecommerce-<task> origin/main`. Do not reuse the same branch in two worktrees; keep PRs small; clean up with `git worktree remove <path>` after merge.
 4. Implement the smallest vertical slice that satisfies one scenario (one phase/task at a time; for planned work use `workflow-implement-plan-phase` and stop for review).
 5. Apply formatters before committing (auto-fix), run the narrowest relevant test, then the full gate.
    - Backend (Java/POM): `cd apps/backend && ./mvnw spring-javaformat:apply spotless:apply`
