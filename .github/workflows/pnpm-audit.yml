@@ -1,0 +1,41 @@
+name: Frontend SCA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'apps/frontend/package.json'
+      - 'e2e/package.json'
+      - '.github/workflows/pnpm-audit.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pnpm-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pnpm-audit:
+    name: pnpm audit (high/critical)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@d69d3e495c54348d5fc3949f6df23a467f5f40d3 # v5.0.0
+
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high
