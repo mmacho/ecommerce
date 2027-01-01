@@ -30,6 +30,12 @@ External baselines (optional, not duplicated here): SivaLabs `spring-boot` / `sp
 - `backend-db-migrations` â€” Flyway SQL migrations and schema evolution.
 - `backend-maven-quality-gate` â€” Maven verify gate (Spotless/Checkstyle/JaCoCo/SpotBugs/PMD/Surefire/Failsafe).
 
+## Security (OWASP agentic, reproducible)
+- `security-owasp-api-review` — OWASP API Security Top 10 review for ShopStack REST/OpenAPI (authZ/BOLA, validation, rate limits, webhooks). Use on API/auth/payment changes.
+- `security-owasp-code-review` — OWASP Top 10 code/web review (Spring Boot + Angular). Use for risky code changes/pre-release review.
+- `security-owasp-sca-secrets` — SCA CVE + secrets exposure review (Maven/pnpm/CI/env). Use on dependency/config/secret-surface changes.
+- `security-owasp-mcp-agent` — MCP server + agent-tooling security review. Use only when `/mcp` or agent/MCP config/permissions change.
+
 ## Infra / delivery
 - `infra-database` â€” PostgreSQL DBA/ops (schema/index/EXPLAIN/roles/extensions).
 - `infra-docker-compose` â€” Local Docker Compose (Postgres/Mailpit), env/volumes/debug.
