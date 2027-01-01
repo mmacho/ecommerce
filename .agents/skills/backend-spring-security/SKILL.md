@@ -33,16 +33,16 @@ description: Implement or review backend security in this repo (Spring Boot 4 / 
 1. Classify endpoint: public / authenticated / role-based (`ADMIN`/`USER`) / ownership-scoped.
 2. Add/confirm `SecurityFilterChain` rule (minimal allowlist) **and** method/service guard when needed (`@PreAuthorize`/ownership check).
 3. Controller binds request DTO (record + Bean Validation), never JPA entity. Service/handler receives command/query record with validated fields.
-4. Service enforces ownership/BOLA before mutation/read of protected resources (`findByIdAndUserId` or explicit ownership check). Prefer 404 to avoid resource existence leak when appropriate.
+4. Service enforces ownership/BOLA before mutation/read of protected resources (`findByIdAndUserId` or explicit ownership check). **Always return 404 Not Found** (same message) when the resource is missing OR belongs to another user — do not return 403 for cross-user resource IDs (403 is for role/permission denials, not existence confirmation).
 5. Versioned-state mutation: require `If-Match` (ETag from GET/mutation response); parse with `Etags.parseIfMatch`; pass `expectedVersion`; enforce in handler/use case. Missing -> 428, malformed -> 400, stale/race -> 412, business conflict -> 409.
-6. Tests: unauthenticated -> 401; wrong user -> 403/404 with no state change; admin-only -> 403 for normal user; missing/malformed If-Match -> 428/400 when applicable.
+6. Tests: unauthenticated -> 401; other user's resource id -> 404 (no existence leak) with no state change; admin-only / missing scope -> 403; missing/malformed If-Match -> 428/400 when applicable.
 
 ## API attack checklist (OWASP API Top 10 2023 + real API abuse)
 
 ### API1 BOLA / IDOR
 - Never trust IDs from path/body/query for authorization. Derive actor from `Jwt`/`CurrentUser`; scope DB queries by owner.
-- Do not leak existence: prefer 404 for foreign-owned resources unless 403 is explicitly required.
-- Tests: other user's resource id -> 404/403 and no state change.
+- **No existence oracle:** return **404 Not Found** (same message as missing) when the resource belongs to another user. Do not return 403 for cross-user resource IDs. Use 403 only for role/permission denials (admin-only, invalid webhook secret, missing scope).
+- Tests: other user's resource id -> 404 (same as missing) and no state change.
 
 ### API2 Broken Authentication
 - Access tokens short-lived (`app.security.jwt-ttl`), strong secret (>= 32 bytes), env/secret manager in prod.
@@ -104,4 +104,4 @@ description: Implement or review backend security in this repo (Spring Boot 4 / 
 - New auth mechanism (cookie/session filter, OIDC flow, token exchange, etc.): add real integration test with full security filter chain + real DB (not only mocked unit tests) and a parallel-request regression when request path touches DB.
 
 ## Review checklist
-`[ ] endpoint classified  [ ] deny-by-default/allowlist minimal  [ ] BOLA/ownership  [ ] DTO/no mass assignment  [ ] input bounds/rate limit  [ ] If-Match/ETag for versioned mutation  [ ] 401/403/404/428/400/412 tests  [ ] no secrets/PII logged  [ ] OpenAPI/CORS updated`
+`[ ] endpoint classified  [ ] deny-by-default/allowlist minimal  [ ] BOLA/ownership (cross-user => 404, no oracle)  [ ] DTO/no mass assignment  [ ] input bounds/rate limit  [ ] If-Match/ETag for versioned mutation  [ ] 401/403/404/428/400/412 tests  [ ] no secrets/PII logged  [ ] OpenAPI/CORS updated`

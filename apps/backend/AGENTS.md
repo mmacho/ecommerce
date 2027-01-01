@@ -97,6 +97,7 @@ Every business module lives under `com.shopstack.<module>` and follows the same 
 - Default deny: endpoints are authenticated unless explicitly allowlisted. Keep the public surface minimal (`/api/auth/**`, health, OpenAPI/Swagger, read-only catalog GETs, payment webhook as currently designed).
 - Treat MCP (`/mcp`, `/mcp/**`) as sensitive: disabled by default and authenticated when enabled.
 - Use method security / ownership checks for user-scoped resources; admin-only operations must be explicit.
+- **BOLA/IDOR (no existence oracle):** when a resource is scoped to a user, look it up by id **and** owner (or check ownership after load) and return **404 Not Found** for both "missing" and "belongs to another user" (same message). Do **not** return 403 for cross-user resource IDs; 403 is for role/permission denials (e.g. admin-only, invalid webhook secret), not for hiding/confirming another user's resource. Add tests: other user's id => 404 and no mutation/state leak.
 - Do not leak security-sensitive internals in errors/logs. Problem details are safe and correlation-ID traceable.
 - Auth/session read paths must be read-only (`@Transactional(readOnly = true)`) and must not mutate versioned entities per request. Any new auth mechanism (cookie/session filter, OIDC, token exchange) needs real integration coverage (`@SpringBootTest` + `@AutoConfigureMockMvc` + Testcontainers) through the full filter chain, plus a parallel-request regression test when DB is involved. Mocked unit tests are not sufficient.
 

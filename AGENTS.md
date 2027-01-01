@@ -98,6 +98,7 @@ cd apps/backend
 | Ejecutar una fase del plan/tasks | `workflow-implement-plan-phase` (1 fase, stop, sin commit automático) |
 | Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
 | Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
+| Revisi�n seguridad OWASP (API/code/SCA-secrets/MCP) | skills `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` + `docs/security/runbook.md` |
 | Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
 | Arquitectura de módulos/eventos | skill `backend-modular-architecture` (diseño + ArchUnit/Modulith) |
 | Frontend Angular | `apps/frontend/AGENTS.md` + skill `frontend-angular-feature` |
@@ -170,6 +171,7 @@ Load the nearest skill when the task matches:
 | Spring Boot endpoint/service/config | `backend-spring-boot` |
 | Modular architecture/boundaries/events + ArchUnit | `backend-modular-architecture` |
 | Security/auth/authZ/JWT | `backend-spring-security` |
+| OWASP security review (API/code/SCA-secrets/MCP/agent) | `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` |
 | JPA persistence/Specifications | `backend-persistence` |
 | Flyway DB migrations | `backend-db-migrations` |
 | PostgreSQL DBA/ops/EXPLAIN | `infra-database` |

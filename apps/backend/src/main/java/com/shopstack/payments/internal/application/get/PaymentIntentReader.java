@@ -20,7 +20,9 @@ public class PaymentIntentReader {
 		PaymentIntent intent = repository.findById(query.paymentIntentId())
 			.orElseThrow(() -> new ApiException.NotFound("Payment %s not found".formatted(query.paymentIntentId())));
 		if (!query.admin() && !intent.getUserId().equals(query.userId())) {
-			throw new ApiException.Forbidden("You cannot inspect another user's payment.");
+			// 404 (not 403) to avoid confirming resource existence (BOLA/oracle
+			// hardening).
+			throw new ApiException.NotFound("Payment %s not found".formatted(query.paymentIntentId()));
 		}
 		return PaymentViews.from(intent);
 	}

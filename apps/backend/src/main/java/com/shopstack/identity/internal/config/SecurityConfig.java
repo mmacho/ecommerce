@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.UUID;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -122,11 +123,15 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	JwtDecoder jwtDecoder(SecretKey secretKey, M2mProperties m2mProperties,
+	JwtDecoder jwtDecoder(SecretKey secretKey, SecurityProperties securityProperties, M2mProperties m2mProperties,
 			ExternalUserSyncService externalUserSyncService) {
 		NimbusJwtDecoder shopstackDecoder = NimbusJwtDecoder.withSecretKey(secretKey)
 			.macAlgorithm(MacAlgorithm.HS256)
 			.build();
+		OAuth2TokenValidator<Jwt> shopstackValidator = new DelegatingOAuth2TokenValidator<>(
+				new JwtIssuerValidator(securityProperties.jwtIssuer()), new JwtTimestampValidator(),
+				new AudienceValidator(securityProperties.jwtAudience()));
+		shopstackDecoder.setJwtValidator(shopstackValidator);
 		if (!m2mProperties.enabled()) {
 			log.warn("M2M/OIDC trust disabled: only internal HS256 tokens accepted");
 			return shopstackDecoder;
@@ -261,8 +266,8 @@ public class SecurityConfig {
 									// auth.
 	SecurityFilterChain apiSecurity(HttpSecurity http, CorsConfigurationSource corsConfigurationSource,
 			JwtAuthenticationConverter jwtAuthenticationConverter, SecurityMetrics securityMetrics,
-			SessionCookieAuthenticationFilter sessionCookieAuthenticationFilter, CookieCsrfFilter cookieCsrfFilter)
-			throws Exception {
+			SessionCookieAuthenticationFilter sessionCookieAuthenticationFilter, CookieCsrfFilter cookieCsrfFilter,
+			@Value("${shopstack.e2e.auth.enabled:false}") boolean e2eAuthEnabled) throws Exception {
 		BearerTokenAuthenticationEntryPoint bearerEntryPoint = new BearerTokenAuthenticationEntryPoint();
 		BearerTokenAccessDeniedHandler bearerDeniedHandler = new BearerTokenAccessDeniedHandler();
 		http.csrf(AbstractHttpConfigurer::disable)
@@ -272,23 +277,27 @@ public class SecurityConfig {
 			.formLogin(AbstractHttpConfigurer::disable)
 			.addFilterBefore(sessionCookieAuthenticationFilter, BearerTokenAuthenticationFilter.class)
 			.addFilterAfter(cookieCsrfFilter, SessionCookieAuthenticationFilter.class)
-			.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/actuator/health", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
-				.permitAll()
-				.requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**")
-				.permitAll()
-				.requestMatchers(HttpMethod.POST, "/api/payments/webhook")
-				.permitAll()
-				.requestMatchers("/api/auth/**")
-				.permitAll()
-				.requestMatchers("/api/e2e/auth/**")
-				.permitAll()
+			.authorizeHttpRequests(auth -> {
+				auth.requestMatchers("/actuator/health", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
+					.permitAll()
+					.requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**")
+					.permitAll()
+					.requestMatchers(HttpMethod.POST, "/api/payments/webhook")
+					.permitAll()
+					.requestMatchers("/api/auth/**")
+					.permitAll();
+				if (e2eAuthEnabled) {
+					// Defense-in-depth: allow E2E auth endpoint only when the feature is
+					// enabled.
+					auth.requestMatchers("/api/e2e/auth/**").permitAll();
+				}
 				// MCP server (optional, disabled by default). When enabled, it must never
 				// be public.
-				.requestMatchers("/mcp", "/mcp/**")
-				.hasAnyAuthority("ROLE_USER", "ROLE_ADMIN", "SCOPE_shopstack.read", "SCOPE_shopstack.write")
-				.anyRequest()
-				.authenticated())
+				auth.requestMatchers("/mcp", "/mcp/**")
+					.hasAnyAuthority("ROLE_USER", "ROLE_ADMIN", "SCOPE_shopstack.read", "SCOPE_shopstack.write")
+					.anyRequest()
+					.authenticated();
+			})
 			.exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) -> {
 				securityMetrics.authenticationFailure();
 				bearerEntryPoint.commence(request, response, authException);

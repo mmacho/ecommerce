@@ -28,6 +28,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - Backend Spring Boot: `backend-spring-boot`
 - Modular architecture (Spring Modulith + ArchUnit): `backend-modular-architecture`
 - Security (Spring Security/JWT): `backend-spring-security`
+- OWASP security review (agentic, evidence-based): `security-owasp-api-review`, `security-owasp-code-review`, `security-owasp-sca-secrets`, `security-owasp-mcp-agent` (reports in `docs/security/reviews/`)
 - Persistence JPA/Specifications: `backend-persistence`
 - DB migrations (Flyway): `backend-db-migrations`
 - PostgreSQL DBA/ops: `infra-database`
