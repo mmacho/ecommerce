@@ -58,8 +58,8 @@ class OrderAccessTest {
 	}
 
 	@Test
-	@DisplayName("throws forbidden when requester is not owner")
-	void findForRequester_otherUser_throwsForbidden() {
+	@DisplayName("throws not found when requester is not owner (no existence oracle)")
+	void findForRequester_otherUser_throwsNotFound() {
 		OrderRepository repository = mock(OrderRepository.class);
 		UUID orderId = UUID.fromString("00000000-0000-0000-0000-000000000001");
 		Order order = mock(Order.class);
@@ -68,7 +68,8 @@ class OrderAccessTest {
 
 		assertThatThrownBy(() -> OrderAccess.findForRequester(repository, orderId,
 				UUID.fromString("00000000-0000-0000-0000-000000000003"), false))
-			.isInstanceOf(ApiException.Forbidden.class);
+			.isInstanceOf(ApiException.NotFound.class)
+			.hasMessageContaining(orderId.toString());
 	}
 
 }

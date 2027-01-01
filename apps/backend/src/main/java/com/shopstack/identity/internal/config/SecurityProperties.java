@@ -9,5 +9,7 @@ import org.springframework.validation.annotation.Validated;
 
 @Validated
 @ConfigurationProperties(prefix = "app.security")
-public record SecurityProperties(@NotBlank String jwtSecret, @DefaultValue("PT8H") @NotNull Duration jwtTtl) {
+public record SecurityProperties(@NotBlank String jwtSecret, @DefaultValue("PT8H") @NotNull Duration jwtTtl,
+		@DefaultValue("shopstack-api") @NotBlank String jwtAudience,
+		@DefaultValue("shopstack") @NotBlank String jwtIssuer) {
 }

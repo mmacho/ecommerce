@@ -17,7 +17,9 @@ public final class OrderAccess {
 		Order order = findById(orders, orderId)
 			.orElseThrow(() -> new ApiException.NotFound("Order %s not found".formatted(orderId)));
 		if (!admin && !order.getUserId().equals(requesterId)) {
-			throw new ApiException.Forbidden("You cannot access another customer's order.");
+			// 404 (not 403) to avoid confirming resource existence (BOLA/oracle
+			// hardening).
+			throw new ApiException.NotFound("Order %s not found".formatted(orderId));
 		}
 		return order;
 	}
