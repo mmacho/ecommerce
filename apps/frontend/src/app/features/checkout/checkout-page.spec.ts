@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { CartService } from '../../core/cart/cart.service';
 import { CheckoutPage } from './checkout-page';
@@ -183,6 +183,96 @@ describe('CheckoutPage', () => {
     await p;
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('boom');
+    http.verify();
+  });
+
+  it('reloads order and handles reload errors', async () => {
+    const { fixture, http } = setup();
+    createOrder(fixture, http);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const comp = fixture.componentInstance as unknown as {
+      reloadOrder(): void;
+      simulate(s: 'APPROVED' | 'DECLINED' | 'TIMEOUT'): Promise<void>;
+    };
+    comp.reloadOrder();
+    http.expectOne('/api/orders/o1').flush(order('PAID', 2));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('PAID');
+
+    (fixture.componentInstance as unknown as { order: { set(v: unknown): void } }).order.set(
+      order('PENDING_PAYMENT', 2),
+    );
+    fixture.detectChanges();
+    comp.reloadOrder();
+    http
+      .expectOne('/api/orders/o1')
+      .flush({ detail: 'boom reload' }, { status: 500, statusText: 'Server Error' });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('boom reload');
+    http.verify();
+  });
+
+  it('ignores simulate/reload when no order exists', async () => {
+    const { fixture, http } = setup();
+    const comp = fixture.componentInstance as unknown as {
+      reloadOrder(): void;
+      simulate(s: 'APPROVED'): Promise<void>;
+    };
+    comp.reloadOrder();
+    await comp.simulate('APPROVED');
+    fixture.detectChanges();
+    http.verify();
+  });
+
+  it('handles timeout scenario via DOM and reload button', async () => {
+    const { fixture, http } = setup();
+    (
+      fixture.nativeElement.querySelector('[data-testid="create-order"]') as HTMLButtonElement
+    ).click();
+    http.expectOne('/api/orders').flush(order('PENDING_PAYMENT'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    (
+      fixture.nativeElement.querySelector('[data-testid="pay-timeout"]') as HTMLButtonElement
+    ).click();
+    http.expectOne('/api/payments/pay1').flush(payment('PENDING', 0));
+    await Promise.resolve();
+    await fixture.whenStable();
+    http.expectOne('/api/payments/pay1/simulate').flush(payment('DECLINED', 1, 'timeout'));
+    await Promise.resolve();
+    await fixture.whenStable();
+    http.expectOne('/api/orders/o1').flush(order('PAYMENT_FAILED', 2));
+    await Promise.resolve();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('PAYMENT_FAILED');
+    const buttons = Array.from(
+      fixture.nativeElement.querySelectorAll('button'),
+    ) as HTMLButtonElement[];
+    const reload = buttons.find((b) => b.textContent?.includes('Recargar pedido'));
+    reload?.click();
+    fixture.detectChanges();
+    http.expectOne('/api/orders/o1').flush(order('PAYMENT_FAILED', 2));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    http.verify();
+  });
+
+  it('shows cart clear error after order creation', async () => {
+    const { fixture, http, cart } = setup();
+    cart.clear.mockReturnValue(throwError(() => new Error('fail')));
+    const comp = fixture.componentInstance as unknown as { createOrder(): void };
+    comp.createOrder();
+    http.expectOne('/api/orders').flush(order('PENDING_PAYMENT'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Ha ocurrido un error inesperado.');
     http.verify();
   });
 });

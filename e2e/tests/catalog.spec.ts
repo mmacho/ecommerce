@@ -28,4 +28,19 @@ test.describe('Catálogo', () => {
     await expect(catalog.cards).toHaveCount(0);
     await expect(catalog.emptyState()).toBeVisible();
   });
+  test('limpia filtros visibles y restaura el listado', async ({ catalog }) => {
+    await catalog.goto();
+
+    await catalog.search('altavoz');
+    await expect(catalog.cards).toHaveCount(1);
+    await catalog.filterCategory('audio');
+    await catalog.onlyInStock();
+
+    await catalog.reset();
+
+    await expect(catalog.searchInput()).toHaveValue('');
+    await expect(catalog.categorySelect()).toHaveValue('');
+    await expect(catalog.inStockCheckbox()).not.toBeChecked();
+    await expect(catalog.cards.first()).toBeVisible();
+  });
 });

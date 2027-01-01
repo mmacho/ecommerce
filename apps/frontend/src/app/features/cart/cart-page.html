@@ -1,7 +1,8 @@
 <section class="page-head">
   <div>
-    <h1>Tu carrito</h1>
-    <p>El precio se guarda como instantánea y se revalida contra el catálogo al crear el pedido.</p>
+    <p class="eyebrow">Tu compra</p>
+    <h1>Carrito</h1>
+    <p>Revisa cantidades antes de confirmar. El precio se revalida al crear el pedido.</p>
   </div>
   @if (cart.itemCount() > 0) {
     <a class="btn secondary small" routerLink="/catalog">Seguir comprando</a>
@@ -13,25 +14,27 @@
 }
 
 @if (cart.lines().length === 0) {
-  <div class="state empty" data-testid="cart-empty">
-    <p>Tu carrito está vacío.</p>
+  <div class="state state-block empty" data-testid="cart-empty">
+    <p class="state-title">Tu carrito está vacío</p>
+    <p>Explora el catálogo y añade productos para empezar tu pedido.</p>
     <a class="btn" routerLink="/catalog">Explorar el catálogo</a>
   </div>
 } @else {
   <div class="cart-layout">
-    <ul class="card lines">
+    <ul class="card lines" aria-label="Productos en el carrito">
       @for (line of cart.lines(); track line.productId) {
         <li data-testid="cart-line" [attr.data-product-id]="line.productId">
           <div class="line-info">
             <strong>{{ line.productName }}</strong>
             <span class="muted">{{ money(line.unitPrice) }} / unidad</span>
           </div>
-          <div class="qty" role="group" aria-label="Cantidad">
+          <div class="qty" role="group" [attr.aria-label]="'Cantidad de ' + line.productName">
             <button
               type="button"
               class="btn secondary small"
               aria-label="Quitar una unidad"
               data-testid="qty-minus"
+              [disabled]="busyProductId() === line.productId || clearing()"
               (click)="changeQuantity(line.productId, line.quantity, -1)"
             >
               −
@@ -42,6 +45,7 @@
               class="btn secondary small"
               aria-label="Añadir una unidad"
               data-testid="qty-plus"
+              [disabled]="busyProductId() === line.productId || clearing()"
               (click)="changeQuantity(line.productId, line.quantity, 1)"
             >
               +
@@ -52,8 +56,9 @@
             type="button"
             class="btn danger small"
             data-testid="remove-line"
+            [disabled]="busyProductId() === line.productId || clearing()"
             (click)="remove(line.productId)"
-            aria-label="Eliminar del carrito"
+            [attr.aria-label]="'Eliminar ' + line.productName + ' del carrito'"
           >
             Eliminar
           </button>
@@ -70,7 +75,7 @@
         </div>
         <div>
           <dt>Envío</dt>
-          <dd>Gratis</dd>
+          <dd class="free">Gratis</dd>
         </div>
         <div class="total">
           <dt>Total</dt>
@@ -78,9 +83,16 @@
         </div>
       </dl>
       <a class="btn" data-testid="go-checkout" routerLink="/checkout">Ir al checkout</a>
-      <button type="button" class="btn secondary" data-testid="clear-cart" (click)="clear()">
-        Vaciar carrito
+      <button
+        type="button"
+        class="btn secondary"
+        data-testid="clear-cart"
+        [disabled]="clearing() || !!busyProductId()"
+        (click)="clear()"
+      >
+        {{ clearing() ? 'Vaciando...' : 'Vaciar carrito' }}
       </button>
+      <p class="muted tiny trust-note">Pago simulado para demo · sin cargos reales.</p>
     </aside>
   </div>
 }

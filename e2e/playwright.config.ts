@@ -28,7 +28,10 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: isCi ? 'retain-on-failure' : 'off',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile-chrome', use: { ...devices['Pixel 7'] }, testMatch: /.*mobile\.spec\.ts/ },
+  ],
   webServer: {
     // The backend must already be running (see e2e/README.md); Playwright only owns the UI.
     command: 'pnpm --filter frontend start',

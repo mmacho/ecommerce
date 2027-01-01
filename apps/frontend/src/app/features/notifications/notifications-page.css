@@ -3,24 +3,25 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.8rem;
+  gap: 0.9rem;
 }
 
-.notifications li {
+.notification {
   display: grid;
-  gap: 0.55rem;
-  padding: 1rem 1.2rem;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
   border-left: 4px solid var(--border);
 }
 
-.notifications li.unread {
+.notification.unread {
   border-left-color: var(--brand);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-soft) 45%, #fff) 0%, #fff 28%);
 }
 
 .notification-head {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
@@ -28,16 +29,16 @@
   font-size: 0.8rem;
 }
 
-.notifications h2 {
+.notification h2 {
   font-size: 1.05rem;
 }
 
 .pill {
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
   background: var(--brand-soft);
   color: var(--brand-dark);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 800;
 }
 
@@ -46,6 +47,17 @@
   height: 0.55rem;
   border-radius: 50%;
   background: var(--brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+.notification-skeleton {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.1rem 1.2rem;
+}
+
+.notification-skeleton .skeleton-line {
+  height: 0.9rem;
 }
 
 .pager {
@@ -55,4 +67,5 @@
   gap: 1rem;
   margin-top: 1.5rem;
   color: var(--muted);
+  flex-wrap: wrap;
 }

@@ -20,6 +20,8 @@ describe('App shell', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand')?.textContent).toContain('ShopStack');
     expect(compiled.querySelector('nav')?.textContent).toContain('Catálogo');
+    expect(compiled.querySelector('.skip-link')?.getAttribute('href')).toBe('#main-content');
+    expect(compiled.querySelector('main#main-content')).not.toBeNull();
   });
 
   it('shows authenticated links and logs out', async () => {

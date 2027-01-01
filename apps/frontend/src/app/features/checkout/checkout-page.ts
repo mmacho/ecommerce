@@ -95,6 +95,25 @@ export class CheckoutPage implements OnInit {
     }
   }
 
+  protected reloadOrder(): void {
+    const orderId = this.order()?.id;
+    if (!orderId) {
+      return;
+    }
+    this.busy.set(true);
+    this.error.set('');
+    this.http.get<Order>(apiUrl(`/api/orders/${orderId}`)).subscribe({
+      next: (order) => {
+        this.order.set(order);
+        this.busy.set(false);
+      },
+      error: (error: unknown) => {
+        this.error.set(problemMessage(error));
+        this.busy.set(false);
+      },
+    });
+  }
+
   /**
    * The payment result travels through the outbox and an async listener, so the order status
    * is eventually consistent. A short bounded poll makes that visible in the UI (and in E2E).

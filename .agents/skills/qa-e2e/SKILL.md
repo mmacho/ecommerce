@@ -60,5 +60,13 @@ pnpm --filter @shopstack/e2e exec playwright show-trace <path>
 ```
 Check backend health before blaming tests: `http://localhost:8080/actuator/health`.
 
+## Visual regression (snapshots)
+- Purpose: catch unintended visual regressions (agent/human CSS/layout changes). Complements functional E2E + a11y; does not replace them.
+- Compare in CI on a deterministic environment (Linux runner/container, fixed viewport/data/fonts, animations reduced). **Never auto-update baselines in normal CI.**
+- Update baselines only on demand (manual `workflow_dispatch` or local `--update-snapshots`) and review+commit image diffs consciously.
+- Keep a few stable, high-value pages/states. Use a small tolerance (e.g. `maxDiffPixelRatio`) for anti-aliasing only.
+- This repo: `e2e/tests/visual.spec.ts` gated by `VISUAL_SNAPSHOTS=1`; baselines in `e2e/tests/visual.spec.ts-snapshots/` (prefer Linux CI baselines).
+- Intentional UI change => snapshot fails => review visual diff => regenerate baseline deliberately.
+
 ## Checklist
-[ ] POM + stable locators  [ ] fresh fixture/user  [ ] web-first assertions  [ ] no sleeps/networkidle  [ ] UI+side effect when relevant  [ ] empty/error state  [ ] a11y considered  [ ] traces/artifacts on failure  [ ] passes in CI
+[ ] POM + stable locators  [ ] fresh fixture/user  [ ] web-first assertions  [ ] no sleeps/networkidle  [ ] UI+side effect when relevant  [ ] empty/error state  [ ] a11y considered  [ ] traces/artifacts on failure  [ ] visual snapshot when stable UI page matters  [ ] passes in CI

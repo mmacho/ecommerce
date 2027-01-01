@@ -1,12 +1,17 @@
 ﻿<section class="auth card">
+  <p class="eyebrow">Cuenta</p>
   <h1>Entra en ShopStack</h1>
-  <p class="muted">
-    El acceso se realiza con Logto (email/contraseña o Google). ShopStack no gestiona contraseñas.
-  </p>
+  <p class="muted">Accede de forma segura con Logto para gestionar tu carrito, pedidos y avisos.</p>
+
+  <div class="auth-benefits" aria-label="Beneficios">
+    <p>Compra y guarda tu carrito</p>
+    <p>Consulta el estado de tus pedidos</p>
+    <p>Recibe avisos de pago y entrega</p>
+  </div>
 
   <button
     type="button"
-    class="btn"
+    class="btn auth-btn"
     data-testid="login-submit"
     (click)="login()"
     [disabled]="busy()"
@@ -17,4 +22,8 @@
   @if (error()) {
     <p class="state error" role="alert">{{ error() }}</p>
   }
+
+  <p class="muted tiny auth-note">
+    ShopStack no gestiona contraseñas. La autenticación la gestiona Logto.
+  </p>
 </section>
