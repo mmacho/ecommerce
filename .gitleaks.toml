@@ -1,0 +1,20 @@
+# Gitleaks config (ShopStack)
+# Policy: no secrets in repo. Prefer env vars / secret manager.
+# Allowlist entries must be narrow, justified, and temporary when possible.
+# See docs/security/runbook.md.
+
+title = "shopstack gitleaks"
+
+[extend]
+# Use default gitleaks rules.
+
+[allowlist]
+description = "Documented false positives (keep minimal)"
+paths = [
+  '''pnpm-lock\.yaml''',
+]
+# Add regexes/fingerprints only with justification:
+# [[allowlist.rules]]
+# description = "example false positive"
+# regexTarget = "match"
+# regexes = ['''...''']
