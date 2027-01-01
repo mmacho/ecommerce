@@ -94,6 +94,8 @@ cd apps/backend
 | Si la tarea es... | Lee primero |
 | --- | --- |
 | Cambio funcional / nueva feature | `openspec/changes/<active>/proposal.md` + `specs/` + `design.md` + `tasks.md` |
+| Bugfix/refactor pequeño (no OpenSpec) | `workflow-create-plan` (si cruza contrato/DB/seguridad/módulos => OpenSpec) |
+| Ejecutar una fase del plan/tasks | `workflow-implement-plan-phase` (1 fase, stop, sin commit automático) |
 | Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
 | Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
 | Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
@@ -101,6 +103,8 @@ cd apps/backend
 | Frontend Angular | `apps/frontend/AGENTS.md` + skill `frontend-angular-feature` |
 | Tests | `backend-testing` / `frontend-unit-testing` / `qa-e2e` (según capa) |
 | CI/verify/build | `scripts/verify-all.mjs` + skill `backend-maven-quality-gate` |
+| Commit / PR | skills `workflow-git-commit` / `workflow-create-pull-request` |
+| Convertir convención en regla/check | skills `workflow-create-rule` / `workflow-deterministify` |
 | Specs ↔ GitHub issues | `docs/engineering/spec-issue-linking.md` |
 
 ## Workflow for an agent
@@ -109,14 +113,14 @@ cd apps/backend
    module you are changing.
 2. If the requirement is ambiguous, add it to the spec before coding.
 3. Create/switch to a short-lived feature branch from `main` (e.g. `feat/006-m2m-client-credentials`). Do not develop non-trivial changes directly on `main`.
-4. Implement the smallest vertical slice that satisfies one scenario.
+4. Implement the smallest vertical slice that satisfies one scenario (one phase/task at a time; for planned work use `workflow-implement-plan-phase` and stop for review).
 5. Apply formatters before committing (auto-fix), run the narrowest relevant test, then the full gate.
    - Backend (Java/POM): `cd apps/backend && ./mvnw spring-javaformat:apply spotless:apply`
    - Frontend: `pnpm --filter frontend format`
    - Then fix any remaining Checkstyle issues (e.g. unused imports) and rerun.
    - When deleting/renaming/moving a type or endpoint, search for stale references/tests (`rg`/IDE refs) and remove or update them.
    - Run the gate on the **final working tree** (after the last edit). **Before every push/PR update run `pnpm verify` and confirm exit code 0** (targeted tests are not enough; they do not replace the global JaCoCo/SpotBugs/PMD/CI gates). Never claim "green" unless the command actually exited with code 0; paste/summarize the real result.
-6. Commit with a clear message, push the branch, and open a PR to `main` (`gh pr create` / web). Then run the PR CI loop until green: `node scripts/pr-watch.mjs <pr>` (or `gh pr checks <n> --watch`); if any check fails, inspect logs (`gh run view <run-id> --log-failed`), fix, rerun `pnpm verify` (exit 0), commit, push, and watch again. Do not merge until all required checks are green (and review passes). Prefer **Squash and merge** (manual/confirmed): `gh pr merge <n> --squash --delete-branch`.
+6. Commit with a clear message (use `workflow-git-commit`: Conventional Commit + Co-Authored-By when an agent participated), push the branch, and open a PR to `main` (`gh pr create` / web, use `workflow-create-pull-request`). Then run the PR CI loop until green: `node scripts/pr-watch.mjs <pr>` (or `gh pr checks <n> --watch`); if any check fails, inspect logs (`gh run view <run-id> --log-failed`), fix, rerun `pnpm verify` (exit 0), commit, push, and watch again. Do not merge until all required checks are green (and review passes). Prefer **Squash and merge** (manual/confirmed): `gh pr merge <n> --squash --delete-branch`.
 7. Update `tasks.md`, and add an ADR when you make an architectural choice with alternatives.
 8. Archive the change once all tasks and scenarios are verified.
 
@@ -150,6 +154,12 @@ Load the nearest skill when the task matches:
 | Need | Skill |
 |---|---|
 | Spec/change workflow | `workflow-openspec-sdd` |
+| Small non-OpenSpec plan (bugfix/refactor) | `workflow-create-plan` |
+| Execute one plan phase/task (stop for review) | `workflow-implement-plan-phase` |
+| Git commit (Conventional Commit + co-author) | `workflow-git-commit` |
+| Pull request (evidence/verification/rollback) | `workflow-create-pull-request` |
+| Convert convention into deterministic rule/check | `workflow-create-rule` |
+| Audit/enforce conventions & patterns | `workflow-deterministify` |
 | Architecture diagrams / visual summaries (Modulith/Archify) | `workflow-architecture-diagrams` |
 | TDD/refactor/quality discipline (ub-mode) | `workflow-ub-discipline` |
 | Angular feature/UI | `frontend-angular-feature` |

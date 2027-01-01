@@ -33,6 +33,12 @@ Use this checklist for human/agent PR review. Source of truth: `AGENTS.md` (and 
 - [ ] `pnpm verify` green (format/lint/tests/coverage/SpotBugs/PMD/build/OpenAPI drift).
 - [ ] Mutation testing (when run): `.\mvnw.cmd -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage -P mutation` (profile `mutation`, PIT). Do not weaken thresholds.
 
+## PR / evidence
+- [ ] PR explains why + what changed (not just commit list).
+- [ ] Verification is honest: commands actually run + what was not checked.
+- [ ] Evidence included when applicable (UI before/after, flow, architecture diagram, API request/response); N/A justified.
+- [ ] Risk/rollback stated; deploy steps included when manual action is needed.
+
 ## Docs / agentic config
 - [ ] ADR added for non-trivial architectural decision.
 - [ ] README/AGENTS/skills updated only when needed (no duplication).
