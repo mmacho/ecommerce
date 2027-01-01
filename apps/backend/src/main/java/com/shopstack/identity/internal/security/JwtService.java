@@ -4,6 +4,7 @@ import com.shopstack.identity.internal.config.SecurityProperties;
 import com.shopstack.identity.internal.domain.UserAccount;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
@@ -21,16 +22,23 @@ public class JwtService {
 
 	private final Duration ttl;
 
+	private final String issuer;
+
+	private final String audience;
+
 	public JwtService(JwtEncoder encoder, SecurityProperties properties) {
 		this.encoder = encoder;
 		this.ttl = properties.jwtTtl();
+		this.issuer = properties.jwtIssuer();
+		this.audience = properties.jwtAudience();
 	}
 
 	public String issueAccessToken(UserAccount user) {
 		Instant now = Instant.now();
 		JwtClaimsSet claims = JwtClaimsSet.builder()
-			.issuer("shopstack")
+			.issuer(this.issuer)
 			.subject(user.getId().toString())
+			.audience(List.of(this.audience))
 			.issuedAt(now)
 			.expiresAt(now.plus(ttl))
 			.claim("email", user.getEmail())

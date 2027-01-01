@@ -75,8 +75,8 @@ class SecurityConfigTest {
 	@Test
 	@DisplayName("builds jwt secret key for valid secret")
 	void jwtSecretKey_valid_buildsKey() {
-		SecretKey key = config
-			.jwtSecretKey(new SecurityProperties("12345678901234567890123456789012", Duration.ofHours(8)));
+		SecretKey key = config.jwtSecretKey(new SecurityProperties("12345678901234567890123456789012",
+				Duration.ofHours(8), "shopstack-api", "shopstack"));
 
 		assertThat(key.getAlgorithm()).isEqualTo("HmacSHA256");
 		assertThat(key.getEncoded()).hasSize(32);
@@ -85,26 +85,29 @@ class SecurityConfigTest {
 	@Test
 	@DisplayName("rejects blank jwt secret")
 	void jwtSecretKey_blank_throws() {
-		assertThatThrownBy(() -> config.jwtSecretKey(new SecurityProperties(" ", Duration.ofHours(8))))
+		assertThatThrownBy(() -> config
+			.jwtSecretKey(new SecurityProperties(" ", Duration.ofHours(8), "shopstack-api", "shopstack")))
 			.isInstanceOf(IllegalStateException.class);
 	}
 
 	@Test
 	@DisplayName("rejects short jwt secret")
 	void jwtSecretKey_short_throws() {
-		assertThatThrownBy(() -> config.jwtSecretKey(new SecurityProperties("short", Duration.ofHours(8))))
+		assertThatThrownBy(() -> config
+			.jwtSecretKey(new SecurityProperties("short", Duration.ofHours(8), "shopstack-api", "shopstack")))
 			.isInstanceOf(IllegalStateException.class);
 	}
 
 	@Test
 	@DisplayName("builds jwt encoder and decoder")
 	void jwtEncoderDecoder_roundTrip() {
-		SecretKey key = config
-			.jwtSecretKey(new SecurityProperties("12345678901234567890123456789012", Duration.ofHours(8)));
+		SecretKey key = config.jwtSecretKey(new SecurityProperties("12345678901234567890123456789012",
+				Duration.ofHours(8), "shopstack-api", "shopstack"));
 		JwtEncoder encoder = config.jwtEncoder(key);
 		Instant now = Instant.now();
 		JwtClaimsSet claims = JwtClaimsSet.builder()
 			.issuer("shopstack")
+			.audience(List.of("shopstack-api"))
 			.subject("u1")
 			.issuedAt(now)
 			.expiresAt(now.plusSeconds(60))
@@ -112,7 +115,11 @@ class SecurityConfigTest {
 			.build();
 		Jwt jwt = encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims));
 
-		Jwt decoded = config.jwtDecoder(key, new M2mProperties(false, null, null), mock(ExternalUserSyncService.class))
+		Jwt decoded = config
+			.jwtDecoder(key,
+					new SecurityProperties("12345678901234567890123456789012", Duration.ofHours(8), "shopstack-api",
+							"shopstack"),
+					new M2mProperties(false, null, null), mock(ExternalUserSyncService.class))
 			.decode(jwt.getTokenValue());
 
 		assertThat(decoded.getSubject()).isEqualTo("u1");
@@ -160,10 +167,10 @@ class SecurityConfigTest {
 									// issuer/audience
 	@DisplayName("when M2M is disabled, external tokens signed with another key are rejected")
 	void jwtDecoder_m2mDisabled_rejectsExternalToken() {
-		SecretKey key = config
-			.jwtSecretKey(new SecurityProperties("12345678901234567890123456789012", Duration.ofHours(8)));
-		SecretKey otherKey = config
-			.jwtSecretKey(new SecurityProperties("abcdefghijklmnopqrstuvwxyz123456", Duration.ofHours(8)));
+		SecretKey key = config.jwtSecretKey(new SecurityProperties("12345678901234567890123456789012",
+				Duration.ofHours(8), "shopstack-api", "shopstack"));
+		SecretKey otherKey = config.jwtSecretKey(new SecurityProperties("abcdefghijklmnopqrstuvwxyz123456",
+				Duration.ofHours(8), "shopstack-api", "shopstack"));
 		JwtEncoder otherEncoder = config.jwtEncoder(otherKey);
 		Instant now = Instant.now();
 		JwtClaimsSet claims = JwtClaimsSet.builder()
@@ -176,10 +183,12 @@ class SecurityConfigTest {
 		Jwt external = otherEncoder
 			.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims));
 
-		assertThatThrownBy(
-				() -> config.jwtDecoder(key, new M2mProperties(false, null, null), mock(ExternalUserSyncService.class))
-					.decode(external.getTokenValue()))
-			.isInstanceOf(Exception.class);
+		assertThatThrownBy(() -> config
+			.jwtDecoder(key,
+					new SecurityProperties("12345678901234567890123456789012", Duration.ofHours(8), "shopstack-api",
+							"shopstack"),
+					new M2mProperties(false, null, null), mock(ExternalUserSyncService.class))
+			.decode(external.getTokenValue())).isInstanceOf(Exception.class);
 	}
 
 	@Test
@@ -424,7 +433,8 @@ class SecurityConfigTest {
 			when(sync.sync(any(), any(), any(), any(), any(), anyBoolean())).thenReturn(linked);
 
 			SecurityConfig config = new SecurityConfig();
-			JwtDecoder decoder = config.jwtDecoder(key, m2m, sync);
+			JwtDecoder decoder = config.jwtDecoder(key, new SecurityProperties("12345678901234567890123456789012",
+					Duration.ofHours(8), "shopstack-api", "shopstack"), m2m, sync);
 
 			JWTClaimsSet claims = new JWTClaimsSet.Builder().issuer(issuer)
 				.subject("ext-sub")
@@ -481,10 +491,13 @@ class SecurityConfigTest {
 			M2mProperties m2m = new M2mProperties(true, issuer, "https://api.shopstack.local");
 			ExternalUserSyncService sync = mock(ExternalUserSyncService.class);
 			SecurityConfig config = new SecurityConfig();
-			JwtDecoder decoder = config.jwtDecoder(key, m2m, sync);
+			JwtDecoder decoder = config.jwtDecoder(key, new SecurityProperties("12345678901234567890123456789012",
+					Duration.ofHours(8), "shopstack-api", "shopstack"), m2m, sync);
 
 			JwtEncoder encoder = new NimbusJwtEncoder(new ImmutableSecret<>(key));
 			JwtClaimsSet claims = JwtClaimsSet.builder()
+				.issuer("shopstack")
+				.audience(List.of("shopstack-api"))
 				.subject("11111111-1111-1111-1111-111111111111")
 				.issuedAt(Instant.now().minusSeconds(10))
 				.expiresAt(Instant.now().plusSeconds(300))

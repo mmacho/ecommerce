@@ -29,7 +29,8 @@ class JwtServiceTest {
 		Jwt jwt = mock(Jwt.class);
 		when(jwt.getTokenValue()).thenReturn("token-value");
 		when(encoder.encode(any(JwtEncoderParameters.class))).thenReturn(jwt);
-		SecurityProperties properties = new SecurityProperties("secret", Duration.ofMinutes(15));
+		SecurityProperties properties = new SecurityProperties("secret", Duration.ofMinutes(15), "shopstack-api",
+				"shopstack");
 		JwtService service = new JwtService(encoder, properties);
 		UserAccount user = mock(UserAccount.class);
 		UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000001");
@@ -57,7 +58,7 @@ class JwtServiceTest {
 	@DisplayName("exposes ttl seconds")
 	void ttlSeconds_returnsConfiguredValue() {
 		JwtService service = new JwtService(mock(JwtEncoder.class),
-				new SecurityProperties("secret", Duration.ofMinutes(15)));
+				new SecurityProperties("secret", Duration.ofMinutes(15), "shopstack-api", "shopstack"));
 
 		assertThat(service.ttlSeconds()).isEqualTo(900L);
 	}

@@ -66,7 +66,7 @@ class OrderLifecycleModuleIT {
 		assertThat(found.id()).isEqualTo(order.id());
 
 		assertThatThrownBy(() -> getOrder.handle(new GetOrderQuery(order.id(), UUID.randomUUID(), false)))
-			.isInstanceOf(ApiException.Forbidden.class);
+			.isInstanceOf(ApiException.NotFound.class);
 	}
 
 	@Test
@@ -95,7 +95,7 @@ class OrderLifecycleModuleIT {
 
 		assertThatThrownBy(() -> cancelOrder
 			.handle(new CancelOrderCommand(order.id(), current.version(), UUID.randomUUID(), false)))
-			.isInstanceOf(ApiException.Forbidden.class);
+			.isInstanceOf(ApiException.NotFound.class);
 
 		OrderResponse after = getOrder.handle(new GetOrderQuery(order.id(), owner, false));
 		assertThat(after.status()).isEqualTo("PENDING_PAYMENT");

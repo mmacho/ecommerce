@@ -49,8 +49,8 @@ class PaymentIntentSimulatorTest {
 	}
 
 	@Test
-	@DisplayName("rejects other user's payment")
-	void handle_otherUser_throwsForbidden() {
+	@DisplayName("rejects other user's payment without existence leak")
+	void handle_otherUser_throwsNotFound() {
 		UUID id = UUID.randomUUID();
 		PaymentIntent intent = mock(PaymentIntent.class);
 		when(intent.getUserId()).thenReturn(UUID.fromString("00000000-0000-0000-0000-000000000099"));
@@ -58,7 +58,7 @@ class PaymentIntentSimulatorTest {
 
 		assertThatThrownBy(() -> simulator.handle(new SimulatePaymentCommand(id, 0L,
 				UUID.fromString("00000000-0000-0000-0000-000000000001"), false, "4111111111111111", "APPROVED")))
-			.isInstanceOf(ApiException.Forbidden.class);
+			.isInstanceOf(ApiException.NotFound.class);
 	}
 
 	@Test
