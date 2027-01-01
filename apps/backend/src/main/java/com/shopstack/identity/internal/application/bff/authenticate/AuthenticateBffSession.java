@@ -1,0 +1,47 @@
+package com.shopstack.identity.internal.application.bff.authenticate;
+
+import com.shopstack.identity.internal.domain.UserRepository;
+import com.shopstack.identity.internal.domain.WebSessionRepository;
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+public class AuthenticateBffSession {
+
+	private final WebSessionRepository sessions;
+
+	private final UserRepository users;
+
+	@Transactional(readOnly = true)
+	public Optional<JwtAuthenticationToken> execute(String sessionId) {
+		try {
+			UUID id = UUID.fromString(sessionId);
+			Instant now = Instant.now();
+			return sessions.findByIdAndRevokedAtIsNullAndExpiresAtAfter(id, now)
+				.flatMap(session -> users.findById(session.getUserId()).map(user -> {
+					String role = "ROLE_" + user.getRole().name();
+					Jwt jwt = new Jwt("session-" + session.getId(), session.getCreatedAt(), session.getExpiresAt(),
+							Map.of("alg", "none"),
+							Map.of("sub", user.getId().toString(), "email", user.getEmail(), "name",
+									user.getDisplayName(), "role", user.getRole().name(), "sid",
+									session.getId().toString()));
+					return new JwtAuthenticationToken(jwt, List.of(new SimpleGrantedAuthority(role)),
+							user.getId().toString());
+				}));
+		}
+		catch (IllegalArgumentException ex) {
+			return Optional.empty();
+		}
+	}
+
+}
