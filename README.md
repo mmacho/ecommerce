@@ -220,6 +220,20 @@ Se incorporaron patrones del [Agent Harness de Codely](https://github.com/Codely
 - **`workflow-create-pull-request`**: PRs con resumen, evidencia (before/after, diagrama o request/response cuando aplica), verificación honesta (comandos reales + lo no comprobado) y riesgo/rollback/deploy steps.
 - **Plantillas/review agéntico**: `.github/pull_request_template.md` y `REVIEW.md` actualizados con evidencia/rollback/verificación honesta; golden tasks AG-010/AG-011 para commit co-author y ejecución de una fase OpenSpec.
 
+## Seguridad ag?ntica (OWASP)
+
+Se incorpor? un flujo ag?ntico y reproducible de revisi?n de seguridad basado en [OWASP Secure Agent Playbook](https://github.com/OWASP/secure-agent-playbook) (pineado por commit SHA), adaptado al contexto de ShopStack:
+
+- **Playbook OWASP pineado** (`OWASP/secure-agent-playbook@65d4efd2cd0b081d52101e9708792b944e4ddebb`) como procedimiento de referencia (no plugin acoplado).
+- **Skills wrapper de ShopStack** en `.agents/skills/security-owasp-*`: `security-owasp-api-review` (API Top 10), `security-owasp-code-review` (Top 10 code/web), `security-owasp-sca-secrets` (SCA CVE + secrets), `security-owasp-mcp-agent` (MCP/agent tooling).
+- **Plantilla de evidencia** en `docs/security/reviews/TEMPLATE-owasp-agentic-review.md` (SHA repo/playbook, alcance, comandos, hallazgos CWE/OWASP/OpenCRE, evidencia, confianza, limitaciones). Regla: sin evidencia no se confirma.
+- **Runbook** actualizado (`docs/security/runbook.md`) con disparadores (auth/pagos/webhooks/MCP/deps/config), flujo de ejecuci?n y mapeo skill/play.
+- **OpenSpec** del cambio: `openspec/changes/2026-12-31-013-owasp-agentic-security/` (proposal/spec/design/tasks).
+- **Pilotos iniciales** en `docs/security/reviews/` (SCA+secrets, API identity/orders/payments, MCP/agent) para calibrar ruido antes de hacerlo pol?tica.
+
+Los gates deterministas (`pnpm verify`, SpotBugs/FindSecBugs, PMD, tests, Modulith, OpenAPI drift) siguen siendo la verdad de regresi?n; las reviews OWASP ag?nticas los complementan con evidencia.
+
+
 ## Testing
 
 | Nivel | Qué demuestra |
