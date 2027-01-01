@@ -123,11 +123,15 @@ public class SecurityConfig {
 	}
 
 	@Bean
-	JwtDecoder jwtDecoder(SecretKey secretKey, M2mProperties m2mProperties,
+	JwtDecoder jwtDecoder(SecretKey secretKey, SecurityProperties securityProperties, M2mProperties m2mProperties,
 			ExternalUserSyncService externalUserSyncService) {
 		NimbusJwtDecoder shopstackDecoder = NimbusJwtDecoder.withSecretKey(secretKey)
 			.macAlgorithm(MacAlgorithm.HS256)
 			.build();
+		OAuth2TokenValidator<Jwt> shopstackValidator = new DelegatingOAuth2TokenValidator<>(
+				new JwtIssuerValidator(securityProperties.jwtIssuer()), new JwtTimestampValidator(),
+				new AudienceValidator(securityProperties.jwtAudience()));
+		shopstackDecoder.setJwtValidator(shopstackValidator);
 		if (!m2mProperties.enabled()) {
 			log.warn("M2M/OIDC trust disabled: only internal HS256 tokens accepted");
 			return shopstackDecoder;
