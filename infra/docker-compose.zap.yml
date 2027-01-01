@@ -1,0 +1,22 @@
+name: shopstack-zap
+
+services:
+  postgres-zap:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: shopstack
+      POSTGRES_USER: shopstack
+      POSTGRES_PASSWORD: shopstack
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres-zap-data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U shopstack -d shopstack']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  postgres-zap-data:

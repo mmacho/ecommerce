@@ -12,7 +12,14 @@
     "infra:up": "docker compose -f infra/docker-compose.yml up -d postgres mailpit",
     "infra:down": "docker compose -f infra/docker-compose.yml down",
     "openspec": "openspec",
-    "check:skills": "node scripts/check-agent-skills.mjs"
+    "check:skills": "node scripts/check-agent-skills.mjs",
+    "security:zap:up": "docker compose -f infra/docker-compose.zap.yml up -d",
+    "security:zap:down": "docker compose -f infra/docker-compose.zap.yml down -v",
+    "security:zap:baseline": "node scripts/zap-scan.mjs baseline",
+    "security:zap:api": "node scripts/zap-scan.mjs api",
+    "security:zap:api:auth": "node scripts/zap-scan.mjs api --auth",
+    "security:zap:full": "node scripts/zap-scan.mjs full",
+    "security:zap:full:auth": "node scripts/zap-scan.mjs full --auth"
   },
   "engines": {
     "node": "24.x"

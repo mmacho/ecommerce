@@ -99,6 +99,7 @@ cd apps/backend
 | Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
 | Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
 | Revisi�n seguridad OWASP (API/code/SCA-secrets/MCP) | skills `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` + `docs/security/runbook.md` |
+| DAST local (ZAP baseline/API/full) | `docs/security/dast-zap.md` + `scripts/zap-scan.mjs` (solo local/staging, nunca prod) |
 | Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
 | Arquitectura de módulos/eventos | skill `backend-modular-architecture` (diseño + ArchUnit/Modulith) |
 | Frontend Angular | `apps/frontend/AGENTS.md` + skill `frontend-angular-feature` |
