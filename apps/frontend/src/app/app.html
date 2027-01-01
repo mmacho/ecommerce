@@ -1,11 +1,21 @@
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+
 <header class="topbar">
-  <a class="brand" routerLink="/catalog">Shop<span>Stack</span></a>
+  <a class="brand" routerLink="/catalog" aria-label="ShopStack inicio">
+    <span class="brand-mark" aria-hidden="true">S</span>
+    <span class="brand-name">Shop<span>Stack</span></span>
+  </a>
 
   <nav aria-label="Navegación principal">
-    <a routerLink="/catalog" routerLinkActive="active">Catálogo</a>
+    <a routerLink="/catalog" routerLinkActive="active" ariaCurrentWhenActive="page">Catálogo</a>
 
     @if (auth.isAuthenticated()) {
-      <a routerLink="/cart" routerLinkActive="active">
+      <a
+        routerLink="/cart"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        data-testid="nav-cart"
+      >
         Carrito
         @if (cart.itemCount() > 0) {
           <span class="badge" data-testid="cart-badge" aria-label="productos en el carrito">{{
@@ -13,7 +23,12 @@
           }}</span>
         }
       </a>
-      <a routerLink="/notifications" routerLinkActive="active">
+      <a
+        routerLink="/notifications"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        data-testid="nav-notifications"
+      >
         Avisos
         @if (notifications.unread() > 0) {
           <span class="badge" data-testid="unread-badge" aria-label="avisos sin leer">{{
@@ -22,18 +37,31 @@
         }
       </a>
       <button type="button" class="link" data-testid="logout" (click)="logout()">
-        Salir · {{ auth.user()?.displayName }}
+        <span class="user-name">{{ auth.user()?.displayName }}</span>
+        <span class="logout-label">Salir</span>
       </button>
     } @else {
-      <a routerLink="/login" routerLinkActive="active">Entrar</a>
+      <a
+        routerLink="/login"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="btn small nav-cta"
+        >Entrar</a
+      >
     }
   </nav>
 </header>
 
-<main class="content">
+<main id="main-content" class="content" tabindex="-1">
   <router-outlet />
 </main>
 
+@if (feedback.message()) {
+  <p class="toast" [class.error]="feedback.tone() === 'error'" role="status" aria-live="polite">
+    {{ feedback.message() }}
+  </p>
+}
+
 <footer class="footer">
-  ShopStack · monorepo de aprendizaje con Spring Modulith + Angular · v{{ version }}
+  <p>ShopStack · tienda modular de aprendizaje · v{{ version }}</p>
 </footer>

@@ -1,24 +1,38 @@
 <section class="page-head">
   <div>
+    <p class="eyebrow">Actividad</p>
     <h1>Centro de avisos</h1>
-    <p>
-      Historial generado por eventos de dominio: pedido creado, pago confirmado o pago rechazado.
-    </p>
+    <p>Seguimiento de tus pedidos y pagos, generado por eventos de dominio.</p>
   </div>
 </section>
 
 @if (notifications.isLoading()) {
-  <p class="state" role="status">Cargando avisos…</p>
+  <div class="notifications" aria-busy="true" aria-label="Cargando avisos">
+    @for (item of [1, 2, 3]; track item) {
+      <div class="card notification-skeleton" aria-hidden="true">
+        <div class="skeleton skeleton-line" style="width: 35%"></div>
+        <div class="skeleton skeleton-line" style="width: 60%"></div>
+        <div class="skeleton skeleton-line" style="width: 90%"></div>
+      </div>
+    }
+  </div>
+  <p class="sr-only" role="status">Cargando avisos...</p>
 } @else if (notifications.error()) {
-  <p class="state error" role="alert">No se pudieron cargar los avisos.</p>
+  <div class="state error state-block" role="alert">
+    <p class="state-title">No se pudieron cargar los avisos</p>
+    <p>Ha habido un problema al consultar tus notificaciones.</p>
+    <button type="button" class="btn secondary small" (click)="retry()">Reintentar</button>
+  </div>
 } @else if ((notifications.value()?.content ?? []).length === 0) {
-  <p class="state" data-testid="notifications-empty">
-    Todavía no tienes avisos. Haz un pedido para generarlos.
-  </p>
+  <div class="state state-block" data-testid="notifications-empty">
+    <p class="state-title">Todavía no tienes avisos</p>
+    <p>Cuando hagas un pedido o se procese un pago, aparecerán aquí.</p>
+    <a class="btn secondary small" routerLink="/catalog">Ir al catálogo</a>
+  </div>
 } @else {
   <ul class="notifications">
     @for (notification of notifications.value()?.content ?? []; track notification.id) {
-      <li class="card" data-testid="notification" [class.unread]="!notification.read">
+      <li class="card notification" data-testid="notification" [class.unread]="!notification.read">
         <div class="notification-head">
           <span class="pill">{{ typeLabel[notification.type ?? ''] ?? notification.type }}</span>
           <time class="muted">{{ shortDate(notification.createdAt) }}</time>
@@ -51,7 +65,9 @@
     >
       Anterior
     </button>
-    <span>Página {{ (notifications.value()?.page ?? 0) + 1 }}</span>
+    <span data-testid="notifications-page"
+      >Página {{ (notifications.value()?.page ?? 0) + 1 }}</span
+    >
     <button
       type="button"
       class="btn secondary small"

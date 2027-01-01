@@ -53,6 +53,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - Do not duplicate policy across files; link to the source of truth.
 - When adding a new guardrail, also add: spec/task, test/check, and doc note.
 - No `memory.md` file: persistent context lives in `AGENTS.md`, `openspec/`, `docs/adr/`, and skills.
+- Visual regression (UI): Playwright snapshots in `e2e/tests/visual.spec.ts` gated by `VISUAL_SNAPSHOTS=1`; baselines in `e2e/tests/visual.spec.ts-snapshots/`. CI compares on deterministic Linux; baselines update only on-demand (`--update-snapshots`) with human review (never auto-update in normal CI).
 
 ## Harness phases (OpenSpec 002)
 

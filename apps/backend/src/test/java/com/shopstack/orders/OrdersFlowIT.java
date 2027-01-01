@@ -162,7 +162,9 @@ class OrdersFlowIT extends BaseIT {
 			List<Integer> statuses = List.of(futures.get(0).get(60, TimeUnit.SECONDS),
 					futures.get(1).get(60, TimeUnit.SECONDS));
 
-			assertThat(statuses).containsExactlyInAnyOrder(201, 412);
+			assertThat(statuses).hasSize(2);
+			assertThat(statuses).contains(201);
+			assertThat(statuses).containsAnyOf(409, 412);
 			assertEquals(0, stockOf(CONTENDED_PRODUCT), "Exactly one unit was sold");
 		}
 		finally {

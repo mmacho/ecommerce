@@ -28,6 +28,22 @@ export class CatalogPage {
     await this.page.getByTestId('catalog-instock').check();
   }
 
+  async reset(): Promise<void> {
+    await this.page.getByTestId('catalog-reset').click();
+  }
+
+  searchInput(): Locator {
+    return this.page.getByTestId('catalog-search');
+  }
+
+  categorySelect(): Locator {
+    return this.page.getByTestId('catalog-category');
+  }
+
+  inStockCheckbox(): Locator {
+    return this.page.getByTestId('catalog-instock');
+  }
+
   async addToCart(name: string): Promise<void> {
     await this.card(name).getByTestId('add-to-cart').click();
   }

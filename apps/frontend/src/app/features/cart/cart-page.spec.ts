@@ -2,11 +2,15 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CartService } from '../../core/cart/cart.service';
 import { CartPage } from './cart-page';
 
 describe('CartPage', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   function setup(
     lines = [
       { productId: 'p1', productName: 'Keyboard', quantity: 2, unitPrice: 50, subtotal: 100 },
@@ -42,6 +46,7 @@ describe('CartPage', () => {
   });
 
   it('changes quantity and removes item', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     const { fixture, cart } = setup();
     const comp = fixture.componentInstance as unknown as {
       changeQuantity(id?: string, current?: number, delta?: number): void;
@@ -51,6 +56,16 @@ describe('CartPage', () => {
     expect(cart.changeQuantity).toHaveBeenCalledWith('p1', 3);
     comp.remove('p1');
     expect(cart.remove).toHaveBeenCalledWith('p1');
+  });
+
+  it('does not clear when confirmation is cancelled', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const { fixture, cart } = setup();
+    const comp = fixture.componentInstance as unknown as {
+      clear(): void;
+    };
+    comp.clear();
+    expect(cart.clear).not.toHaveBeenCalled();
   });
 
   it('shows error when mutation fails', async () => {
@@ -65,6 +80,7 @@ describe('CartPage', () => {
   });
 
   it('handles DOM actions', () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     const { fixture, cart } = setup();
     const el = fixture.nativeElement as HTMLElement;
     (el.querySelector('[data-testid="qty-plus"]') as HTMLButtonElement).click();

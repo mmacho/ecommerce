@@ -1,36 +1,51 @@
 <section class="page-head">
   <div>
+    <p class="eyebrow">Paso final</p>
     <h1>Checkout</h1>
-    <p>
-      Pedido idempotente, reserva de stock con bloqueo optimista y pago simulado que responde por
-      eventos.
-    </p>
+    <p>Confirma tu pedido, simula el pago y sigue el estado en tiempo real.</p>
   </div>
 </section>
 
 @if (error()) {
-  <p class="state error" role="alert">{{ error() }}</p>
+  <div class="state error" role="alert">
+    <p class="state-title">Ha ocurrido un problema</p>
+    <p>{{ error() }}</p>
+    @if (order()) {
+      <button type="button" class="btn secondary small" (click)="reloadOrder()" [disabled]="busy()">
+        Recargar pedido
+      </button>
+    }
+  </div>
 }
 
 <div class="checkout">
   <section class="card panel">
-    <h2>1 · Resumen del carrito</h2>
-    @if (cart.lines().length === 0) {
+    <div class="panel-head">
+      <span class="step-num" [class.done]="!!order()">1</span>
+      <div>
+        <h2>Resumen del carrito</h2>
+        <p class="muted">Comprueba los artículos antes de crear el pedido.</p>
+      </div>
+    </div>
+
+    @if (cart.lines().length === 0 && !order()) {
       <p class="muted">No quedan artículos en el carrito.</p>
+      <a class="btn secondary" routerLink="/catalog">Volver al catálogo</a>
     } @else {
       <ul class="mini-lines">
         @for (line of cart.lines(); track line.productId) {
           <li>
-            <span>{{ line.quantity }} × {{ line.productName }}</span>
+            <span class="mini-line-name">{{ line.quantity }} × {{ line.productName }}</span>
             <strong>{{ money(line.subtotal) }}</strong>
           </li>
         }
       </ul>
       <div class="row total-row">
         <span>Total</span>
-        <strong>{{ money(cart.total()) }}</strong>
+        <strong>{{ money(order()?.total ?? cart.total()) }}</strong>
       </div>
     }
+
     @if (!order()) {
       <button
         type="button"
@@ -39,26 +54,34 @@
         [disabled]="busy() || cart.lines().length === 0"
         (click)="createOrder()"
       >
-        Crear pedido
+        {{ busy() ? 'Creando pedido...' : 'Crear pedido' }}
       </button>
     }
   </section>
 
   @if (order(); as currentOrder) {
     <section class="card panel" aria-live="polite">
-      <h2>2 · Pedido</h2>
-      <p class="muted mono">{{ currentOrder.id }}</p>
-      <div class="row">
+      <div class="panel-head">
+        <span class="step-num" [class.done]="currentOrder.status === 'PAID'">2</span>
+        <div>
+          <h2>Pedido</h2>
+          <p class="muted">Identificador y estado actual del pedido.</p>
+        </div>
+      </div>
+
+      <p class="muted mono">ID: {{ currentOrder.id }}</p>
+      <div class="row order-status-row">
         <span
           class="status"
           data-testid="order-status"
           [class.ok]="currentOrder.status === 'PAID'"
           [class.bad]="currentOrder.status === 'PAYMENT_FAILED'"
+          [class.pending]="currentOrder.status === 'PENDING_PAYMENT'"
         >
           {{ currentOrder.status }}
         </span>
         <span class="spacer"></span>
-        <strong>{{ money(currentOrder.total) }}</strong>
+        <strong class="order-total">{{ money(currentOrder.total) }}</strong>
       </div>
       @if (currentOrder.failureReason) {
         <p class="error-text">{{ currentOrder.failureReason }}</p>
@@ -66,13 +89,18 @@
     </section>
 
     <section class="card panel">
-      <h2>3 · Pago simulado</h2>
+      <div class="panel-head">
+        <span class="step-num" [class.done]="currentOrder.status === 'PAID'">3</span>
+        <div>
+          <h2>Pago simulado</h2>
+          <p class="muted">Elige un escenario para probar el flujo de pago por eventos.</p>
+        </div>
+      </div>
 
       @if (currentOrder.status === 'PENDING_PAYMENT') {
-        <p class="muted">
-          Tarjeta de prueba <span class="mono">4242 4242 4242 4242</span>. Elige el resultado que
-          quieres ensayar:
-        </p>
+        <div class="payment-hint">
+          <p class="muted">Tarjeta de prueba: <span class="mono">4242 4242 4242 4242</span></p>
+        </div>
         <div class="pay-actions">
           <button
             type="button"
@@ -81,7 +109,7 @@
             [disabled]="busy()"
             (click)="simulate('APPROVED')"
           >
-            Pagar · aprobado
+            Pagar (aprobado)
           </button>
           <button
             type="button"
@@ -102,31 +130,45 @@
             Error de red / timeout
           </button>
         </div>
+
         @if (payment()) {
           <p class="muted" data-testid="payment-status">
             Pasarela: <strong>{{ payment()?.status }}</strong>
             @if (payment()?.failureReason) {
-              · {{ payment()?.failureReason }}
+              — {{ payment()?.failureReason }}
             }
           </p>
         }
+
         @if (busy()) {
-          <p class="muted" role="status">Procesando pago y esperando el evento…</p>
+          <p class="processing" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            Procesando pago y esperando confirmación del pedido...
+          </p>
         }
       } @else if (currentOrder.status === 'PAID') {
-        <p class="state ok" data-testid="checkout-paid">
-          Pago confirmado. El pedido está pagado y el stock queda vendido.
-        </p>
+        <div class="state ok" data-testid="checkout-paid">
+          <p class="state-title">Pago confirmado</p>
+          <p>El pedido está pagado y el stock queda vendido.</p>
+        </div>
         <div class="row">
           <a class="btn" routerLink="/notifications">Ver avisos</a>
           <a class="btn secondary" routerLink="/catalog">Seguir comprando</a>
         </div>
       } @else {
-        <p class="state error" data-testid="checkout-failed">
-          El pedido terminó en <strong>{{ currentOrder.status }}</strong>. El stock reservado se ha
-          liberado.
-        </p>
-        <a class="btn" routerLink="/catalog">Volver al catálogo</a>
+        <div class="state error" data-testid="checkout-failed">
+          <p class="state-title">Pago no completado</p>
+          <p>
+            El pedido terminó en <strong>{{ currentOrder.status }}</strong>. El stock reservado se
+            ha liberado.
+          </p>
+        </div>
+        <div class="row">
+          <a class="btn" routerLink="/catalog">Volver al catálogo</a>
+          <button type="button" class="btn secondary" (click)="reloadOrder()" [disabled]="busy()">
+            Recargar pedido
+          </button>
+        </div>
       }
     </section>
   }

@@ -1,27 +1,31 @@
-<section class="page-head">
+<section class="page-head catalog-head">
   <div>
+    <p class="eyebrow">Tienda modular</p>
     <h1>Catálogo</h1>
-    <p>Filtros combinables con JPA Specifications, paginación del servidor y stock real.</p>
+    <p>Productos reales, filtros combinables y stock actualizado al momento.</p>
   </div>
   @if (products.hasValue()) {
-    <span class="muted">{{ products.value()?.totalElements ?? 0 }} productos</span>
+    <p class="result-count" aria-live="polite">
+      <strong>{{ products.value()?.totalElements ?? 0 }}</strong> productos
+    </p>
   }
 </section>
 
 <div class="filters card" role="search" aria-label="Filtros del catálogo">
-  <label>
-    <span class="sr-only">Buscar productos</span>
+  <label class="filter-field filter-search">
+    <span class="filter-label">Buscar</span>
     <input
       type="search"
-      placeholder="Buscar por nombre o descripción…"
+      placeholder="Nombre o descripción..."
       data-testid="catalog-search"
-      (input)="onSearch($any($event.target).value)"
+      [value]="search()"
+      (input)="onSearch($event)"
     />
   </label>
 
-  <label>
-    <span class="sr-only">Categoría</span>
-    <select data-testid="catalog-category" (change)="onCategory($any($event.target).value)">
+  <label class="filter-field">
+    <span class="filter-label">Categoría</span>
+    <select data-testid="catalog-category" [value]="category()" (change)="onCategory($event)">
       <option value="">Todas las categorías</option>
       @for (category of categories.value() ?? []; track category.slug) {
         <option [value]="category.slug ?? ''">{{ category.name }}</option>
@@ -29,25 +33,61 @@
     </select>
   </label>
 
+  <label class="filter-field">
+    <span class="filter-label">Ordenar por</span>
+    <select data-testid="catalog-sort" [value]="sort()" (change)="onSort($event)">
+      <option value="name,asc">Nombre (A-Z)</option>
+      <option value="name,desc">Nombre (Z-A)</option>
+      <option value="price,asc">Precio: menor a mayor</option>
+      <option value="price,desc">Precio: mayor a menor</option>
+    </select>
+  </label>
+
   <label class="check">
     <input
       type="checkbox"
       data-testid="catalog-instock"
-      (change)="onStock($any($event.target).checked)"
+      [checked]="inStockOnly()"
+      (change)="onStock($event)"
     />
-    Solo con stock
+    <span>Solo con stock</span>
   </label>
 
-  <button type="button" class="btn secondary small" (click)="reset()">Limpiar</button>
+  <button type="button" class="btn secondary small" data-testid="catalog-reset" (click)="reset()">
+    Limpiar filtros
+  </button>
 </div>
 
 @if (products.isLoading()) {
-  <p class="state" role="status">Cargando productos…</p>
+  <div class="grid" aria-label="Cargando productos" aria-busy="true">
+    @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+      <article class="card product skeleton-card" aria-hidden="true">
+        <div class="thumb skeleton-thumb"></div>
+        <div class="product-body">
+          <div class="skeleton skeleton-line" style="width: 70%"></div>
+          <div class="skeleton skeleton-line" style="width: 100%"></div>
+          <div class="skeleton skeleton-line" style="width: 40%"></div>
+          <div class="skeleton skeleton-btn"></div>
+        </div>
+      </article>
+    }
+  </div>
+  <p class="sr-only" role="status">Cargando productos...</p>
 } @else if (products.error()) {
-  <p class="state error" role="alert">No se pudo cargar el catálogo. ¿Está el backend levantado?</p>
+  <div class="state error state-block" role="alert">
+    <p class="state-title">No se pudo cargar el catálogo</p>
+    <p>Comprueba que el backend esté disponible e inténtalo de nuevo.</p>
+    <button type="button" class="btn secondary small" data-testid="catalog-retry" (click)="retry()">
+      Reintentar
+    </button>
+  </div>
 } @else {
   @if ((products.value()?.content ?? []).length === 0) {
-    <p class="state">No hay productos que coincidan con esos filtros.</p>
+    <div class="state state-block" data-testid="catalog-empty">
+      <p class="state-title">No hay productos que coincidan con esos filtros.</p>
+      <p>Prueba a cambiar la búsqueda, la categoría o limpia los filtros.</p>
+      <button type="button" class="btn secondary small" (click)="reset()">Limpiar filtros</button>
+    </div>
   } @else {
     <div class="grid">
       @for (product of products.value()?.content ?? []; track product.id) {
@@ -56,26 +96,33 @@
           data-testid="product-card"
           [attr.data-product-slug]="product.slug"
         >
-          <div class="thumb" aria-hidden="true">{{ product.categoryName }}</div>
+          <div class="thumb" aria-hidden="true">
+            <span class="thumb-category">{{ product.categoryName }}</span>
+          </div>
           <div class="product-body">
+            <p class="product-category">{{ product.categoryName }}</p>
             <h2>{{ product.name }}</h2>
-            <p class="muted">{{ product.description }}</p>
-            <div class="row">
-              <strong>{{ money(product.price) }}</strong>
+            <p class="product-desc">{{ product.description }}</p>
+            <div class="product-meta">
+              <strong class="price">{{ money(product.price) }}</strong>
               @if ((product.stock ?? 0) === 0) {
                 <span class="stock out" data-testid="product-stock">Agotado</span>
+              } @else if ((product.stock ?? 0) <= 3) {
+                <span class="stock low" data-testid="product-stock"
+                  >Quedan {{ product.stock }}</span
+                >
               } @else {
                 <span class="stock" data-testid="product-stock">{{ product.stock }} uds.</span>
               }
             </div>
             <button
               type="button"
-              class="btn"
+              class="btn add-btn"
               data-testid="add-to-cart"
               [disabled]="(product.stock ?? 0) === 0"
               (click)="addToCart(product.id)"
             >
-              Añadir al carrito
+              {{ (product.stock ?? 0) === 0 ? 'Sin stock' : 'Añadir al carrito' }}
             </button>
             @if (!auth.isAuthenticated()) {
               <p class="muted tiny">Inicia sesión para finalizar la compra.</p>
@@ -110,8 +157,4 @@
       </button>
     </nav>
   }
-}
-
-@if (feedback()) {
-  <p class="toast" role="status">{{ feedback() }}</p>
 }

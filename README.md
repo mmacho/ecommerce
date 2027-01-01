@@ -77,6 +77,16 @@ flowchart LR
 | `notifications` | bandeja persistida + email simulado | - |
 | `shared` | errores RFC 9457, correlation id, rate limit, principal | módulo abierto |
 
+## Cambios funcionales incorporados (storefront UX/UI)
+
+- **Shell y navegación**: skip link a contenido principal, navegación responsive, estados activos/foco visibles y branding consistente.
+- **Catálogo**: filtros controlados por estado (búsqueda, categoría, stock y orden), reset visible real, skeleton de carga, estados vacío/error con acción (reintentar/limpiar), tarjetas de producto con mejor jerarquía (precio, stock, CTA) y paginación.
+- **Carrito**: confirmación antes de vaciar/eliminar, feedback por operación, controles deshabilitados durante acciones, layout responsive y resumen de compra más claro.
+- **Checkout**: flujo por pasos (resumen → pedido → pago), estado de procesamiento asíncrono visible, recuperación ante error (recargar pedido) y mensajes seguros basados en `ProblemDetail`.
+- **Avisos**: loading/error/empty states con CTA, lista más legible y acción de marcar como leído.
+- **Auth/callback**: pantalla de acceso más clara (Logto) y callback con estado accesible.
+- **Accesibilidad base**: landmarks, labels, `aria-live`, foco visible y mejoras de semántica en páginas clave.
+
 ## Estructura del repositorio
 
 ```text

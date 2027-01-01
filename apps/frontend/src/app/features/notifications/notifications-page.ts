@@ -1,6 +1,7 @@
 import { httpResource } from '@angular/common/http';
 import type { OnInit } from '@angular/core';
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { apiUrl } from '../../core/api/api';
 import type { NotificationPage } from '../../core/api/models';
 import { NotificationService } from '../../core/notifications/notification.service';
@@ -8,6 +9,7 @@ import { shortDate } from '../../shared/format';
 
 @Component({
   selector: 'app-notifications-page',
+  imports: [RouterLink],
   templateUrl: './notifications-page.html',
   styleUrl: './notifications-page.css',
 })
@@ -47,5 +49,9 @@ export class NotificationsPage implements OnInit {
 
   protected next(): void {
     this.page.update((current) => current + 1);
+  }
+
+  protected retry(): void {
+    this.notifications.reload();
   }
 }
