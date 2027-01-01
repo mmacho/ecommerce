@@ -23,7 +23,9 @@ public class PaymentIntentSimulator {
 		PaymentIntent intent = repository.findById(command.paymentIntentId())
 			.orElseThrow(() -> new ApiException.NotFound("Payment %s not found".formatted(command.paymentIntentId())));
 		if (!command.admin() && !intent.getUserId().equals(command.userId())) {
-			throw new ApiException.Forbidden("You cannot operate another user's payment.");
+			// 404 (not 403) to avoid confirming resource existence (BOLA/oracle
+			// hardening).
+			throw new ApiException.NotFound("Payment %s not found".formatted(command.paymentIntentId()));
 		}
 		if (!command.expectedVersion().equals(intent.getVersion())) {
 			throw new ApiException.PreconditionFailed("Payment %s version mismatch. Refresh the resource and retry."
