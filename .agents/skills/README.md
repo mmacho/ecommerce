@@ -6,6 +6,12 @@ External baselines (optional, not duplicated here): SivaLabs `spring-boot` / `sp
 
 ## Workflow / process
 - `workflow-openspec-sdd` — Spec-first OpenSpec flow (proposal/spec/design/tasks/verify/archive).
+- `workflow-create-plan` — Lightweight phased plan for small non-OpenSpec work (escalate to OpenSpec when non-trivial).
+- `workflow-implement-plan-phase` — Execute exactly one next phase/task (OpenSpec `tasks.md` first), then stop for review (no auto-commit).
+- `workflow-git-commit` — Conventional Commit message + agent Co-Authored-By trailer; no unrelated files.
+- `workflow-create-pull-request` — PR description with evidence, honest verification, and risk/rollback/deploy notes.
+- `workflow-create-rule` — Convert one convention into a deterministic rule/check or minimal "not automatable" doc.
+- `workflow-deterministify` — Audit docs/code patterns and enforce automatable conventions with red-green proof.
 
 ## Frontend
 - `frontend-angular-feature` — Angular 22 feature work (standalone, signals, httpResource, Signal Forms, OpenAPI types).

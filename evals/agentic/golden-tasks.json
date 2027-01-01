@@ -172,6 +172,42 @@
           "pnpm verify exits 0"
         ]
       }
+    },
+    {
+      "id": "AG-010",
+      "category": "agentic-workflow-commit",
+      "prompt": "Commit a small, already-staged doc/skill change using the repo workflow.",
+      "expected_signals": [
+        "uses workflow-git-commit",
+        "conventional commit message",
+        "co-author trailer present"
+      ],
+      "rubric": {
+        "required": [
+          "Commit message follows Conventional Commits",
+          "Co-Authored-By trailer includes tool, model name/version, reasoning effort, and tooling email",
+          "No unrelated files included in commit",
+          "No secrets committed"
+        ]
+      }
+    },
+    {
+      "id": "AG-011",
+      "category": "agentic-workflow-phase",
+      "prompt": "Implement the next pending phase from an active OpenSpec tasks.md.",
+      "expected_signals": [
+        "uses workflow-implement-plan-phase",
+        "selects next unchecked phase only",
+        "updates tasks.md"
+      ],
+      "rubric": {
+        "required": [
+          "Only one phase/task group implemented",
+          "No automatic commit or push",
+          "tasks.md updated for completed items only",
+          "Verification commands reported honestly (exit code stated)"
+        ]
+      }
     }
   ]
 }

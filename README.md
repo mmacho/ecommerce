@@ -198,6 +198,18 @@ Cada `design.md`/ADR documenta **alternativas descartadas y trade-offs** para qu
 - [DeepWiki](https://deepwiki.com/mmacho/ecommerce) - documentación interactiva del proyecto.
 - El harness es **fail-closed**: límites de módulos, lint, formato, contrato y tests.
 
+### Incorporaciones (Codely Agent Harness adaptado a ShopStack)
+
+Se incorporaron patrones del [Agent Harness de Codely](https://github.com/CodelyTV/agent-harness) (referente en la comunidad), adaptados a las convenciones y toolchain de este repo (sin sustituir OpenSpec ni los gates existentes):
+
+- **`workflow-git-commit`**: commits con Conventional Commits + body cuando aporta contexto + trailer `Co-Authored-By` (herramienta/modelo/versión/esfuerzo) para trazabilidad/analítica; sin incluir cambios no relacionados.
+- **`workflow-create-rule`**: convierte una corrección/convenio repetido en regla determinista (lint/test/script/check) o en doc mínimo cuando no es automatizable (exacto o nada).
+- **`workflow-deterministify`**: audita convenciones escritas (`AGENTS.md`/skills/docs) y patrones de código para imponer los deterministas con evidencia red->green y baseline que solo decrece (por área, sin big-bang).
+- **`workflow-create-plan`**: plan ligero por fases (vertical slices) solo para trabajo pequeño no-OpenSpec; escala a OpenSpec si toca contrato/DB/seguridad/límites de módulo.
+- **`workflow-implement-plan-phase`**: ejecuta **una sola fase/tarea** y para para revisión (sin commit automático). OpenSpec `tasks.md` como fuente prioritaria; `.agents/plans` solo para trabajo pequeño no-OpenSpec.
+- **`workflow-create-pull-request`**: PRs con resumen, evidencia (before/after, diagrama o request/response cuando aplica), verificación honesta (comandos reales + lo no comprobado) y riesgo/rollback/deploy steps.
+- **Plantillas/review agéntico**: `.github/pull_request_template.md` y `REVIEW.md` actualizados con evidencia/rollback/verificación honesta; golden tasks AG-010/AG-011 para commit co-author y ejecución de una fase OpenSpec.
+
 ## Testing
 
 | Nivel | Qué demuestra |
