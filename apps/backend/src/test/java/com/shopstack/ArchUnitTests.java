@@ -173,4 +173,18 @@ class ArchUnitTests {
 		.beAnnotatedWith("jakarta.transaction.Transactional")
 		.because("handlers orchestrate and validate; transaction boundary belongs in the domain-named use case");
 
+	@ArchTest
+	static final ArchRule command_and_query_handlers_must_be_application_components = classes().that()
+		.haveSimpleNameEndingWith("CommandHandler")
+		.or()
+		.haveSimpleNameEndingWith("QueryHandler")
+		.should()
+		.resideInAnyPackage("..internal..application..")
+		.andShould()
+		.beAnnotatedWith("org.springframework.stereotype.Component")
+		.andShould()
+		.beAnnotatedWith("org.springframework.validation.annotation.Validated")
+		.because(
+				"command/query handlers are application orchestrators: keep them in internal.application, validated, and Spring-managed");
+
 }
