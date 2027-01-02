@@ -17,7 +17,6 @@ import java.util.Map;
 import java.util.UUID;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -63,7 +62,7 @@ import org.slf4j.LoggerFactory;
 @Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
 @EnableConfigurationProperties({ AdminBootstrapProperties.class, SecurityProperties.class, CorsProperties.class,
-		M2mProperties.class, BffProperties.class })
+		M2mProperties.class, BffProperties.class, E2eAuthProperties.class })
 public class SecurityConfig {
 
 	private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
@@ -267,7 +266,7 @@ public class SecurityConfig {
 	SecurityFilterChain apiSecurity(HttpSecurity http, CorsConfigurationSource corsConfigurationSource,
 			JwtAuthenticationConverter jwtAuthenticationConverter, SecurityMetrics securityMetrics,
 			SessionCookieAuthenticationFilter sessionCookieAuthenticationFilter, CookieCsrfFilter cookieCsrfFilter,
-			@Value("${shopstack.e2e.auth.enabled:false}") boolean e2eAuthEnabled) throws Exception {
+			E2eAuthProperties e2eAuthProperties) throws Exception {
 		BearerTokenAuthenticationEntryPoint bearerEntryPoint = new BearerTokenAuthenticationEntryPoint();
 		BearerTokenAccessDeniedHandler bearerDeniedHandler = new BearerTokenAccessDeniedHandler();
 		http.csrf(AbstractHttpConfigurer::disable)
@@ -286,7 +285,7 @@ public class SecurityConfig {
 					.permitAll()
 					.requestMatchers("/api/auth/**")
 					.permitAll();
-				if (e2eAuthEnabled) {
+				if (e2eAuthProperties.enabled()) {
 					// Defense-in-depth: allow E2E auth endpoint only when the feature is
 					// enabled.
 					auth.requestMatchers("/api/e2e/auth/**").permitAll();

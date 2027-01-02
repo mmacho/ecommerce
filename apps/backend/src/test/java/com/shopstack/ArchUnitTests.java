@@ -117,6 +117,24 @@ class ArchUnitTests {
 				"use constructor injection only in production code; setter/method injection hides required dependencies");
 
 	@ArchTest
+	static final ArchRule no_value_annotation_in_production_code = noClasses().that()
+		.resideInAnyPackage("com.shopstack..")
+		.and()
+		.haveSimpleNameNotEndingWith("Test")
+		.and()
+		.haveSimpleNameNotEndingWith("Tests")
+		.and()
+		.haveSimpleNameNotEndingWith("IT")
+		.and()
+		.haveSimpleNameNotEndingWith("ITCase")
+		.and()
+		.doNotHaveSimpleName("BaseIT")
+		.should()
+		.dependOnClassesThat()
+		.haveFullyQualifiedName("org.springframework.beans.factory.annotation.Value")
+		.because("use typed @ConfigurationProperties records instead of ad-hoc @Value; bind via properties classes");
+
+	@ArchTest
 	static final ArchRule domain_to_one_associations_must_declare_lazy_fetch = fields().that()
 		.areDeclaredInClassesThat()
 		.resideInAnyPackage("..internal.domain..")
