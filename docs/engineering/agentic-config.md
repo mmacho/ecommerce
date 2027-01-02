@@ -177,6 +177,13 @@ Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.
 - Golden tasks: `evals/agentic/golden-tasks.json` (representative tasks + pass/fail rubrics). Use for regression when changing AGENTS/skills/MCP config; convert real failures into deterministic guardrails (test/script/rule), not prompt bloat.
 - Scope rule: keep evals small and signal-rich; avoid LLM-judge/benchmark infrastructure unless a real repeated failure justifies it.
 
+## Behavior harness (critical flows)
+
+- Pattern (Fowler/Jain): independent oracle (OpenSpec/contract/examples) + executable sensor (test/gate) + no gate weakening.
+- For critical flows (auth, cart/checkout, payments/webhooks, MCP), add real-chain `*IT` (HTTP + security + DB/Testcontainers) with happy path + negative matrix (`400/401/403/404/409/412/428` as applicable).
+- Do not let the implementing agent redefine the oracle to fit the code; spec/expectation changes require explicit justification.
+- Active F1: `openspec/changes/2027-01-02-014-behavior-harness-cart-checkout/` (Cart/Checkout first, Auth/session next).
+
 ## Chrome DevTools MCP (browser debugging)
 - MCP: chrome-devtools-mcp (`npx -y chrome-devtools-mcp@latest`), configured per-project in opencode.json and .codex/config.toml (do not install globally unless requested).
 - Use for: reproducing UI bugs, inspecting network/console, checking 401/CORS/preflight, verifying deployed flows, taking snapshots/screenshots.

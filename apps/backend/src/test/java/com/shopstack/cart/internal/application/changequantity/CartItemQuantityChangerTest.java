@@ -46,7 +46,7 @@ class CartItemQuantityChangerTest {
 	void change_checksStockAndUpdates() {
 
 		Cart cart = cartWithOneItem();
-		when(carts.findByUserId(USER_ID)).thenReturn(Optional.of(cart));
+		when(carts.findByUserIdForMutation(USER_ID)).thenReturn(Optional.of(cart));
 		when(catalog.getProduct(PRODUCT_ID)).thenReturn(snapshot(10));
 
 		Cart updated = useCase.change(USER_ID, PRODUCT_ID, 3, 0L);
@@ -58,7 +58,7 @@ class CartItemQuantityChangerTest {
 	void change_toZeroRemovesItem() {
 
 		Cart cart = cartWithOneItem();
-		when(carts.findByUserId(USER_ID)).thenReturn(Optional.of(cart));
+		when(carts.findByUserIdForMutation(USER_ID)).thenReturn(Optional.of(cart));
 
 		Cart updated = useCase.change(USER_ID, PRODUCT_ID, 0, 0L);
 
