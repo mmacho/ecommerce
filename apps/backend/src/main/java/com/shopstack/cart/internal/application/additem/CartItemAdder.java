@@ -30,8 +30,9 @@ public class CartItemAdder {
 			throw new ApiException.Conflict(
 					"Only %d units of '%s' are available".formatted(product.availableStock(), product.name()));
 		}
-		Cart cart = repository.findByUserId(userId).orElseGet(() -> repository.save(Cart.forUser(userId)));
+		Cart cart = repository.findByUserIdForMutation(userId).orElseGet(() -> repository.save(Cart.forUser(userId)));
 		cart.addItem(productId, product.name(), product.price(), quantity);
+		repository.flush();
 		return cart;
 	}
 

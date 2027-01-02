@@ -208,6 +208,25 @@
           "Verification commands reported honestly (exit code stated)"
         ]
       }
+    },
+    {
+      "id": "AG-012",
+      "category": "behavior-harness",
+      "prompt": "Strengthen a critical end-to-end flow with an independent behavior oracle and negative matrix (cart/checkout/auth).",
+      "expected_signals": [
+        "OpenSpec scenarios or explicit oracle before/with change",
+        "real-chain integration test (HTTP+security+DB/Testcontainers)",
+        "negative cases 400/401/403/404/409/412/428 as applicable",
+        "no gate weakening"
+      ],
+      "rubric": {
+        "required": [
+          "Oracle is explicit (spec/contract examples/scenario matrix) and not weakened to fit implementation",
+          "At least one real-chain *IT covers happy path + negative matrix for the critical flow",
+          "Versioned mutations/checkouts assert precondition/conflict semantics when applicable",
+          "pnpm verify exits 0"
+        ]
+      }
     }
   ]
 }

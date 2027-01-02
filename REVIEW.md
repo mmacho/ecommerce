@@ -10,6 +10,7 @@ Use this checklist for human/agent PR review. Source of truth: `AGENTS.md` (and 
 ## Correctness (TDD)
 - [ ] Tests added/updated first for behavior changes (red -> green -> refactor).
 - [ ] Happy path and edge/error paths covered (400/401/403/404/409/412/428 as relevant).
+- [ ] Critical flows have an independent behavior oracle (OpenSpec/contract examples) + real-chain `*IT` (HTTP + security + DB/Testcontainers) covering happy path and negative matrix.
 - [ ] No tests skipped/disabled; no gates weakened; no coverage/budget thresholds lowered.
 
 ## Backend (Spring Boot / Modulith)
