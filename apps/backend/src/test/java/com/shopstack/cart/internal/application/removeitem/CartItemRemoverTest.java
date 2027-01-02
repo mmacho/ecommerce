@@ -35,7 +35,7 @@ class CartItemRemoverTest {
 		UUID productId = UUID.fromString("00000000-0000-0000-0000-000000000002");
 		Cart cart = mock(Cart.class);
 		when(cart.getVersion()).thenReturn(2L);
-		when(repository.findByUserId(userId)).thenReturn(Optional.of(cart));
+		when(repository.findByUserIdForMutation(userId)).thenReturn(Optional.of(cart));
 
 		Cart result = remover.remove(userId, productId, 2L);
 
@@ -47,7 +47,7 @@ class CartItemRemoverTest {
 	@DisplayName("throws not found when cart missing")
 	void remove_missing_throws() {
 		UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000001");
-		when(repository.findByUserId(userId)).thenReturn(Optional.empty());
+		when(repository.findByUserIdForMutation(userId)).thenReturn(Optional.empty());
 
 		assertThatThrownBy(() -> remover.remove(userId, UUID.randomUUID(), 0L))
 			.isInstanceOf(ApiException.NotFound.class);
@@ -59,7 +59,7 @@ class CartItemRemoverTest {
 		UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000001");
 		Cart cart = mock(Cart.class);
 		when(cart.getVersion()).thenReturn(1L);
-		when(repository.findByUserId(userId)).thenReturn(Optional.of(cart));
+		when(repository.findByUserIdForMutation(userId)).thenReturn(Optional.of(cart));
 
 		assertThatThrownBy(() -> remover.remove(userId, UUID.randomUUID(), 2L))
 			.isInstanceOf(ApiException.PreconditionFailed.class);

@@ -64,6 +64,31 @@ class BffSessionCookieAuthIT {
 	}
 
 	@Test
+	@DisplayName("rejects /api/auth/me with invalid session cookie")
+	void meWithInvalidSessionCookie_returns401() throws Exception {
+		MvcResult result = mockMvc
+			.perform(get("/api/auth/me").cookie(new Cookie(bffProperties.cookieName(), "not-a-valid-session-id")))
+			.andReturn();
+
+		assertThat(result.getResponse().getStatus()).isEqualTo(401);
+	}
+
+	@Test
+	@DisplayName("rejects /api/auth/me with expired session cookie")
+	void meWithExpiredSessionCookie_returns401() throws Exception {
+		UserAccount user = users
+			.save(new UserAccount("bff-expired@shopstack.dev", "hash", "BFF Expired User", UserRole.USER));
+		WebSession session = sessions.save(new WebSession(user.getId(), Instant.now().minusSeconds(7200),
+				Instant.now().minusSeconds(3600), "127.0.0.1", "it-agent"));
+
+		MvcResult result = mockMvc
+			.perform(get("/api/auth/me").cookie(new Cookie(bffProperties.cookieName(), session.getId().toString())))
+			.andReturn();
+
+		assertThat(result.getResponse().getStatus()).isEqualTo(401);
+	}
+
+	@Test
 	@DisplayName("parallel session-cookie requests do not fail with optimistic locking")
 	void parallelRequests_withSameSessionCookie_allSucceed() throws Exception {
 		UserAccount user = users
