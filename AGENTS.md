@@ -98,7 +98,7 @@ cd apps/backend
 | Ejecutar una fase del plan/tasks | `workflow-implement-plan-phase` (1 fase, stop, sin commit automático) |
 | Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
 | Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
-| Revisi�n seguridad OWASP (API/code/SCA-secrets/MCP) | skills `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` + `docs/security/runbook.md` |
+| Revisi�n seguridad OWASP (API/code/SCA-secrets/MCP) | skills `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` + `docs/security/runbook.md` |
 | DAST local (ZAP baseline/API/full) | `docs/security/dast-zap.md` + `scripts/zap-scan.mjs` (solo local/staging, nunca prod) |
 | Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
 | Arquitectura de módulos/eventos | skill `backend-modular-architecture` (diseño + ArchUnit/Modulith) |
@@ -106,6 +106,8 @@ cd apps/backend
 | Tests | `backend-testing` / `frontend-unit-testing` / `qa-e2e` (según capa) |
 | CI/verify/build | `scripts/verify-all.mjs` + skill `backend-maven-quality-gate` |
 | Commit / PR | skills `workflow-git-commit` / `workflow-create-pull-request` |
+| PR CI roja / checks fallando | skill `workflow-fix-ci` (watch logs, fix root cause, verify, push, re-watch) |
+| Cierre de sesión / handoff | skill `workflow-landing-plane` (verify, PR/CI, worktrees, notas) |
 | Convertir convención en regla/check | skills `workflow-create-rule` / `workflow-deterministify` |
 | Specs ↔ GitHub issues | `docs/engineering/spec-issue-linking.md` |
 
@@ -161,6 +163,8 @@ Load the nearest skill when the task matches:
 | Execute one plan phase/task (stop for review) | `workflow-implement-plan-phase` |
 | Git commit (Conventional Commit + co-author) | `workflow-git-commit` |
 | Pull request (evidence/verification/rollback) | `workflow-create-pull-request` |
+| Fix CI / PR checks rojos | `workflow-fix-ci` |
+| Cierre de sesión / handoff limpio | `workflow-landing-plane` |
 | Convert convention into deterministic rule/check | `workflow-create-rule` |
 | Audit/enforce conventions & patterns | `workflow-deterministify` |
 | Architecture diagrams / visual summaries (Modulith/Archify) | `workflow-architecture-diagrams` |
