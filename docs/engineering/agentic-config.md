@@ -9,7 +9,8 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - `.agents/skills/*/SKILL.md`: reusable workflows (progressive disclosure). Index: `.agents/skills/README.md`.
 - `openspec/`: change proposals/specs/design/tasks/archive (spec-first workflow).
 - `docs/adr/`: architectural decisions.
-- `.github/workflows/`: CI/security gates (backend/frontend/e2e/CodeQL/Gitleaks/SBOM+Trivy).
+- `.github/workflows/`: CI/security gates (backend/frontend/e2e/CodeQL/Gitleaks/SBOM+Trivy/pnpm-audit/dependency-review).
+- `docs/security/`: security runbook, OWASP agentic review reports, local DAST (ZAP) guide.
 - `REVIEW.md`: PR/agent review checklist.
 - `evals/agentic/`: lightweight golden-task eval pack (rubric-based regression data).
 
