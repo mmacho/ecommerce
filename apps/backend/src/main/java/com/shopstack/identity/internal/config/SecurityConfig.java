@@ -53,6 +53,7 @@ import org.springframework.security.oauth2.server.resource.web.authentication.Be
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import com.shopstack.identity.internal.application.bff.authenticate.AuthenticateBffSessionQueryHandler;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -269,7 +270,13 @@ public class SecurityConfig {
 			E2eAuthProperties e2eAuthProperties) throws Exception {
 		BearerTokenAuthenticationEntryPoint bearerEntryPoint = new BearerTokenAuthenticationEntryPoint();
 		BearerTokenAccessDeniedHandler bearerDeniedHandler = new BearerTokenAccessDeniedHandler();
-		http.csrf(AbstractHttpConfigurer::disable)
+		http
+			// CORP same-origin: browser traffic reaches backend via Vercel same-origin
+			// /api rewrite (see vercel.json). Revisit if frontend calls Render directly
+			// cross-origin.
+			.headers(headers -> headers.crossOriginResourcePolicy(
+					corp -> corp.policy(CrossOriginResourcePolicyHeaderWriter.CrossOriginResourcePolicy.SAME_ORIGIN)))
+			.csrf(AbstractHttpConfigurer::disable)
 			.cors(cors -> cors.configurationSource(corsConfigurationSource))
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.httpBasic(AbstractHttpConfigurer::disable)
