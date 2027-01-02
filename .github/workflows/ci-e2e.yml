@@ -68,6 +68,9 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
+          cache-dependency-path: |
+            apps/backend/pom.xml
+            apps/backend/.mvn/wrapper/maven-wrapper.properties
 
       - name: Install workspace
         run: pnpm install --frozen-lockfile

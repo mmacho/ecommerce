@@ -34,6 +34,9 @@ jobs:
           java-version: 25
           distribution: temurin
           cache: maven
+          cache-dependency-path: |
+            apps/backend/pom.xml
+            apps/backend/.mvn/wrapper/maven-wrapper.properties
 
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
