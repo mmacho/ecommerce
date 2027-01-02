@@ -128,6 +128,21 @@ class ArchUnitTests {
 		.because("JPA to-one associations default to EAGER; use fetch = FetchType.LAZY to avoid accidental N+1/loads");
 
 	@ArchTest
+	static final ArchRule jpa_entities_must_reside_in_domain = classes().that()
+		.areAnnotatedWith("jakarta.persistence.Entity")
+		.should()
+		.resideInAnyPackage("..internal.domain..")
+		.because(
+				"JPA entities are domain internals and must stay in internal.domain (no entity leaks across modules/layers)");
+
+	@ArchTest
+	static final ArchRule jpa_tables_must_reside_in_domain = classes().that()
+		.areAnnotatedWith("jakarta.persistence.Table")
+		.should()
+		.resideInAnyPackage("..internal.domain..")
+		.because("JPA table mappings belong to domain entities in internal.domain");
+
+	@ArchTest
 	static final ArchRule controllers_must_not_be_transactional = noClasses().that()
 		.resideInAnyPackage("..web..")
 		.and()
