@@ -52,3 +52,10 @@ Use the OWASP Secure Agent Playbook (pinned by commit SHA in the skill/report) a
 - `security-owasp-code-review` → OWASP Top 10 code/web review (backend + Angular).
 - `security-owasp-sca-secrets` → SCA CVE + secrets scan (Maven/pnpm/CI/config).
 - `security-owasp-mcp-agent` → MCP server review + agent security audit (only when MCP/agent surface applies).
+
+## DAST local (OWASP ZAP)
+
+- On-demand local DAST (no CI/prod gate): `docs/security/dast-zap.md`.
+- Modes: baseline (passive), API scan (OpenAPI, with/without JWT auth), full scan (active, local only).
+- Full scan uses disposable Postgres (`infra/docker-compose.zap.yml`, port 5433) to avoid polluting dev DB.
+- Reports: `.zap-reports/` (gitignored). Run only against local/test environments.
