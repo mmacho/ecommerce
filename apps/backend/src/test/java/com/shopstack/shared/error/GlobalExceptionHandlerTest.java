@@ -15,6 +15,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.core.MethodParameter;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.mock.http.MockHttpInputMessage;
@@ -207,6 +208,29 @@ class GlobalExceptionHandlerTest {
 
 		assertThat(meterRegistry.counter("shopstack.security.webhook.invalid", "reason", "invalid_signature").count())
 			.isEqualTo(1.0);
+	}
+
+	@Test
+	void handleInvalidPropertyReference_returnsBadRequest() {
+		when(request.getRequestURI()).thenReturn("/api/products");
+		PropertyReferenceException ex = mock(PropertyReferenceException.class);
+
+		ProblemDetail problem = handler.handleInvalidPropertyReference(ex, request);
+
+		assertThat(problem.getStatus()).isEqualTo(400);
+		assertThat(problem.getTitle()).isEqualTo("Invalid request parameter");
+		assertThat(problem.getProperties()).containsEntry("code", "invalid-parameter");
+	}
+
+	@Test
+	void handleIllegalArgument_returnsBadRequest() {
+		when(request.getRequestURI()).thenReturn("/api/products");
+
+		ProblemDetail problem = handler.handleIllegalArgument(new IllegalArgumentException("bad sort"), request);
+
+		assertThat(problem.getStatus()).isEqualTo(400);
+		assertThat(problem.getTitle()).isEqualTo("Invalid request parameter");
+		assertThat(problem.getProperties()).containsEntry("code", "invalid-parameter");
 	}
 
 }

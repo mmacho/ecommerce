@@ -39,8 +39,9 @@ async function getToken() {
     throw new Error(`Token request failed (${res.status}). Start backend with SHOPSTACK_E2E_AUTH_ENABLED=true and SEED_DEMO_DATA=true. URL: ${tokenUrl}`);
   }
   const body = await res.json();
-  if (!body.accessToken) throw new Error('Token response missing accessToken');
-  return body.accessToken;
+  const token = body.accessToken || body.token;
+  if (!token) throw new Error('Token response missing accessToken/token');
+  return token;
 }
 
 const dockerArgs = ['run', '--rm', '-t', '-v', `${reportsDir}:/zap/wrk/:rw`, 'ghcr.io/zaproxy/zaproxy:stable'];

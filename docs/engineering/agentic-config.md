@@ -22,6 +22,8 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - Pull request text/evidence/rollback: `workflow-create-pull-request`
 - Turn one convention into deterministic guardrail: `workflow-create-rule`
 - Audit/enforce conventions & patterns: `workflow-deterministify`
+- Fix PR/CI failures (watch logs, minimal fix, verify, re-watch): `workflow-fix-ci`
+- Clean session handoff (verify/PR/CI/worktrees/backlog): `workflow-landing-plane`
 - Architecture diagrams/one-page visual summaries: `workflow-architecture-diagrams`
 - Frontend Angular/UI: `frontend-angular-feature`
 - Frontend unit/component tests (Vitest): `frontend-unit-testing`
@@ -135,7 +137,7 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - If CI fails, inspect logs (`gh run view --log-failed <run-id>`), fix root cause, rerun `pnpm verify`, then push.
 - For production/runtime bugs, reproduce locally first when feasible (same env vars/profile/token shape/request path) before guessing; once the root cause is clear, add a regression test and rerun the gate.
 - Do not bump GitHub Actions major versions manually from ad-hoc API lookups during a feature PR. Prefer Dependabot PRs for routine action bumps; if a manual bump is required (e.g. Node runtime deprecation), pick the minimal compatible version, pin by full SHA, review release notes, and run CI.
-- Commits: use `workflow-git-commit` (Conventional Commit + Co-Authored-By when an agent participated). PRs: use `workflow-create-pull-request` (evidence/verification/rollback). Execute work one phase at a time with `workflow-implement-plan-phase` (OpenSpec `tasks.md` first).
+- Commits: use `workflow-git-commit` (Conventional Commit + Co-Authored-By when an agent participated). PRs: use `workflow-create-pull-request` (evidence/verification/rollback). Execute work one phase at a time with `workflow-implement-plan-phase` (OpenSpec `tasks.md` first). Fix red PR checks with `workflow-fix-ci`; close sessions with `workflow-landing-plane`.
 
 ### PR CI loop (deterministic)
 
