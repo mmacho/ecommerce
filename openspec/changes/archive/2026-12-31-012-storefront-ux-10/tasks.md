@@ -44,4 +44,4 @@
 - [x] `pnpm e2e` (con backend/DB levantados, Chrome local via `PLAYWRIGHT_CHANNEL=chrome`) — 17 passed, 2 skipped (visual snapshots gated).
 - [x] `pnpm verify` (exit 0) — gate completo verde
 - [x] Registrar ADR: `docs/adr/0017-storefront-design-system-and-ux-verification.md`
-- [ ] Archivar el change cuando escenarios y tareas estén verificados (pendiente decisión de archivar / generar baselines visuales).
+- [x] Archivar el change cuando escenarios y tareas están verificados (spec promovida a openspec/specs/storefront-ux; change movido a openspec/changes/archive/).
