@@ -9,7 +9,8 @@ This repo uses multiple agent surfaces. Keep them consistent and route detail by
 - `.agents/skills/*/SKILL.md`: reusable workflows (progressive disclosure). Index: `.agents/skills/README.md`.
 - `openspec/`: change proposals/specs/design/tasks/archive (spec-first workflow).
 - `docs/adr/`: architectural decisions.
-- `.github/workflows/`: CI/security gates (backend/frontend/e2e/CodeQL/Gitleaks/SBOM+Trivy).
+- `.github/workflows/`: CI/security gates (backend/frontend/e2e/CodeQL/Gitleaks/SBOM+Trivy/pnpm-audit/dependency-review).
+- `docs/security/`: security runbook, OWASP agentic review reports, local DAST (ZAP) guide.
 - `REVIEW.md`: PR/agent review checklist.
 - `evals/agentic/`: lightweight golden-task eval pack (rubric-based regression data).
 
@@ -175,6 +176,13 @@ Project decision (ShopStack): **MCP for agent queries + CI/CLI for analysis**.
 - Deterministic smoke check: `node scripts/check-agentic-config.mjs` (config/docs/gitignore/golden-pack invariants). Runs in `pnpm verify` and in `ci-agentic.yml` when agentic config/docs/evals change.
 - Golden tasks: `evals/agentic/golden-tasks.json` (representative tasks + pass/fail rubrics). Use for regression when changing AGENTS/skills/MCP config; convert real failures into deterministic guardrails (test/script/rule), not prompt bloat.
 - Scope rule: keep evals small and signal-rich; avoid LLM-judge/benchmark infrastructure unless a real repeated failure justifies it.
+
+## Behavior harness (critical flows)
+
+- Pattern (Fowler/Jain): independent oracle (OpenSpec/contract/examples) + executable sensor (test/gate) + no gate weakening.
+- For critical flows (auth, cart/checkout, payments/webhooks, MCP), add real-chain `*IT` (HTTP + security + DB/Testcontainers) with happy path + negative matrix (`400/401/403/404/409/412/428` as applicable).
+- Do not let the implementing agent redefine the oracle to fit the code; spec/expectation changes require explicit justification.
+- Active F1: `openspec/changes/2027-01-02-014-behavior-harness-cart-checkout/` (Cart/Checkout first, Auth/session next).
 
 ## Chrome DevTools MCP (browser debugging)
 - MCP: chrome-devtools-mcp (`npx -y chrome-devtools-mcp@latest`), configured per-project in opencode.json and .codex/config.toml (do not install globally unless requested).

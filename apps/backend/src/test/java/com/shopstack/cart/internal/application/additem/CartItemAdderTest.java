@@ -44,7 +44,7 @@ class CartItemAdderTest {
 	void add_createsCartAndAddsLine() {
 
 		when(catalog.getProduct(ProductSnapshotMother.PRODUCT_ID)).thenReturn(ProductSnapshotMother.keyboard(10));
-		when(carts.findByUserId(CartMother.DEFAULT_USER_ID)).thenReturn(Optional.empty());
+		when(carts.findByUserIdForMutation(CartMother.DEFAULT_USER_ID)).thenReturn(Optional.empty());
 		when(carts.save(any(Cart.class))).thenAnswer(inv -> inv.getArgument(0));
 
 		Cart cart = useCase.add(CartMother.DEFAULT_USER_ID, ProductSnapshotMother.PRODUCT_ID, 2);

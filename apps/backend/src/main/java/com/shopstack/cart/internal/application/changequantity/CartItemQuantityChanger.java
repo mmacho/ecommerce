@@ -25,7 +25,7 @@ public class CartItemQuantityChanger {
 		if (quantity < 0) {
 			throw new ApiException.BadRequest("Quantity must be zero or positive.");
 		}
-		Cart cart = repository.findByUserId(userId)
+		Cart cart = repository.findByUserIdForMutation(userId)
 			.orElseThrow(() -> new ApiException.NotFound("Cart for user %s not found".formatted(userId)));
 		if (!expectedVersion.equals(cart.getVersion())) {
 			throw new ApiException.PreconditionFailed(
@@ -39,6 +39,7 @@ public class CartItemQuantityChanger {
 			}
 		}
 		cart.changeQuantity(productId, quantity);
+		repository.flush();
 		return cart;
 	}
 

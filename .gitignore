@@ -62,3 +62,7 @@ openspec/.cache/
 
 # Devcontainer local secrets
 .devcontainer/devcontainer.env
+
+# ZAP DAST reports (local)
+.zap-reports/
+
