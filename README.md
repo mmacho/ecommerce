@@ -19,7 +19,7 @@ El objetivo no es solo que funcione: es que puedas **defender técnicamente cada
 | Lenguaje backend | Java 25 (records, pattern matching, sealed interfaces, virtual threads) |
 | Backend | Spring Boot 4.2.1 · Spring Framework 7 · Spring Modulith 2.2.0 · Spring Security 7 |
 | Persistencia | Spring Data JPA · Hibernate 7 · Flyway · PostgreSQL 17 |
-| API | springdoc-openapi 3.3.0 · RFC 9457 `ProblemDetail` |
+| API | springdoc-openapi 3.3.1 · RFC 9457 `ProblemDetail` · MCP server (Spring AI, opcional) |
 | Frontend | Angular 22.3 · TypeScript 6 · standalone · signals · `httpResource` · Signal Forms |
 | Tests | JUnit 5 · Testcontainers 2 · Awaitility · Vitest · Playwright 1.66 |
 | Workspace JS | pnpm 12 · Node 24 |
@@ -32,8 +32,9 @@ El objetivo no es solo que funcione: es que puedas **defender técnicamente cada
 | Frontend | [Vercel](https://vercel.com) | https://ecommerce-nine-rho-59.vercel.app/catalog |
 | Backend API / Swagger | [Render](https://render.com) | https://shopstack-backend-5dkw.onrender.com/swagger-ui/index.html |
 | Base de datos | [Neon](https://neon.tech) (PostgreSQL) | Gestionada (cloud) |
+| Identidad (IdP OIDC) | [Logto](https://logto.io) | Gestionado (OIDC; BFF del backend) |
 
-> Stack de despliegue: **Vercel** (frontend) + **Neon** (PostgreSQL) + **Render** (backend). Todas con planes gratuitos/open-source friendly.
+> Stack de despliegue: **Vercel** (frontend) + **Neon** (PostgreSQL) + **Render** (backend) + **Logto** (IdP OIDC para login BFF). Planes gratuitos/open-source friendly.
 
 ## Arquitectura
 
@@ -42,7 +43,8 @@ flowchart LR
   subgraph Browser
     A[Angular 22 SPA]
   end
-  A -->|REST / JWT| API[Spring Boot 4]
+  A -->|REST + cookie sesión BFF| API[Spring Boot 4]
+  API <-->|OIDC| LOGTO[(Logto IdP)]
   subgraph API[Monolito modular - Spring Modulith]
     ID[identity]
     CA[catalog]
@@ -62,8 +64,9 @@ flowchart LR
 ```
 
 - **Monolito modular**, no microservicios: transacciones locales, un despliegue, límites verificados por bytecode.
-- Comunicación entre módulos por **API pública** o **eventos de dominio** con **Transactional Outbox** (`event_publication`). Entrega *at-least-once* -> consumidores **idempotentes**.
-- **Stock con `@Version`**: dos checkouts simultáneos por la última unidad -> exactamente uno gana, el otro recibe conflicto controlado.
+- **Frontend SPA (Angular)** con backend **BFF**: la sesión de navegador viaja en cookie `HttpOnly` (servidor), con protección CSRF para mutaciones; el JWT no se expone al navegador (se reserva para M2M/MCP/resource server).
+- Comunicación entre módulos por **API pública** o **eventos de dominio** con **Transactional Outbox** (`event_publication` en schema `events`). Entrega *at-least-once* -> consumidores **idempotentes**.
+- **Concurrencia optimista**: todas las entidades de negocio extienden `BaseEntity` (`@Version` + auditoría). Stock/checkout usan `@Version`: dos compras simultáneas por la última unidad -> exactamente una gana, la otra recibe conflicto controlado.
 
 ## Módulos
 
@@ -95,13 +98,18 @@ flowchart LR
 │   ├── backend/            # Spring Boot + Modulith + Maven Wrapper
 │   └── frontend/           # Angular 22
 ├── e2e/                    # Playwright (POM + fixtures)
+├── gatling-tests/          # smoke de carga/perf (Gatling, opcional)
+├── evals/                  # golden tasks / evals agénticas (rubric)
 ├── openspec/               # specs, proposal, design, tasks, archivo
-├── docs/adr/               # decisiones arquitectónicas con trade-offs
+├── docs/                  # ADRs, security reviews/runbook, engineering
 ├── infra/                  # docker-compose, Dockerfile, guía de despliegue
+├── config/                 # configuración compartida (p. ej. Checkstyle)
 ├── .agents/skills/         # skills portables (Agent Skills)
-├── .github/workflows/      # CI backend / frontend / e2e / seguridad
-├── scripts/                # verify-all, drift OpenAPI, guards
+├── .devcontainer/          # entorno reproducible (Dev Container)
+├── .github/workflows/      # CI backend/frontend/e2e/agéntica/seguridad
+├── scripts/                # verify-all, drift OpenAPI, guards, PR watch
 ├── AGENTS.md               # reglas para cualquier agente
+├── REVIEW.md               # checklist de revisión PR/agente
 ├── opencode.json           # config OpenCode
 └── .codex/config.toml      # config Codex CLI
 ```
@@ -210,7 +218,7 @@ Cada `design.md`/ADR documenta **alternativas descartadas y trade-offs** para qu
 
 ### Incorporaciones (Codely Agent Harness adaptado a ShopStack)
 
-Se incorporaron patrones del [Agent Harness de Codely](https://github.com/CodelyTV/agent-harness) (referente en la comunidad), adaptados a las convenciones y toolchain de este repo (sin sustituir OpenSpec ni los gates existentes):
+Se incorporaron patrones del [Agent Harness de Codely](https://github.com/CodelyTV/agent-harness) (referente en la comunidad), adaptados a las convenciones y toolchain de este repo (sin sustituir OpenSpec ni los gates existentes). Parte de estas prácticas ya se han ejecutado/materializado en el repo (skills/workflows, checks de skills/config agéntica y CI agéntica), no solo documentado:
 
 - **`workflow-git-commit`**: commits con Conventional Commits + body cuando aporta contexto + trailer `Co-Authored-By` (herramienta/modelo/versión/esfuerzo) para trazabilidad/analítica; sin incluir cambios no relacionados.
 - **`workflow-create-rule`**: convierte una corrección/convenio repetido en regla determinista (lint/test/script/check) o en doc mínimo cuando no es automatizable (exacto o nada).
@@ -220,18 +228,18 @@ Se incorporaron patrones del [Agent Harness de Codely](https://github.com/Codely
 - **`workflow-create-pull-request`**: PRs con resumen, evidencia (before/after, diagrama o request/response cuando aplica), verificación honesta (comandos reales + lo no comprobado) y riesgo/rollback/deploy steps.
 - **Plantillas/review agéntico**: `.github/pull_request_template.md` y `REVIEW.md` actualizados con evidencia/rollback/verificación honesta; golden tasks AG-010/AG-011 para commit co-author y ejecución de una fase OpenSpec.
 
-## Seguridad ag?ntica (OWASP)
+## Seguridad agéntica (OWASP)
 
-Se incorpor? un flujo ag?ntico y reproducible de revisi?n de seguridad basado en [OWASP Secure Agent Playbook](https://github.com/OWASP/secure-agent-playbook) (pineado por commit SHA), adaptado al contexto de ShopStack:
+Se incorporó un flujo agéntico y reproducible de revisión de seguridad basado en [OWASP Secure Agent Playbook](https://github.com/OWASP/secure-agent-playbook) (pineado por commit SHA), adaptado al contexto de ShopStack:
 
 - **Playbook OWASP pineado** (`OWASP/secure-agent-playbook@65d4efd2cd0b081d52101e9708792b944e4ddebb`) como procedimiento de referencia (no plugin acoplado).
 - **Skills wrapper de ShopStack** en `.agents/skills/security-owasp-*`: `security-owasp-api-review` (API Top 10), `security-owasp-code-review` (Top 10 code/web), `security-owasp-sca-secrets` (SCA CVE + secrets), `security-owasp-mcp-agent` (MCP/agent tooling).
 - **Plantilla de evidencia** en `docs/security/reviews/TEMPLATE-owasp-agentic-review.md` (SHA repo/playbook, alcance, comandos, hallazgos CWE/OWASP/OpenCRE, evidencia, confianza, limitaciones). Regla: sin evidencia no se confirma.
-- **Runbook** actualizado (`docs/security/runbook.md`) con disparadores (auth/pagos/webhooks/MCP/deps/config), flujo de ejecuci?n y mapeo skill/play.
+- **Runbook** actualizado (`docs/security/runbook.md`) con disparadores (auth/pagos/webhooks/MCP/deps/config), flujo de ejecución y mapeo skill/play.
 - **OpenSpec** del cambio: `openspec/changes/2026-12-31-013-owasp-agentic-security/` (proposal/spec/design/tasks).
-- **Pilotos iniciales** en `docs/security/reviews/` (SCA+secrets, API identity/orders/payments, MCP/agent) para calibrar ruido antes de hacerlo pol?tica.
+- **Pilotos iniciales** en `docs/security/reviews/` (SCA+secrets, API identity/orders/payments, MCP/agent) para calibrar ruido antes de hacerlo política.
 
-Los gates deterministas (`pnpm verify`, SpotBugs/FindSecBugs, PMD, tests, Modulith, OpenAPI drift) siguen siendo la verdad de regresi?n; las reviews OWASP ag?nticas los complementan con evidencia.
+Los gates deterministas (`pnpm verify`, SpotBugs/FindSecBugs, PMD, tests, Modulith, OpenAPI drift) siguen siendo la verdad de regresión; las reviews OWASP agénticas los complementan con evidencia.
 
 
 ## Testing
@@ -284,178 +292,189 @@ Los gates deterministas (`pnpm verify`, SpotBugs/FindSecBugs, PMD, tests, Moduli
 
 ## Modelo de datos (PostgreSQL)
 
-> Esquema actual (Flyway V1-V7, schema `public`). Las entidades de negocio extienden `BaseEntity` (campos de auditoría `created_at/updated_at/created_by/updated_by` + `version` para bloqueo optimista).
+> Esquema actual **schema-per-module** (Flyway): migraciones legacy V1-V9 en `db/migration/__root/`, V10 crea/mueve a schemas de módulo, V11 elimina FKs cross-módulo, y `db/migration/orders/V1__partition_orders.sql` particiona pedidos. Todas las entidades de negocio extienden `BaseEntity` (`created_at/updated_at/created_by/updated_by` + `version` para bloqueo optimista).
 
-### public.cart_items
+- **Schemas:** `identity`, `catalog`, `cart`, `orders`, `payments`, `notifications` + `events` (outbox Modulith).
+- **FKs intra-módulo:** se mantienen (`cart.cart_items -> cart.carts`, `catalog.products -> catalog.categories`, `orders.order_items -> orders.orders`).
+- **Referencias cross-módulo:** solo UUIDs validados por API/aplicación (sin FK DB), p. ej. `carts.user_id`, `cart_items.product_id`, `orders.user_id`, `notifications.user_id/order_id`, `payment_intents.order_id/user_id`.
+- **Particionado (PoC):** `orders.orders` y `orders.order_items` están particionadas por mes (`partition_date` / `order_partition_date`, derivada de UUIDv7).
 
-| Column | Type | Nullable | Key | References |
+### identity.users
+
+| Column | Type | Nullable | Key | Notes |
+| --- | --- | --- | --- | --- |
+| id | uuid | no | PK | UUIDv7 |
+| email | varchar(200) | no | unique |  |
+| password_hash | varchar(100) | yes |  | nullable para usuarios de IdP externo |
+| display_name | varchar(120) | no |  |  |
+| role | varchar(20) | no |  | `USER`/`ADMIN` |
+| external_issuer | varchar(300) | yes | unique (issuer,subject) | IdP OIDC (Logto) |
+| external_subject | varchar(300) | yes | unique (issuer,subject) | subject estable por issuer |
+| version | bigint | no |  | optimistic lock |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
+| created_by | uuid | yes |  |  |
+| updated_by | uuid | yes |  |  |
+
+### identity.web_sessions
+
+| Column | Type | Nullable | Key | Notes |
+| --- | --- | --- | --- | --- |
+| id | uuid | no | PK | cookie opaco (BFF) |
+| user_id | uuid | no | index | referencia a `identity.users` (app) |
+| expires_at | timestamptz | no | index | expiración absoluta |
+| revoked_at | timestamptz | yes |  | logout/revocación |
+| last_seen_at | timestamptz | no |  |  |
+| ip_address | varchar(64) | yes |  |  |
+| user_agent | varchar(512) | yes |  |  |
+| version | bigint | no |  | optimistic lock |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
+| created_by | uuid | yes |  |  |
+| updated_by | uuid | yes |  |  |
+
+### catalog.categories
+
+| Column | Type | Nullable | Key | Notes |
 | --- | --- | --- | --- | --- |
 | id | uuid | no | PK |  |
-| cart_id | uuid | no | FK | public.carts.id |
-| product_id | uuid | no | FK | public.products.id |
-| product_name | character varying(160) | no |  |  |
+| slug | varchar(80) | no | unique |  |
+| name | varchar(120) | no |  |  |
+| version | bigint | no |  |  |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
+| created_by | uuid | yes |  |  |
+| updated_by | uuid | yes |  |  |
+
+### catalog.products
+
+| Column | Type | Nullable | Key | Notes |
+| --- | --- | --- | --- | --- |
+| id | uuid | no | PK |  |
+| name | varchar(160) | no |  |  |
+| slug | varchar(180) | no | unique |  |
+| description | varchar(2000) | no |  |  |
+| price | numeric(12,2) | no |  | > 0 |
+| stock | integer | no |  | >= 0, `@Version` en checkout |
+| category_id | uuid | no | FK | `catalog.categories.id` |
+| active | boolean | no |  |  |
+| version | bigint | no |  | optimistic lock |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
+| created_by | uuid | yes |  |  |
+| updated_by | uuid | yes |  |  |
+
+### cart.carts
+
+| Column | Type | Nullable | Key | Notes |
+| --- | --- | --- | --- | --- |
+| id | uuid | no | PK |  |
+| user_id | uuid | no | unique | referencia a usuario (app/API; sin FK cross-módulo) |
+| version | bigint | no |  |  |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
+| created_by | uuid | yes |  |  |
+| updated_by | uuid | yes |  |  |
+
+### cart.cart_items
+
+| Column | Type | Nullable | Key | Notes |
+| --- | --- | --- | --- | --- |
+| id | uuid | no | PK |  |
+| cart_id | uuid | no | FK | `cart.carts.id` |
+| product_id | uuid | no |  | referencia a producto (app/API; sin FK cross-módulo) |
+| product_name | varchar(160) | no |  | snapshot |
+| unit_price | numeric(12,2) | no |  | snapshot |
+| quantity | integer | no |  | > 0 |
+| version | bigint | no |  |  |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
+| created_by | uuid | yes |  |  |
+| updated_by | uuid | yes |  |  |
+
+### orders.orders (particionada por mes)
+
+| Column | Type | Nullable | Key | Notes |
+| --- | --- | --- | --- | --- |
+| id | uuid | no | PK (id, partition_date) | UUIDv7 |
+| partition_date | date | no | PK/index | derivada de UUIDv7 |
+| user_id | uuid | no | index | referencia a usuario (app/API; sin FK cross-módulo) |
+| customer_email | varchar(200) | no |  |  |
+| status | varchar(30) | no | index |  |
+| total | numeric(12,2) | no |  |  |
+| payment_intent_id | uuid | yes | unique (con partition_date) |  |
+| idempotency_key | varchar(120) | no | unique (con partition_date) |  |
+| failure_reason | varchar(300) | yes |  |  |
+| version | bigint | no |  | optimistic lock |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
+| created_by | uuid | yes |  |  |
+| updated_by | uuid | yes |  |  |
+
+### orders.order_items (particionada por mes)
+
+| Column | Type | Nullable | Key | Notes |
+| --- | --- | --- | --- | --- |
+| id | uuid | no | PK (id, order_partition_date) |  |
+| order_partition_date | date | no | PK/index | alineada con la partición del pedido |
+| order_id | uuid | no | FK | `orders.orders(id, partition_date)` |
+| product_id | uuid | no |  | referencia a producto (app/API) |
+| product_name | varchar(160) | no |  | snapshot |
+| quantity | integer | no |  | > 0 |
 | unit_price | numeric(12,2) | no |  |  |
-| quantity | integer | no |  |  |
 | version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
 | created_by | uuid | yes |  |  |
 | updated_by | uuid | yes |  |  |
 
-### public.carts
+### payments.payment_intents
 
-| Column | Type | Nullable | Key | References |
+| Column | Type | Nullable | Key | Notes |
 | --- | --- | --- | --- | --- |
 | id | uuid | no | PK |  |
-| user_id | uuid | no | FK, unique | public.users.id |
+| order_id | uuid | no |  | referencia a pedido (app/API) |
+| user_id | uuid | no |  | referencia a usuario (app/API) |
+| customer_email | varchar(200) | no |  |  |
+| amount | numeric(12,2) | no |  | > 0 |
+| currency | varchar(3) | no |  |  |
+| status | varchar(20) | no |  |  |
+| provider_reference | varchar(120) | yes |  |  |
+| failure_reason | varchar(300) | yes |  |  |
+| idempotency_key | varchar(120) | no | unique |  |
 | version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
+| created_at | timestamptz | no |  |  |
+| updated_at | timestamptz | no |  |  |
 | created_by | uuid | yes |  |  |
 | updated_by | uuid | yes |  |  |
 
-### public.categories
+### notifications.notifications
 
-| Column | Type | Nullable | Key | References |
+| Column | Type | Nullable | Key | Notes |
 | --- | --- | --- | --- | --- |
 | id | uuid | no | PK |  |
-| slug | character varying(80) | no | unique |  |
-| name | character varying(120) | no |  |  |
+| user_id | uuid | no |  | referencia a usuario (app/API) |
+| order_id | uuid | yes |  | referencia a pedido (app/API) |
+| type | varchar(30) | no |  |  |
+| subject | varchar(200) | no |  |  |
+| body | varchar(1000) | no |  |  |
+| read | boolean | no |  |  |
+| created_at | timestamptz | no |  |  |
 | version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
+| updated_at | timestamptz | no |  |  |
 | created_by | uuid | yes |  |  |
 | updated_by | uuid | yes |  |  |
 
-### public.event_publication
+### events.event_publication (outbox Modulith)
 
-| Column | Type | Nullable | Key | References |
+| Column | Type | Nullable | Key | Notes |
 | --- | --- | --- | --- | --- |
 | id | uuid | no | PK |  |
 | listener_id | text | no |  |  |
 | event_type | text | no |  |  |
 | serialized_event | text | no |  |  |
-| publication_date | timestamp with time zone | no |  |  |
-| completion_date | timestamp with time zone | yes |  |  |
+| publication_date | timestamptz | no |  |  |
+| completion_date | timestamptz | yes | index |  |
 | status | text | yes |  |  |
 | completion_attempts | integer | yes |  |  |
-| last_resubmission_date | timestamp with time zone | yes |  |  |
-
-### public.flyway_schema_history
-
-| Column | Type | Nullable | Key | References |
-| --- | --- | --- | --- | --- |
-| installed_rank | integer | no | PK |  |
-| version | character varying(50) | yes |  |  |
-| description | character varying(200) | no |  |  |
-| type | character varying(20) | no |  |  |
-| script | character varying(1000) | no |  |  |
-| checksum | integer | yes |  |  |
-| installed_by | character varying(100) | no |  |  |
-| installed_on | timestamp without time zone | no |  |  |
-| execution_time | integer | no |  |  |
-| success | boolean | no |  |  |
-
-### public.notifications
-
-| Column | Type | Nullable | Key | References |
-| --- | --- | --- | --- | --- |
-| id | uuid | no | PK |  |
-| user_id | uuid | no |  |  |
-| order_id | uuid | yes |  |  |
-| type | character varying(30) | no |  |  |
-| subject | character varying(200) | no |  |  |
-| body | character varying(1000) | no |  |  |
-| read | boolean | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| version | bigint | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
-| created_by | uuid | yes |  |  |
-| updated_by | uuid | yes |  |  |
-
-### public.order_items
-
-| Column | Type | Nullable | Key | References |
-| --- | --- | --- | --- | --- |
-| id | uuid | no | PK |  |
-| order_id | uuid | no | FK | public.orders.id |
-| product_id | uuid | no |  |  |
-| product_name | character varying(160) | no |  |  |
-| quantity | integer | no |  |  |
-| unit_price | numeric(12,2) | no |  |  |
-| version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
-| created_by | uuid | yes |  |  |
-| updated_by | uuid | yes |  |  |
-
-### public.orders
-
-| Column | Type | Nullable | Key | References |
-| --- | --- | --- | --- | --- |
-| id | uuid | no | PK |  |
-| user_id | uuid | no | FK | public.users.id |
-| customer_email | character varying(200) | no |  |  |
-| status | character varying(30) | no |  |  |
-| total | numeric(12,2) | no |  |  |
-| payment_intent_id | uuid | yes | unique |  |
-| idempotency_key | character varying(120) | no | unique |  |
-| failure_reason | character varying(300) | yes |  |  |
-| version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
-| created_by | uuid | yes |  |  |
-| updated_by | uuid | yes |  |  |
-
-### public.payment_intents
-
-| Column | Type | Nullable | Key | References |
-| --- | --- | --- | --- | --- |
-| id | uuid | no | PK |  |
-| order_id | uuid | no |  |  |
-| user_id | uuid | no |  |  |
-| customer_email | character varying(200) | no |  |  |
-| amount | numeric(12,2) | no |  |  |
-| currency | character varying(3) | no |  |  |
-| status | character varying(20) | no |  |  |
-| provider_reference | character varying(120) | yes |  |  |
-| failure_reason | character varying(300) | yes |  |  |
-| idempotency_key | character varying(120) | no | unique |  |
-| version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
-| created_by | uuid | yes |  |  |
-| updated_by | uuid | yes |  |  |
-
-### public.products
-
-| Column | Type | Nullable | Key | References |
-| --- | --- | --- | --- | --- |
-| id | uuid | no | PK |  |
-| name | character varying(160) | no |  |  |
-| slug | character varying(180) | no | unique |  |
-| description | character varying(2000) | no |  |  |
-| price | numeric(12,2) | no |  |  |
-| stock | integer | no |  |  |
-| category_id | uuid | no | FK | public.categories.id |
-| active | boolean | no |  |  |
-| version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
-| created_by | uuid | yes |  |  |
-| updated_by | uuid | yes |  |  |
-
-### public.users
-
-| Column | Type | Nullable | Key | References |
-| --- | --- | --- | --- | --- |
-| id | uuid | no | PK |  |
-| email | character varying(200) | no | unique |  |
-| password_hash | character varying(100) | no |  |  |
-| display_name | character varying(120) | no |  |  |
-| role | character varying(20) | no |  |  |
-| version | bigint | no |  |  |
-| created_at | timestamp with time zone | no |  |  |
-| updated_at | timestamp with time zone | no |  |  |
-| created_by | uuid | yes |  |  |
-| updated_by | uuid | yes |  |  |
+| last_resubmission_date | timestamptz | yes |  |  |

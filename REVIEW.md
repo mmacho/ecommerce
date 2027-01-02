@@ -41,6 +41,6 @@ Use this checklist for human/agent PR review. Source of truth: `AGENTS.md` (and 
 
 ## Docs / agentic config
 - [ ] ADR added for non-trivial architectural decision.
-- [ ] README/AGENTS/skills updated only when needed (no duplication).
+- [ ] Project docs updated when reality changes (README, infra/DEPLOYMENT.md, .env.example, AGENTS/skills/runbooks/ADRs as applicable); no duplication/stale docs.
 - [ ] If agentic config changed, keep OpenCode/Codex/AGENTS/skills consistent.
 - [ ] If AGENTS/skills/MCP/evals changed, record 1-2 reviewed golden tasks (`evals/agentic/golden-tasks.json`) with pass/fail.

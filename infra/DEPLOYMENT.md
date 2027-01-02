@@ -1,6 +1,6 @@
 # Despliegue - stack gratuito
 
-Objetivo: frontend en **Vercel**, backend JVM en un **tier gratuito** y **PostgreSQL gestionado gratuito**. Todo con secretos por entorno y sin costes.
+Objetivo: frontend en **Vercel**, backend JVM en un **tier gratuito**, **PostgreSQL gestionado gratuito** (Neon) e **IdP OIDC** (Logto) para el login BFF del navegador. Todo con secretos por entorno y sin costes.
 
 > Los proveedores cambian sus planes. Verifica cuotas y límites antes de desplegar; este documento explica el *cómo* y el *por qué*, no promete precios.
 
@@ -51,7 +51,7 @@ Si el puerto 5432 está ocupado, usa otro mapeo en `infra/docker-compose.yml` y 
 
 1. Crea una base PostgreSQL gratuita.
 2. Copia el **connection string** (con `sslmode=require` si el proveedor lo exige).
-3. El backend aplicará Flyway al arrancar; no ejecutes SQL a mano.
+3. El backend aplicará Flyway al arrancar (schema-per-module: `identity/catalog/cart/orders/payments/notifications` + `events`); no ejecutes SQL a mano.
 4. Para el pool, en tiers gratuitos usa pocas conexiones: `DB_POOL_SIZE=5` (Hikari máximo).
 
 Variables:
@@ -78,19 +78,39 @@ Luego copia el connection string de la base `shopstack` (tool `get_connection_st
 Construye desde `infra/backend.Dockerfile` (contexto: raíz del repo). Configura:
 
 ```text
+# Base
+DB_URL=jdbc:postgresql://<host>/<db>?sslmode=require
+DB_USER=<user>
+DB_PASSWORD=<password>
+DB_POOL_SIZE=5
+PORT=10000                 # Render lo inyecta; render.yaml fija 10000
+
+# Seguridad
 JWT_SECRET=<openssl rand -base64 48>
 PAYMENT_WEBHOOK_SECRET=<openssl rand -hex 24>
 CORS_ORIGINS=https://<tu-app>.vercel.app
+
+# Auth BFF navegador (Logto OIDC, confidential)
+BFF_ENABLED=true
+BFF_LOGTO_ISSUER=https://<tenant>.logto.app/oidc
+BFF_LOGTO_CLIENT_ID=<client-id>
+BFF_LOGTO_CLIENT_SECRET=<client-secret>
+BFF_LOGTO_REDIRECT_URI=https://<backend>/api/auth/bff/callback
+BFF_POST_LOGOUT_REDIRECT_URI=https://<tu-app>.vercel.app/
+BFF_COOKIE_SECURE=true
+
+# Mail / datos demo
 MAIL_HOST=<smtp opcional>
 MAIL_PORT=587
 EMAIL_ENABLED=false        # o true con proveedor SMTP
 SEED_DEMO_DATA=false       # NUNCA true en producción
-PORT=10000                 # Render lo inyecta; render.yaml fija 10000
 ```
 
 Notas:
 
 - Health check: `/actuator/health`.
+- El login web usa **BFF + cookie HttpOnly** con Logto (OIDC); el JWT se mantiene para M2M/MCP (no para sesión de navegador).
+- Configura en Logto la Redirect URI (`/api/auth/bff/callback`) y el Post-logout redirect al frontend.
 - El Dockerfile ya limita la memoria (`MaxRAMPercentage=75`, GC serial, C1-only) para 512 MB.
 - El tier gratuito suele dormir: el primer request puede tardar 10-30 s (cold start). El frontend muestra el estado de carga mientras tanto.
 - No uses `SEED_DEMO_DATA=true` en producción.
@@ -105,14 +125,15 @@ El repo incluye `infra/render.yaml`, un blueprint de Render que apunta al Docker
 
 ## 6 - Rol PostgreSQL de solo lectura (para el MCP `postgres`)
 
-El agente usa un rol sin permisos de escritura:
+El agente usa un rol sin permisos de escritura (schema-per-module):
 
 ```sql
 CREATE ROLE shopstack_readonly LOGIN PASSWORD '<password>';
 GRANT CONNECT ON DATABASE shopstack TO shopstack_readonly;
-GRANT USAGE ON SCHEMA public TO shopstack_readonly;
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO shopstack_readonly;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO shopstack_readonly;
+GRANT USAGE ON SCHEMA identity, catalog, cart, orders, payments, notifications, events TO shopstack_readonly;
+GRANT SELECT ON ALL TABLES IN SCHEMA identity, catalog, cart, orders, payments, notifications, events TO shopstack_readonly;
+ALTER DEFAULT PRIVILEGES IN SCHEMA identity, catalog, cart, orders, payments, notifications, events
+  GRANT SELECT ON TABLES TO shopstack_readonly;
 ```
 
 Exporta `PGPASSWORD` antes de abrir OpenCode/Codex (p. ej. `readonly` en local, o el password del rol readonly en entornos gestionados).
@@ -150,6 +171,7 @@ Opciones:
 ## 8 - Checklist de despliegue
 
 - [ ] `JWT_SECRET` y `PAYMENT_WEBHOOK_SECRET` aleatorios y guardados en el gestor de secretos.
+- [ ] Logto configurado (app OIDC confidential) y vars `BFF_*` cargadas (`ISSUER`, `CLIENT_ID`, `CLIENT_SECRET`, redirect URIs).
 - [ ] `SEED_DEMO_DATA=false`.
 - [ ] `CORS_ORIGINS` apunta al dominio real del frontend.
 - [ ] `DB_POOL_SIZE` pequeño en el tier gratuito.

@@ -98,7 +98,7 @@ cd apps/backend
 | Ejecutar una fase del plan/tasks | `workflow-implement-plan-phase` (1 fase, stop, sin commit automático) |
 | Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
 | Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
-| Revisi�n seguridad OWASP (API/code/SCA-secrets/MCP) | skills `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` + `docs/security/runbook.md` |
+| Revisi�n seguridad OWASP (API/code/SCA-secrets/MCP) | skills `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` + `docs/security/runbook.md` |
 | Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
 | Arquitectura de módulos/eventos | skill `backend-modular-architecture` (diseño + ArchUnit/Modulith) |
 | Frontend Angular | `apps/frontend/AGENTS.md` + skill `frontend-angular-feature` |
@@ -137,6 +137,7 @@ cd apps/backend
 - [ ] `pnpm verify` green (Spotless, Checkstyle, Modulith, JaCoCo, SpotBugs/PMD, tests, frontend lint/typecheck/build, OpenAPI drift).
 - [ ] Contract regenerated (`openapi.json` + `schema.d.ts`) if an endpoint changed.
 - [ ] `tasks.md` updated; ADR written for non-trivial decisions.
+- [ ] Project docs updated when reality changes (README, `infra/DEPLOYMENT.md`, `.env.example`, runbooks/ADRs as applicable): stack/versions, auth flow, DB schema/Flyway, deploy/env vars, commands, structure. No stale docs.
 - [ ] No secrets, no disabled rules, no skipped tests.
 
 ## Where to look
