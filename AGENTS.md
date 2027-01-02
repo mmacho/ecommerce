@@ -89,6 +89,8 @@ cd apps/backend
 ./mvnw -B -ntp test-compile spotless:check checkstyle:check verify
 ```
 
+SonarCloud (monorepo): `.github/workflows/sonar.yml` ejecuta scan en push/PR a `main` (backend JaCoCo + frontend LCOV). Secret en GitHub Actions: `SONAR_TOKEN`; proyecto `mmacho_ecommerce`.
+
 ## Task routing (index)
 
 | Si la tarea es... | Lee primero |

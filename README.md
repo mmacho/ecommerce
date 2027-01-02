@@ -246,6 +246,12 @@ Los gates deterministas (`pnpm verify`, SpotBugs/FindSecBugs, PMD, tests, Moduli
 | Vitest | componentes/servicios Angular |
 | Playwright | recorridos completos de usuario |
 
+## Calidad (SonarCloud)
+
+- Workflow: `.github/workflows/sonar.yml` (push a `main` + PR). Ejecuta build/tests con cobertura y lanza el scan monorepo.
+- Cobertura importada: backend JaCoCo (`apps/backend/target/site/jacoco/jacoco.xml`) y frontend LCOV (`apps/frontend/coverage/lcov.info`).
+- Secret de GitHub Actions: `SONAR_TOKEN` (no commiteado). Proyecto SonarCloud: `mmacho_ecommerce`.
+
 ## Flujo de un checkout
 
 1. `POST /api/orders` con `Idempotency-Key`: reserva stock (`@Version`), guarda el pedido y crea el payment intent en **una transacción**; publica `OrderCreatedEvent`.

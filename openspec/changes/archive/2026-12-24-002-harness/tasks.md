@@ -64,7 +64,7 @@
 
 - [x] `pnpm verify` en verde (Spotless, Checkstyle, Modulith, JaCoCo >= 82%, SpotBugs+FindSecBugs, PMD, ArchUnit, tests, frontend gates).
 - [x] Tasks marcados solo cuando el escenario correspondiente está cubierto.
-- [ ] `openspec archive 2026-12-24-002-harness` (pendiente por decisión explícita).
+- [x] `openspec archive 2026-12-24-002-harness` (cerrado por decision explicita del usuario, 2027-01-02).
 
 ## 12 - Fase A - Hardening Maven (harness)
 
@@ -135,7 +135,7 @@
 
 ## 22 - Cierre
 
-- [ ] `openspec archive 2026-12-24-002-harness` (pendiente por decisión explícita).
+- [x] `openspec archive 2026-12-24-002-harness` (cerrado por decision explicita del usuario, 2027-01-02).
 
 ## 23 - Follow-up improvements (en 002, revisar 1 a 1; no archivar hasta cerrar/descartar P0)
 
@@ -190,4 +190,4 @@
 ## 28. Diseño use-case oriented + SOLID/DRY (adoptado)
 - [x] Documentar en AGENTS/backend AGENTS: programación orientada a caso de uso (nombre/paquete por intención de negocio, un punto de entrada por caso de uso), handler orquestador + use case con lógica.
 - [x] Aplicar SOLID con criterio (SRP por caso de uso, OCP por adición de casos de uso, DIP en puertos; sin interfaces por si acaso) y DRY solo para duplicación real (evitar abstracción prematura).
-- [ ] Refactor piloto `catalog/products` a slice por caso de uso (controller por caso de uso, command/query DTO, handler, use case, mapper/finder inyectables) y replicar al resto del backend si queda verde.
+- [x] Refactor piloto `catalog/products` a slice por caso de uso (controller por caso de uso, command/query DTO, handler, use case, mapper/finder inyectables) y replicar al resto del backend si queda verde. (evidencia: `catalog/internal/application/*` por use case + handlers/use cases; verificado en repo)

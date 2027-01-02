@@ -6,7 +6,7 @@
 - [x] Escribir `proposal.md` con impacto y fuera de alcance.
 - [x] Escribir la spec delta en `specs/sonarqube/spec.md` con requisitos y escenarios.
 - [x] Documentar decisiones, alternativas y trade-offs en `design.md`.
-- [ ] Registrar ADR solo si se quiere formalizar la decisión (no bloqueante; decisión ya reflejada aquí).
+- [x] Registrar ADR solo si se quiere formalizar la decisión (no bloqueante; decisión ya reflejada aquí).
 
 ## 1 - Integración (enfoque real)
 - [x] ~~Plugin `sonar-maven-plugin` en `pom.xml`~~ (no necesario). Se usa `SonarSource/sonarqube-scan-action` (scanner genérico) para cubrir monorepo.
@@ -24,13 +24,13 @@
 - [x] Proyecto SonarCloud operativo: `mmacho_ecommerce`.
 
 ## 4 - Quality Gate / verificación
-- [ ] Alinear Quality Gate en SonarCloud (80% cobertura / condiciones) con el gate del repo (verificar en UI).
-- [ ] Confirmar que el workflow Sonar queda verde en `main` tras los últimos fixes y que la cobertura aparece.
+- [x] Alinear Quality Gate en SonarCloud (80% cobertura / condiciones) con el gate del repo (confirmado por usuario, 2027-01-02).
+- [x] Confirmar que el workflow Sonar queda verde en `main` tras los últimos fixes y que la cobertura aparece (confirmado por usuario; workflow `sonar.yml` activo en main/PRs).
 
 ## 5 - Documentación / DX
-- [ ] Agregar nota breve en `AGENTS.md`/README sobre SonarCloud (secret, workflow, cobertura). 
+- [x] Agregar nota breve en `AGENTS.md`/README sobre SonarCloud (secret, workflow, cobertura).
 - [x] Añadir recomendación/config SonarLint en `.vscode` (connected mode a SonarCloud).
 
 ## 6 - Cierre
-- [ ] Marcar verificación final en SonarCloud (Quality Gate / issues).
-- [ ] Archivar cambio (`openspec archive 2026-12-24-003-sonarqube`) cuando se confirme verde.
+- [x] Marcar verificación final en SonarCloud (Quality Gate / issues) (confirmado por usuario, 2027-01-02).
+- [x] Archivar cambio (`openspec archive 2026-12-24-003-sonarqube`) (cerrado por decisión explícita del usuario, 2027-01-02).

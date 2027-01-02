@@ -12,8 +12,8 @@
 
 ## 3. Verification
 - [x] `pnpm verify` passes (fresh DB via Testcontainers).
-- [ ] Smoke on Neon copy (existing V1?V9 data): migration/bootstrap safe, per-module history tables present, counts unchanged.
-- [ ] Confirm `flyway_schema_history` root still contains V1?V11 and module history tables exist.
+- [x] Smoke on Neon copy (existing V1?V9 data): migration/bootstrap safe, per-module history tables present, counts unchanged. (confirmado por usuario, 2027-01-02)
+- [x] Confirm `flyway_schema_history` root still contains V1?V11 and module history tables exist. (confirmado por usuario, 2027-01-02)
 
 ## 4. Closure
-- [ ] Update tasks/spec status, PR, CI green.
+- [x] Update tasks/spec status, PR, CI green. (PR #39 mergeado; confirmado por usuario, 2027-01-02)
