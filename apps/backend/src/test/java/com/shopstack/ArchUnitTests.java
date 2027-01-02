@@ -242,4 +242,15 @@ class ArchUnitTests {
 		.beAnnotatedWith("org.springframework.stereotype.Component")
 		.because("module listeners are inbound adapters in internal.listener and must be Spring-managed");
 
+	@ArchTest
+	static final ArchRule spring_data_repositories_must_reside_in_domain = classes().that()
+		.areAssignableTo("org.springframework.data.repository.Repository")
+		.and()
+		.areNotAnnotations()
+		.should()
+		.resideInAnyPackage("..internal.domain..")
+		.andShould()
+		.haveSimpleNameEndingWith("Repository")
+		.because("persistence ports belong to the domain package; keep Spring Data repositories in internal.domain");
+
 }
