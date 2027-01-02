@@ -127,6 +127,17 @@ class ArchUnitTests {
 		.should(declareLazyFetch())
 		.because("JPA to-one associations default to EAGER; use fetch = FetchType.LAZY to avoid accidental N+1/loads");
 
+	@ArchTest
+	static final ArchRule controllers_must_not_be_transactional = noClasses().that()
+		.resideInAnyPackage("..web..")
+		.and()
+		.haveSimpleNameEndingWith("Controller")
+		.should()
+		.beAnnotatedWith("org.springframework.transaction.annotation.Transactional")
+		.orShould()
+		.beAnnotatedWith("jakarta.transaction.Transactional")
+		.because("controllers are inbound adapters; transaction boundaries belong in use cases");
+
 	private static ArchCondition<JavaField> declareLazyFetch() {
 		return new ArchCondition<>("declare fetch = FetchType.LAZY") {
 			@Override
