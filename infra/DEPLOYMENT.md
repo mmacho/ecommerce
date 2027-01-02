@@ -103,6 +103,8 @@ El repo incluye `infra/render.yaml`, un blueprint de Render que apunta al Docker
 
 `CORS_ORIGINS` debe ser exactamente el origen del frontend (esquema + host + puerto), separado por comas si hay varios. El backend **falla al arrancar** si se configura `*` con credenciales.
 
+Nota: el frontend en producción consume `/api` en el mismo origen de Vercel (rewrite server-side a Render, ver `vercel.json`). Por eso el backend envía `Cross-Origin-Resource-Policy: same-origin`. Si en el futuro el navegador llama al backend Render directamente (cross-origin), revisar esta política (`same-site`/`cross-origin`) junto con CORS.
+
 ## 6 - Rol PostgreSQL de solo lectura (para el MCP `postgres`)
 
 El agente usa un rol sin permisos de escritura:
