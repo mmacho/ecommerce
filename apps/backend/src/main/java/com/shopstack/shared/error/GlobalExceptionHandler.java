@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -117,6 +118,22 @@ public class GlobalExceptionHandler {
 		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Type mismatch",
 				"Parameter '%s' has an invalid value.".formatted(ex.getName()), request);
 		problem.setProperty("code", "type-mismatch");
+		return problem;
+	}
+
+	@ExceptionHandler(PropertyReferenceException.class)
+	public ProblemDetail handleInvalidPropertyReference(PropertyReferenceException ex, HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Invalid request parameter",
+				"Invalid sort or filter property.", request);
+		problem.setProperty("code", "invalid-parameter");
+		return problem;
+	}
+
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ProblemDetail handleIllegalArgument(IllegalArgumentException ex, HttpServletRequest request) {
+		ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "Invalid request parameter",
+				"Request contains an invalid parameter.", request);
+		problem.setProperty("code", "invalid-parameter");
 		return problem;
 	}
 
