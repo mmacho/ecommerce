@@ -46,6 +46,14 @@ class LogoutBffSessionTest {
 		verify(sessions, never()).findById(any());
 	}
 
+	@Test
+	@DisplayName("ignores null or blank session id")
+	void blank() {
+		useCase.execute(null);
+		useCase.execute("   ");
+		verify(sessions, never()).findById(any());
+	}
+
 	private static void setId(Object target, UUID id) {
 		try {
 			Class<?> type = target.getClass();
