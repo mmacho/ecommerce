@@ -187,4 +187,26 @@ class ArchUnitTests {
 		.because(
 				"command/query handlers are application orchestrators: keep them in internal.application, validated, and Spring-managed");
 
+	@ArchTest
+	static final ArchRule module_listener_methods_must_follow_convention = methods().that()
+		.areAnnotatedWith("org.springframework.modulith.events.ApplicationModuleListener")
+		.should()
+		.beDeclaredInClassesThat()
+		.resideInAnyPackage("..internal.listener..")
+		.andShould()
+		.notBeAnnotatedWith("org.springframework.transaction.annotation.Transactional")
+		.andShould()
+		.notBeAnnotatedWith("jakarta.transaction.Transactional")
+		.because(
+				"module listeners are inbound adapters: keep them in internal.listener and let the use case own transactions");
+
+	@ArchTest
+	static final ArchRule module_listener_classes_must_be_components = classes().that()
+		.resideInAnyPackage("..internal.listener..")
+		.and()
+		.haveSimpleNameEndingWith("Listener")
+		.should()
+		.beAnnotatedWith("org.springframework.stereotype.Component")
+		.because("module listeners are inbound adapters in internal.listener and must be Spring-managed");
+
 }
