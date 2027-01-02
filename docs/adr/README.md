@@ -44,3 +44,5 @@ Un ADR por decisión arquitectónica relevante.
 | [0014](0014-versioned-mutation-concurrency-contract.md) | Aceptado | Contrato de concurrencia para mutaciones versionadas |
 | [0015](0015-agentic-and-ci-hardening-baseline.md) | Aceptado | Baseline de hardening agentic, MCP y CI |
 | [0016](0016-schema-per-module-database-segregation.md) | Aceptado | Segregación de BD por schema por módulo (Spring Modulith) |
+| [0017](0017-storefront-design-system-and-ux-verification.md) | Aceptado | Storefront design system y verificacion UX |
+| [0018](0018-multi-tenant-row-level-foundation.md) | Aceptado | Fundacion multi-tenant row-level (tenant + identity + contexto de seguridad) |
