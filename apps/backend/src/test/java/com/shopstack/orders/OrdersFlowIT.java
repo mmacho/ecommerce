@@ -310,7 +310,43 @@ class OrdersFlowIT extends BaseIT {
 		String other = register();
 		HttpResponse<String> response = get("/api/orders/" + orderId, other);
 
-		assertThat(response.statusCode()).isIn(403, 404);
+		// BOLA/no-existence-oracle: missing and foreign resources look the same.
+		assertEquals(404, response.statusCode(), response.body());
+	}
+
+	@Test
+	void cancelOrder_enforcesOwnershipPreconditionsAndState() throws Exception {
+		String owner = register();
+		String other = register();
+
+		HttpResponse<String> created = placeOrder(owner, UUID.randomUUID().toString(), APPROVED_PRODUCT, 1);
+		assertEquals(201, created.statusCode(), created.body());
+		String orderId = JsonPath.read(created.body(), "$.id");
+
+		HttpResponse<String> current = get("/api/orders/" + orderId, owner);
+		assertEquals(200, current.statusCode(), current.body());
+		String version = JsonPath.read(current.body(), "$.version").toString();
+
+		HttpResponse<String> otherCancel = cancelOrder(other, orderId, version);
+		assertEquals(404, otherCancel.statusCode(), otherCancel.body());
+
+		HttpResponse<String> missingIfMatch = send("POST", "/api/orders/" + orderId + "/cancel", null, owner, Map.of());
+		assertEquals(428, missingIfMatch.statusCode(), missingIfMatch.body());
+
+		HttpResponse<String> malformedIfMatch = send("POST", "/api/orders/" + orderId + "/cancel", null, owner,
+				Map.of("If-Match", "bad"));
+		assertEquals(400, malformedIfMatch.statusCode(), malformedIfMatch.body());
+
+		HttpResponse<String> stale = cancelOrder(owner, orderId, "999");
+		assertEquals(412, stale.statusCode(), stale.body());
+
+		HttpResponse<String> cancelled = cancelOrder(owner, orderId, version);
+		assertEquals(200, cancelled.statusCode(), cancelled.body());
+		assertEquals("CANCELLED", JsonPath.read(cancelled.body(), "$.status"));
+
+		HttpResponse<String> cancelledAgain = cancelOrder(owner, orderId,
+				JsonPath.read(cancelled.body(), "$.version").toString());
+		assertEquals(409, cancelledAgain.statusCode(), cancelledAgain.body());
 	}
 
 }
