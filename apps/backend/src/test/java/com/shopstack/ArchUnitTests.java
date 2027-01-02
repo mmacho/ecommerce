@@ -253,4 +253,13 @@ class ArchUnitTests {
 		.haveSimpleNameEndingWith("Repository")
 		.because("persistence ports belong to the domain package; keep Spring Data repositories in internal.domain");
 
+	@ArchTest
+	static final ArchRule rest_controllers_must_reside_in_web = classes().that()
+		.areAnnotatedWith("org.springframework.web.bind.annotation.RestController")
+		.should()
+		.resideInAnyPackage("..internal.web..")
+		.andShould()
+		.haveSimpleNameEndingWith("Controller")
+		.because("REST controllers are inbound web adapters; keep them in internal.web and name them *Controller");
+
 }
