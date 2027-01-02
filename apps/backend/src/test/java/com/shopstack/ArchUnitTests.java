@@ -2,6 +2,7 @@ package com.shopstack;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.fields;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 import com.tngtech.archunit.core.domain.JavaField;
@@ -70,6 +71,52 @@ class ArchUnitTests {
 				+ "forbidden annotations hide design and break JPA entities");
 
 	@ArchTest
+	static final ArchRule no_field_injection = fields().that()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("Test")
+		.and()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("Tests")
+		.and()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("IT")
+		.and()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("ITCase")
+		.and()
+		.areDeclaredInClassesThat()
+		.doNotHaveSimpleName("BaseIT")
+		.should()
+		.notBeAnnotatedWith("org.springframework.beans.factory.annotation.Autowired")
+		.andShould()
+		.notBeAnnotatedWith("jakarta.inject.Inject")
+		.because(
+				"use constructor injection only in production code; field injection hides dependencies and breaks immutability/testing");
+
+	@ArchTest
+	static final ArchRule no_method_injection = methods().that()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("Test")
+		.and()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("Tests")
+		.and()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("IT")
+		.and()
+		.areDeclaredInClassesThat()
+		.haveSimpleNameNotEndingWith("ITCase")
+		.and()
+		.areDeclaredInClassesThat()
+		.doNotHaveSimpleName("BaseIT")
+		.should()
+		.notBeAnnotatedWith("org.springframework.beans.factory.annotation.Autowired")
+		.andShould()
+		.notBeAnnotatedWith("jakarta.inject.Inject")
+		.because(
+				"use constructor injection only in production code; setter/method injection hides required dependencies");
+
+	@ArchTest
 	static final ArchRule domain_to_one_associations_must_declare_lazy_fetch = fields().that()
 		.areDeclaredInClassesThat()
 		.resideInAnyPackage("..internal.domain..")
@@ -79,6 +126,17 @@ class ArchUnitTests {
 		.areAnnotatedWith(OneToOne.class)
 		.should(declareLazyFetch())
 		.because("JPA to-one associations default to EAGER; use fetch = FetchType.LAZY to avoid accidental N+1/loads");
+
+	@ArchTest
+	static final ArchRule controllers_must_not_be_transactional = noClasses().that()
+		.resideInAnyPackage("..web..")
+		.and()
+		.haveSimpleNameEndingWith("Controller")
+		.should()
+		.beAnnotatedWith("org.springframework.transaction.annotation.Transactional")
+		.orShould()
+		.beAnnotatedWith("jakarta.transaction.Transactional")
+		.because("controllers are inbound adapters; transaction boundaries belong in use cases");
 
 	private static ArchCondition<JavaField> declareLazyFetch() {
 		return new ArchCondition<>("declare fetch = FetchType.LAZY") {
@@ -103,5 +161,16 @@ class ArchUnitTests {
 			}
 		};
 	}
+
+	@ArchTest
+	static final ArchRule handlers_must_not_be_transactional = noClasses().that()
+		.haveSimpleNameEndingWith("Handler")
+		.and()
+		.resideInAnyPackage("..application..")
+		.should()
+		.beAnnotatedWith("org.springframework.transaction.annotation.Transactional")
+		.orShould()
+		.beAnnotatedWith("jakarta.transaction.Transactional")
+		.because("handlers orchestrate and validate; transaction boundary belongs in the domain-named use case");
 
 }

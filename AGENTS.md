@@ -99,6 +99,7 @@ cd apps/backend
 | Backend endpoint/use case (Spring) | `apps/backend/AGENTS.md` + skill `backend-spring-boot` |
 | Seguridad/JWT/MCP auth | `apps/backend/AGENTS.md` + skill `backend-spring-security` |
 | Revisi�n seguridad OWASP (API/code/SCA-secrets/MCP) | skills `security-owasp-api-review` / `security-owasp-code-review` / `security-owasp-sca-secrets` / `security-owasp-mcp-agent` + `docs/security/runbook.md` |
+| DAST local (ZAP baseline/API/full) | `docs/security/dast-zap.md` + `scripts/zap-scan.mjs` (solo local/staging, nunca prod) |
 | Persistencia/Flyway/JPA | skills `backend-persistence` + `backend-db-migrations` |
 | Arquitectura de módulos/eventos | skill `backend-modular-architecture` (diseño + ArchUnit/Modulith) |
 | Frontend Angular | `apps/frontend/AGENTS.md` + skill `frontend-angular-feature` |
@@ -114,6 +115,7 @@ cd apps/backend
    module you are changing.
 2. If the requirement is ambiguous, add it to the spec before coding.
 3. Create/switch to a short-lived feature branch from `main` (e.g. `feat/006-m2m-client-credentials`). Do not develop non-trivial changes directly on `main`.
+   - **Parallel agents/sessions (recommended):** use one git worktree per task/agent to isolate the working tree and index: `git fetch origin main && git worktree add -b <branch> ../ecommerce-<task> origin/main`. Do not reuse the same branch in two worktrees; keep PRs small; clean up with `git worktree remove <path>` after merge.
 4. Implement the smallest vertical slice that satisfies one scenario (one phase/task at a time; for planned work use `workflow-implement-plan-phase` and stop for review).
 5. Apply formatters before committing (auto-fix), run the narrowest relevant test, then the full gate.
    - Backend (Java/POM): `cd apps/backend && ./mvnw spring-javaformat:apply spotless:apply`
